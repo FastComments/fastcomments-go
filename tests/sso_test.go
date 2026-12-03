@@ -22,7 +22,7 @@ var testUserData = map[string]string{
 
 // TestCreateVerificationHash tests the hash creation function
 func TestCreateVerificationHash(t *testing.T) {
-	timestamp := time.Now().Unix()
+	timestamp := time.Now().UnixMilli()
 	userData := "test_data_base64"
 
 	result, err := sso.CreateVerificationHash(testAPIKey, timestamp, userData)
@@ -34,7 +34,7 @@ func TestCreateVerificationHash(t *testing.T) {
 
 // TestCreateVerificationHashWithEmptyAPIKey tests hash creation with empty API key
 func TestCreateVerificationHashWithEmptyAPIKey(t *testing.T) {
-	timestamp := time.Now().Unix()
+	timestamp := time.Now().UnixMilli()
 	userData := "test_data"
 
 	result, err := sso.CreateVerificationHash("", timestamp, userData)
@@ -140,7 +140,7 @@ func TestSimpleSSOUserDataToJSON(t *testing.T) {
 
 // TestSecureSSOPayload tests the SecureSSOPayload struct
 func TestSecureSSOPayload(t *testing.T) {
-	timestamp := time.Now().Unix()
+	timestamp := time.Now().UnixMilli()
 	userDataStr := "test_data_base64"
 	hashValue := "test_hash"
 
@@ -157,7 +157,7 @@ func TestSecureSSOPayload(t *testing.T) {
 
 // TestSecureSSOPayloadToJSON tests JSON serialization
 func TestSecureSSOPayloadToJSON(t *testing.T) {
-	timestamp := time.Now().Unix()
+	timestamp := time.Now().UnixMilli()
 	payload := &sso.SecureSSOPayload{
 		UserDataJSONBase64: "user_data",
 		VerificationHash:   "hash_value",
@@ -190,6 +190,29 @@ func TestCreateSecureSSO(t *testing.T) {
 	require.NotNil(t, ssoInstance)
 	assert.NotNil(t, ssoInstance.SecureSSOPayload)
 	assert.Nil(t, ssoInstance.SimpleSSOUserData)
+}
+
+// TestCreateSecureSSOTimestampIsMilliseconds tests that the signed timestamp is the current time in milliseconds
+func TestCreateSecureSSOTimestampIsMilliseconds(t *testing.T) {
+	user := &sso.SecureSSOUserData{
+		UserID:   testUserData["user_id"],
+		Email:    testUserData["email"],
+		Username: testUserData["username"],
+		Avatar:   testUserData["avatar"],
+	}
+
+	before := time.Now().UnixMilli()
+	ssoInstance, err := sso.NewSecure(testAPIKey, user)
+	after := time.Now().UnixMilli()
+	require.NoError(t, err)
+
+	payload := ssoInstance.SecureSSOPayload
+	assert.GreaterOrEqual(t, payload.Timestamp, before)
+	assert.LessOrEqual(t, payload.Timestamp, after)
+
+	expectedHash, err := sso.CreateVerificationHash(testAPIKey, payload.Timestamp, payload.UserDataJSONBase64)
+	require.NoError(t, err)
+	assert.Equal(t, expectedHash, payload.VerificationHash)
 }
 
 // TestSecureSSOTokenCreation tests token creation
@@ -269,7 +292,7 @@ func TestSecureSSOWithURLs(t *testing.T) {
 		Avatar:   testUserData["avatar"],
 	}
 
-	timestamp := time.Now().Unix()
+	timestamp := time.Now().UnixMilli()
 	userDataStr, err := user.AsJSONBase64()
 	require.NoError(t, err)
 
@@ -355,7 +378,7 @@ func TestSetSecureSSOPayload(t *testing.T) {
 		Avatar:   testUserData["avatar"],
 	}
 
-	timestamp := time.Now().Unix()
+	timestamp := time.Now().UnixMilli()
 	userDataStr, err := secureUser.AsJSONBase64()
 	require.NoError(t, err)
 

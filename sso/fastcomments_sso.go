@@ -16,7 +16,7 @@ type FastCommentsSSO struct {
 
 // NewSecure creates a new FastCommentsSSO instance with secure SSO
 func NewSecure(apiKey string, secureUserData *SecureSSOUserData) (*FastCommentsSSO, error) {
-	timestamp := time.Now().Unix()
+	timestamp := time.Now().UnixMilli()
 
 	userDataStr, err := secureUserData.AsJSONBase64()
 	if err != nil {
