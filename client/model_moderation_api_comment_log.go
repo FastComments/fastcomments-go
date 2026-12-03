@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -26,6 +25,7 @@ type ModerationAPICommentLog struct {
 	Username *string `json:"username,omitempty"`
 	ActionName string `json:"actionName"`
 	MessageHTML string `json:"messageHTML"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ModerationAPICommentLog ModerationAPICommentLog
@@ -170,6 +170,11 @@ func (o ModerationAPICommentLog) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["actionName"] = o.ActionName
 	toSerialize["messageHTML"] = o.MessageHTML
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -199,15 +204,23 @@ func (o *ModerationAPICommentLog) UnmarshalJSON(data []byte) (err error) {
 
 	varModerationAPICommentLog := _ModerationAPICommentLog{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varModerationAPICommentLog)
+	err = json.Unmarshal(data, &varModerationAPICommentLog)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ModerationAPICommentLog(varModerationAPICommentLog)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "date")
+		delete(additionalProperties, "username")
+		delete(additionalProperties, "actionName")
+		delete(additionalProperties, "messageHTML")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

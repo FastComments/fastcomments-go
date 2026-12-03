@@ -39,7 +39,10 @@ type UpdateAPISSOUserData struct {
 	WebsiteUrl *string `json:"websiteUrl,omitempty"`
 	Username *string `json:"username,omitempty"`
 	Id *string `json:"id,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _UpdateAPISSOUserData UpdateAPISSOUserData
 
 // NewUpdateAPISSOUserData instantiates a new UpdateAPISSOUserData object
 // This constructor will assign default values to properties that have it defined,
@@ -768,7 +771,52 @@ func (o UpdateAPISSOUserData) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *UpdateAPISSOUserData) UnmarshalJSON(data []byte) (err error) {
+	varUpdateAPISSOUserData := _UpdateAPISSOUserData{}
+
+	err = json.Unmarshal(data, &varUpdateAPISSOUserData)
+
+	if err != nil {
+		return err
+	}
+
+	*o = UpdateAPISSOUserData(varUpdateAPISSOUserData)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "groupIds")
+		delete(additionalProperties, "hasBlockedUsers")
+		delete(additionalProperties, "isProfileDMDisabled")
+		delete(additionalProperties, "isProfileCommentsPrivate")
+		delete(additionalProperties, "isProfileActivityPrivate")
+		delete(additionalProperties, "isCommentModeratorAdmin")
+		delete(additionalProperties, "isAdminAdmin")
+		delete(additionalProperties, "isAccountOwner")
+		delete(additionalProperties, "displayName")
+		delete(additionalProperties, "displayLabel")
+		delete(additionalProperties, "optedInSubscriptionNotifications")
+		delete(additionalProperties, "optedInNotifications")
+		delete(additionalProperties, "avatarSrc")
+		delete(additionalProperties, "loginCount")
+		delete(additionalProperties, "createdFromUrlId")
+		delete(additionalProperties, "signUpDate")
+		delete(additionalProperties, "email")
+		delete(additionalProperties, "websiteUrl")
+		delete(additionalProperties, "username")
+		delete(additionalProperties, "id")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableUpdateAPISSOUserData struct {

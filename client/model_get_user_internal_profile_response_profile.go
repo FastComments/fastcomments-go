@@ -37,7 +37,10 @@ type GetUserInternalProfileResponseProfile struct {
 	Email NullableString `json:"email,omitempty"`
 	AnonUserId NullableString `json:"anonUserId,omitempty"`
 	UserId NullableString `json:"userId,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetUserInternalProfileResponseProfile GetUserInternalProfileResponseProfile
 
 // NewGetUserInternalProfileResponseProfile instantiates a new GetUserInternalProfileResponseProfile object
 // This constructor will assign default values to properties that have it defined,
@@ -731,7 +734,49 @@ func (o GetUserInternalProfileResponseProfile) ToMap() (map[string]interface{}, 
 	if o.UserId.IsSet() {
 		toSerialize["userId"] = o.UserId.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetUserInternalProfileResponseProfile) UnmarshalJSON(data []byte) (err error) {
+	varGetUserInternalProfileResponseProfile := _GetUserInternalProfileResponseProfile{}
+
+	err = json.Unmarshal(data, &varGetUserInternalProfileResponseProfile)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetUserInternalProfileResponseProfile(varGetUserInternalProfileResponseProfile)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "commenterName")
+		delete(additionalProperties, "firstCommentDate")
+		delete(additionalProperties, "ipHash")
+		delete(additionalProperties, "countryFlag")
+		delete(additionalProperties, "countryCode")
+		delete(additionalProperties, "websiteUrl")
+		delete(additionalProperties, "bio")
+		delete(additionalProperties, "karma")
+		delete(additionalProperties, "locale")
+		delete(additionalProperties, "verified")
+		delete(additionalProperties, "avatarSrc")
+		delete(additionalProperties, "displayName")
+		delete(additionalProperties, "username")
+		delete(additionalProperties, "commenterEmail")
+		delete(additionalProperties, "email")
+		delete(additionalProperties, "anonUserId")
+		delete(additionalProperties, "userId")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetUserInternalProfileResponseProfile struct {

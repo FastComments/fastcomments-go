@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **AnonUserId** | Pointer to **string** |  | [optional] 
 **UserId** | Pointer to **string** |  | [optional] 
 **Value** | Pointer to **float64** |  | [optional] 
+**Values** | Pointer to **[]float64** | Selected option indexes for multi-choice questions. | [optional] 
 **CommentId** | Pointer to **string** |  | [optional] 
 **QuestionId** | Pointer to **string** |  | [optional] 
 **Meta** | Pointer to [**[]MetaItem**](MetaItem.md) |  | [optional] 
@@ -130,6 +131,31 @@ SetValue sets Value field to given value.
 `func (o *UpdateQuestionResultBody) HasValue() bool`
 
 HasValue returns a boolean if a field has been set.
+
+### GetValues
+
+`func (o *UpdateQuestionResultBody) GetValues() []float64`
+
+GetValues returns the Values field if non-nil, zero value otherwise.
+
+### GetValuesOk
+
+`func (o *UpdateQuestionResultBody) GetValuesOk() (*[]float64, bool)`
+
+GetValuesOk returns a tuple with the Values field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetValues
+
+`func (o *UpdateQuestionResultBody) SetValues(v []float64)`
+
+SetValues sets Values field to given value.
+
+### HasValues
+
+`func (o *UpdateQuestionResultBody) HasValues() bool`
+
+HasValues returns a boolean if a field has been set.
 
 ### GetCommentId
 

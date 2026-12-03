@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -26,6 +25,7 @@ type UploadImageResponse struct {
 	Media []MediaAsset `json:"media,omitempty"`
 	Reason *string `json:"reason,omitempty"`
 	Code *string `json:"code,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UploadImageResponse UploadImageResponse
@@ -223,6 +223,11 @@ func (o UploadImageResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Code) {
 		toSerialize["code"] = o.Code
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -250,15 +255,24 @@ func (o *UploadImageResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varUploadImageResponse := _UploadImageResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUploadImageResponse)
+	err = json.Unmarshal(data, &varUploadImageResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UploadImageResponse(varUploadImageResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "media")
+		delete(additionalProperties, "reason")
+		delete(additionalProperties, "code")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

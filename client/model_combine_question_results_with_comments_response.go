@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &CombineQuestionResultsWithCommentsResponse{}
 type CombineQuestionResultsWithCommentsResponse struct {
 	Status APIStatus `json:"status"`
 	Data FindCommentsByRangeResponse `json:"data"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CombineQuestionResultsWithCommentsResponse CombineQuestionResultsWithCommentsResponse
@@ -106,6 +106,11 @@ func (o CombineQuestionResultsWithCommentsResponse) ToMap() (map[string]interfac
 	toSerialize := map[string]interface{}{}
 	toSerialize["status"] = o.Status
 	toSerialize["data"] = o.Data
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *CombineQuestionResultsWithCommentsResponse) UnmarshalJSON(data []byte) 
 
 	varCombineQuestionResultsWithCommentsResponse := _CombineQuestionResultsWithCommentsResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCombineQuestionResultsWithCommentsResponse)
+	err = json.Unmarshal(data, &varCombineQuestionResultsWithCommentsResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CombineQuestionResultsWithCommentsResponse(varCombineQuestionResultsWithCommentsResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

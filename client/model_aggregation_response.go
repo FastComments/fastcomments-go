@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type AggregationResponse struct {
 	Status APIStatus `json:"status"`
 	Data []AggregationItem `json:"data"`
 	Stats *AggregationResponseStats `json:"stats,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AggregationResponse AggregationResponse
@@ -142,6 +142,11 @@ func (o AggregationResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Stats) {
 		toSerialize["stats"] = o.Stats
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -170,15 +175,22 @@ func (o *AggregationResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varAggregationResponse := _AggregationResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAggregationResponse)
+	err = json.Unmarshal(data, &varAggregationResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AggregationResponse(varAggregationResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "data")
+		delete(additionalProperties, "stats")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

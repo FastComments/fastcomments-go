@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &RecordStringBeforeStringOrNullAfterStringOrNullValue{}
 type RecordStringBeforeStringOrNullAfterStringOrNullValue struct {
 	After NullableString `json:"after"`
 	Before NullableString `json:"before"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _RecordStringBeforeStringOrNullAfterStringOrNullValue RecordStringBeforeStringOrNullAfterStringOrNullValue
@@ -110,6 +110,11 @@ func (o RecordStringBeforeStringOrNullAfterStringOrNullValue) ToMap() (map[strin
 	toSerialize := map[string]interface{}{}
 	toSerialize["after"] = o.After.Get()
 	toSerialize["before"] = o.Before.Get()
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -138,15 +143,21 @@ func (o *RecordStringBeforeStringOrNullAfterStringOrNullValue) UnmarshalJSON(dat
 
 	varRecordStringBeforeStringOrNullAfterStringOrNullValue := _RecordStringBeforeStringOrNullAfterStringOrNullValue{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varRecordStringBeforeStringOrNullAfterStringOrNullValue)
+	err = json.Unmarshal(data, &varRecordStringBeforeStringOrNullAfterStringOrNullValue)
 
 	if err != nil {
 		return err
 	}
 
 	*o = RecordStringBeforeStringOrNullAfterStringOrNullValue(varRecordStringBeforeStringOrNullAfterStringOrNullValue)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "after")
+		delete(additionalProperties, "before")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

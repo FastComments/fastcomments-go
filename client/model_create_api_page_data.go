@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -27,6 +26,7 @@ type CreateAPIPageData struct {
 	Title string `json:"title"`
 	Url string `json:"url"`
 	UrlId string `json:"urlId"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateAPIPageData CreateAPIPageData
@@ -241,6 +241,11 @@ func (o CreateAPIPageData) ToMap() (map[string]interface{}, error) {
 	toSerialize["title"] = o.Title
 	toSerialize["url"] = o.Url
 	toSerialize["urlId"] = o.UrlId
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -270,15 +275,25 @@ func (o *CreateAPIPageData) UnmarshalJSON(data []byte) (err error) {
 
 	varCreateAPIPageData := _CreateAPIPageData{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateAPIPageData)
+	err = json.Unmarshal(data, &varCreateAPIPageData)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateAPIPageData(varCreateAPIPageData)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "accessibleByGroupIds")
+		delete(additionalProperties, "rootCommentCount")
+		delete(additionalProperties, "commentCount")
+		delete(additionalProperties, "title")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "urlId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

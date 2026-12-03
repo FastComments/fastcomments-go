@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -46,6 +45,7 @@ type GetCommentsResponsePublicComment struct {
 	IsClosed *bool `json:"isClosed,omitempty"`
 	PresencePollState *int32 `json:"presencePollState,omitempty"`
 	CustomConfig *CustomConfigParameters `json:"customConfig,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetCommentsResponsePublicComment GetCommentsResponsePublicComment
@@ -893,6 +893,11 @@ func (o GetCommentsResponsePublicComment) ToMap() (map[string]interface{}, error
 	if !IsNil(o.CustomConfig) {
 		toSerialize["customConfig"] = o.CustomConfig
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -923,15 +928,43 @@ func (o *GetCommentsResponsePublicComment) UnmarshalJSON(data []byte) (err error
 
 	varGetCommentsResponsePublicComment := _GetCommentsResponsePublicComment{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetCommentsResponsePublicComment)
+	err = json.Unmarshal(data, &varGetCommentsResponsePublicComment)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetCommentsResponsePublicComment(varGetCommentsResponsePublicComment)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "statusCode")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "code")
+		delete(additionalProperties, "reason")
+		delete(additionalProperties, "translatedWarning")
+		delete(additionalProperties, "comments")
+		delete(additionalProperties, "user")
+		delete(additionalProperties, "urlIdClean")
+		delete(additionalProperties, "lastGenDate")
+		delete(additionalProperties, "includesPastPages")
+		delete(additionalProperties, "isDemo")
+		delete(additionalProperties, "commentCount")
+		delete(additionalProperties, "isSiteAdmin")
+		delete(additionalProperties, "hasBillingIssue")
+		delete(additionalProperties, "moduleData")
+		delete(additionalProperties, "pageNumber")
+		delete(additionalProperties, "isWhiteLabeled")
+		delete(additionalProperties, "isProd")
+		delete(additionalProperties, "isCrawler")
+		delete(additionalProperties, "notificationCount")
+		delete(additionalProperties, "hasMore")
+		delete(additionalProperties, "isClosed")
+		delete(additionalProperties, "presencePollState")
+		delete(additionalProperties, "customConfig")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

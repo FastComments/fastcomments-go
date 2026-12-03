@@ -26,7 +26,6 @@ type UpdateTenantBody struct {
 	PaymentFrequency *float64 `json:"paymentFrequency,omitempty"`
 	BillingInfoValid *bool `json:"billingInfoValid,omitempty"`
 	BillingHandledExternally *bool `json:"billingHandledExternally,omitempty"`
-	CreatedBy *string `json:"createdBy,omitempty"`
 	IsSetup *bool `json:"isSetup,omitempty"`
 	DomainConfiguration []APIDomainConfiguration `json:"domainConfiguration,omitempty"`
 	BillingInfo *BillingInfo `json:"billingInfo,omitempty"`
@@ -44,7 +43,10 @@ type UpdateTenantBody struct {
 	// Construct a type with a set of properties K of type T
 	Meta *map[string]string `json:"meta,omitempty"`
 	ManagedByTenantId *string `json:"managedByTenantId,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _UpdateTenantBody UpdateTenantBody
 
 // NewUpdateTenantBody instantiates a new UpdateTenantBody object
 // This constructor will assign default values to properties that have it defined,
@@ -285,38 +287,6 @@ func (o *UpdateTenantBody) HasBillingHandledExternally() bool {
 // SetBillingHandledExternally gets a reference to the given bool and assigns it to the BillingHandledExternally field.
 func (o *UpdateTenantBody) SetBillingHandledExternally(v bool) {
 	o.BillingHandledExternally = &v
-}
-
-// GetCreatedBy returns the CreatedBy field value if set, zero value otherwise.
-func (o *UpdateTenantBody) GetCreatedBy() string {
-	if o == nil || IsNil(o.CreatedBy) {
-		var ret string
-		return ret
-	}
-	return *o.CreatedBy
-}
-
-// GetCreatedByOk returns a tuple with the CreatedBy field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *UpdateTenantBody) GetCreatedByOk() (*string, bool) {
-	if o == nil || IsNil(o.CreatedBy) {
-		return nil, false
-	}
-	return o.CreatedBy, true
-}
-
-// HasCreatedBy returns a boolean if a field has been set.
-func (o *UpdateTenantBody) HasCreatedBy() bool {
-	if o != nil && !IsNil(o.CreatedBy) {
-		return true
-	}
-
-	return false
-}
-
-// SetCreatedBy gets a reference to the given string and assigns it to the CreatedBy field.
-func (o *UpdateTenantBody) SetCreatedBy(v string) {
-	o.CreatedBy = &v
 }
 
 // GetIsSetup returns the IsSetup field value if set, zero value otherwise.
@@ -862,9 +832,6 @@ func (o UpdateTenantBody) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.BillingHandledExternally) {
 		toSerialize["billingHandledExternally"] = o.BillingHandledExternally
 	}
-	if !IsNil(o.CreatedBy) {
-		toSerialize["createdBy"] = o.CreatedBy
-	}
 	if !IsNil(o.IsSetup) {
 		toSerialize["isSetup"] = o.IsSetup
 	}
@@ -913,7 +880,55 @@ func (o UpdateTenantBody) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ManagedByTenantId) {
 		toSerialize["managedByTenantId"] = o.ManagedByTenantId
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *UpdateTenantBody) UnmarshalJSON(data []byte) (err error) {
+	varUpdateTenantBody := _UpdateTenantBody{}
+
+	err = json.Unmarshal(data, &varUpdateTenantBody)
+
+	if err != nil {
+		return err
+	}
+
+	*o = UpdateTenantBody(varUpdateTenantBody)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "email")
+		delete(additionalProperties, "signUpDate")
+		delete(additionalProperties, "packageId")
+		delete(additionalProperties, "paymentFrequency")
+		delete(additionalProperties, "billingInfoValid")
+		delete(additionalProperties, "billingHandledExternally")
+		delete(additionalProperties, "isSetup")
+		delete(additionalProperties, "domainConfiguration")
+		delete(additionalProperties, "billingInfo")
+		delete(additionalProperties, "stripeCustomerId")
+		delete(additionalProperties, "stripeSubscriptionId")
+		delete(additionalProperties, "stripePlanId")
+		delete(additionalProperties, "enableProfanityFilter")
+		delete(additionalProperties, "enableSpamFilter")
+		delete(additionalProperties, "removeUnverifiedComments")
+		delete(additionalProperties, "unverifiedCommentsTTLms")
+		delete(additionalProperties, "commentsRequireApproval")
+		delete(additionalProperties, "autoApproveCommentOnVerification")
+		delete(additionalProperties, "sendProfaneToSpam")
+		delete(additionalProperties, "deAnonIpAddr")
+		delete(additionalProperties, "meta")
+		delete(additionalProperties, "managedByTenantId")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableUpdateTenantBody struct {

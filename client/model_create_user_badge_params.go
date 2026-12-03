@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type CreateUserBadgeParams struct {
 	UserId string `json:"userId"`
 	BadgeId string `json:"badgeId"`
 	DisplayedOnComments *bool `json:"displayedOnComments,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateUserBadgeParams CreateUserBadgeParams
@@ -142,6 +142,11 @@ func (o CreateUserBadgeParams) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DisplayedOnComments) {
 		toSerialize["displayedOnComments"] = o.DisplayedOnComments
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -170,15 +175,22 @@ func (o *CreateUserBadgeParams) UnmarshalJSON(data []byte) (err error) {
 
 	varCreateUserBadgeParams := _CreateUserBadgeParams{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateUserBadgeParams)
+	err = json.Unmarshal(data, &varCreateUserBadgeParams)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateUserBadgeParams(varCreateUserBadgeParams)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "userId")
+		delete(additionalProperties, "badgeId")
+		delete(additionalProperties, "displayedOnComments")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

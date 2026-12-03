@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type QuestionDatum struct {
 	// Construct a type with a set of properties K of type T
 	V map[string]float64 `json:"v"`
 	Total int64 `json:"total"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _QuestionDatum QuestionDatum
@@ -107,6 +107,11 @@ func (o QuestionDatum) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["v"] = o.V
 	toSerialize["total"] = o.Total
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *QuestionDatum) UnmarshalJSON(data []byte) (err error) {
 
 	varQuestionDatum := _QuestionDatum{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varQuestionDatum)
+	err = json.Unmarshal(data, &varQuestionDatum)
 
 	if err != nil {
 		return err
 	}
 
 	*o = QuestionDatum(varQuestionDatum)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "v")
+		delete(additionalProperties, "total")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

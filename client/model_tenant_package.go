@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -27,8 +26,13 @@ type TenantPackage struct {
 	TenantId string `json:"tenantId"`
 	CreatedAt time.Time `json:"createdAt"`
 	TemplateId *string `json:"templateId,omitempty"`
+	// Always the USD list price, also on regionally priced tenants (commissions and plan comparisons read it).
 	MonthlyCostUSD NullableFloat64 `json:"monthlyCostUSD"`
 	YearlyCostUSD NullableFloat64 `json:"yearlyCostUSD"`
+	// Regional prices the tenant is charged, when pricingCurrency is set; the Stripe plan ids below are then in that currency.
+	PricingCurrency *string `json:"pricingCurrency,omitempty"`
+	MonthlyCostLocal NullableFloat64 `json:"monthlyCostLocal,omitempty"`
+	YearlyCostLocal NullableFloat64 `json:"yearlyCostLocal,omitempty"`
 	MonthlyStripePlanId NullableString `json:"monthlyStripePlanId"`
 	YearlyStripePlanId NullableString `json:"yearlyStripePlanId"`
 	MaxMonthlyPageLoads float64 `json:"maxMonthlyPageLoads"`
@@ -78,11 +82,13 @@ type TenantPackage struct {
 	FlexSSOAdminUnit *float64 `json:"flexSSOAdminUnit,omitempty"`
 	FlexSSOModeratorCostCents *float64 `json:"flexSSOModeratorCostCents,omitempty"`
 	FlexSSOModeratorUnit *float64 `json:"flexSSOModeratorUnit,omitempty"`
+	FlexFreeModerators *float64 `json:"flexFreeModerators,omitempty"`
 	IsSSOBillingMonthlyActiveUsers *bool `json:"isSSOBillingMonthlyActiveUsers,omitempty"`
 	HasAIAgents *bool `json:"hasAIAgents,omitempty"`
 	MaxAIAgents *float64 `json:"maxAIAgents,omitempty"`
 	AiAgentDailyBudgetCents *float64 `json:"aiAgentDailyBudgetCents,omitempty"`
 	AiAgentMonthlyBudgetCents *float64 `json:"aiAgentMonthlyBudgetCents,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _TenantPackage TenantPackage
@@ -309,6 +315,122 @@ func (o *TenantPackage) GetYearlyCostUSDOk() (*float64, bool) {
 // SetYearlyCostUSD sets field value
 func (o *TenantPackage) SetYearlyCostUSD(v float64) {
 	o.YearlyCostUSD.Set(&v)
+}
+
+// GetPricingCurrency returns the PricingCurrency field value if set, zero value otherwise.
+func (o *TenantPackage) GetPricingCurrency() string {
+	if o == nil || IsNil(o.PricingCurrency) {
+		var ret string
+		return ret
+	}
+	return *o.PricingCurrency
+}
+
+// GetPricingCurrencyOk returns a tuple with the PricingCurrency field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TenantPackage) GetPricingCurrencyOk() (*string, bool) {
+	if o == nil || IsNil(o.PricingCurrency) {
+		return nil, false
+	}
+	return o.PricingCurrency, true
+}
+
+// HasPricingCurrency returns a boolean if a field has been set.
+func (o *TenantPackage) HasPricingCurrency() bool {
+	if o != nil && !IsNil(o.PricingCurrency) {
+		return true
+	}
+
+	return false
+}
+
+// SetPricingCurrency gets a reference to the given string and assigns it to the PricingCurrency field.
+func (o *TenantPackage) SetPricingCurrency(v string) {
+	o.PricingCurrency = &v
+}
+
+// GetMonthlyCostLocal returns the MonthlyCostLocal field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *TenantPackage) GetMonthlyCostLocal() float64 {
+	if o == nil || IsNil(o.MonthlyCostLocal.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.MonthlyCostLocal.Get()
+}
+
+// GetMonthlyCostLocalOk returns a tuple with the MonthlyCostLocal field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *TenantPackage) GetMonthlyCostLocalOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MonthlyCostLocal.Get(), o.MonthlyCostLocal.IsSet()
+}
+
+// HasMonthlyCostLocal returns a boolean if a field has been set.
+func (o *TenantPackage) HasMonthlyCostLocal() bool {
+	if o != nil && o.MonthlyCostLocal.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMonthlyCostLocal gets a reference to the given NullableFloat64 and assigns it to the MonthlyCostLocal field.
+func (o *TenantPackage) SetMonthlyCostLocal(v float64) {
+	o.MonthlyCostLocal.Set(&v)
+}
+// SetMonthlyCostLocalNil sets the value for MonthlyCostLocal to be an explicit nil
+func (o *TenantPackage) SetMonthlyCostLocalNil() {
+	o.MonthlyCostLocal.Set(nil)
+}
+
+// UnsetMonthlyCostLocal ensures that no value is present for MonthlyCostLocal, not even an explicit nil
+func (o *TenantPackage) UnsetMonthlyCostLocal() {
+	o.MonthlyCostLocal.Unset()
+}
+
+// GetYearlyCostLocal returns the YearlyCostLocal field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *TenantPackage) GetYearlyCostLocal() float64 {
+	if o == nil || IsNil(o.YearlyCostLocal.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.YearlyCostLocal.Get()
+}
+
+// GetYearlyCostLocalOk returns a tuple with the YearlyCostLocal field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *TenantPackage) GetYearlyCostLocalOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.YearlyCostLocal.Get(), o.YearlyCostLocal.IsSet()
+}
+
+// HasYearlyCostLocal returns a boolean if a field has been set.
+func (o *TenantPackage) HasYearlyCostLocal() bool {
+	if o != nil && o.YearlyCostLocal.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetYearlyCostLocal gets a reference to the given NullableFloat64 and assigns it to the YearlyCostLocal field.
+func (o *TenantPackage) SetYearlyCostLocal(v float64) {
+	o.YearlyCostLocal.Set(&v)
+}
+// SetYearlyCostLocalNil sets the value for YearlyCostLocal to be an explicit nil
+func (o *TenantPackage) SetYearlyCostLocalNil() {
+	o.YearlyCostLocal.Set(nil)
+}
+
+// UnsetYearlyCostLocal ensures that no value is present for YearlyCostLocal, not even an explicit nil
+func (o *TenantPackage) UnsetYearlyCostLocal() {
+	o.YearlyCostLocal.Unset()
 }
 
 // GetMonthlyStripePlanId returns the MonthlyStripePlanId field value
@@ -1715,6 +1837,38 @@ func (o *TenantPackage) SetFlexSSOModeratorUnit(v float64) {
 	o.FlexSSOModeratorUnit = &v
 }
 
+// GetFlexFreeModerators returns the FlexFreeModerators field value if set, zero value otherwise.
+func (o *TenantPackage) GetFlexFreeModerators() float64 {
+	if o == nil || IsNil(o.FlexFreeModerators) {
+		var ret float64
+		return ret
+	}
+	return *o.FlexFreeModerators
+}
+
+// GetFlexFreeModeratorsOk returns a tuple with the FlexFreeModerators field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TenantPackage) GetFlexFreeModeratorsOk() (*float64, bool) {
+	if o == nil || IsNil(o.FlexFreeModerators) {
+		return nil, false
+	}
+	return o.FlexFreeModerators, true
+}
+
+// HasFlexFreeModerators returns a boolean if a field has been set.
+func (o *TenantPackage) HasFlexFreeModerators() bool {
+	if o != nil && !IsNil(o.FlexFreeModerators) {
+		return true
+	}
+
+	return false
+}
+
+// SetFlexFreeModerators gets a reference to the given float64 and assigns it to the FlexFreeModerators field.
+func (o *TenantPackage) SetFlexFreeModerators(v float64) {
+	o.FlexFreeModerators = &v
+}
+
 // GetIsSSOBillingMonthlyActiveUsers returns the IsSSOBillingMonthlyActiveUsers field value if set, zero value otherwise.
 func (o *TenantPackage) GetIsSSOBillingMonthlyActiveUsers() bool {
 	if o == nil || IsNil(o.IsSSOBillingMonthlyActiveUsers) {
@@ -1894,6 +2048,15 @@ func (o TenantPackage) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["monthlyCostUSD"] = o.MonthlyCostUSD.Get()
 	toSerialize["yearlyCostUSD"] = o.YearlyCostUSD.Get()
+	if !IsNil(o.PricingCurrency) {
+		toSerialize["pricingCurrency"] = o.PricingCurrency
+	}
+	if o.MonthlyCostLocal.IsSet() {
+		toSerialize["monthlyCostLocal"] = o.MonthlyCostLocal.Get()
+	}
+	if o.YearlyCostLocal.IsSet() {
+		toSerialize["yearlyCostLocal"] = o.YearlyCostLocal.Get()
+	}
 	toSerialize["monthlyStripePlanId"] = o.MonthlyStripePlanId.Get()
 	toSerialize["yearlyStripePlanId"] = o.YearlyStripePlanId.Get()
 	toSerialize["maxMonthlyPageLoads"] = o.MaxMonthlyPageLoads
@@ -1999,6 +2162,9 @@ func (o TenantPackage) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.FlexSSOModeratorUnit) {
 		toSerialize["flexSSOModeratorUnit"] = o.FlexSSOModeratorUnit
 	}
+	if !IsNil(o.FlexFreeModerators) {
+		toSerialize["flexFreeModerators"] = o.FlexFreeModerators
+	}
 	if !IsNil(o.IsSSOBillingMonthlyActiveUsers) {
 		toSerialize["isSSOBillingMonthlyActiveUsers"] = o.IsSSOBillingMonthlyActiveUsers
 	}
@@ -2014,6 +2180,11 @@ func (o TenantPackage) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AiAgentMonthlyBudgetCents) {
 		toSerialize["aiAgentMonthlyBudgetCents"] = o.AiAgentMonthlyBudgetCents
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -2067,15 +2238,84 @@ func (o *TenantPackage) UnmarshalJSON(data []byte) (err error) {
 
 	varTenantPackage := _TenantPackage{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varTenantPackage)
+	err = json.Unmarshal(data, &varTenantPackage)
 
 	if err != nil {
 		return err
 	}
 
 	*o = TenantPackage(varTenantPackage)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "_id")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "tenantId")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "templateId")
+		delete(additionalProperties, "monthlyCostUSD")
+		delete(additionalProperties, "yearlyCostUSD")
+		delete(additionalProperties, "pricingCurrency")
+		delete(additionalProperties, "monthlyCostLocal")
+		delete(additionalProperties, "yearlyCostLocal")
+		delete(additionalProperties, "monthlyStripePlanId")
+		delete(additionalProperties, "yearlyStripePlanId")
+		delete(additionalProperties, "maxMonthlyPageLoads")
+		delete(additionalProperties, "maxMonthlyAPICredits")
+		delete(additionalProperties, "maxMonthlySmallWidgetsCredits")
+		delete(additionalProperties, "maxMonthlyComments")
+		delete(additionalProperties, "maxConcurrentUsers")
+		delete(additionalProperties, "maxTenantUsers")
+		delete(additionalProperties, "maxSSOUsers")
+		delete(additionalProperties, "maxModerators")
+		delete(additionalProperties, "maxDomains")
+		delete(additionalProperties, "maxWhiteLabeledTenants")
+		delete(additionalProperties, "maxMonthlyEventLogRequests")
+		delete(additionalProperties, "maxCustomCollectionSize")
+		delete(additionalProperties, "hasWhiteLabeling")
+		delete(additionalProperties, "hasDebranding")
+		delete(additionalProperties, "hasLLMSpamDetection")
+		delete(additionalProperties, "forWhoText")
+		delete(additionalProperties, "featureTaglines")
+		delete(additionalProperties, "hasAuditing")
+		delete(additionalProperties, "hasFlexPricing")
+		delete(additionalProperties, "enableSAML")
+		delete(additionalProperties, "enableCanvasLTI")
+		delete(additionalProperties, "flexPageLoadCostCents")
+		delete(additionalProperties, "flexPageLoadUnit")
+		delete(additionalProperties, "flexCommentCostCents")
+		delete(additionalProperties, "flexCommentUnit")
+		delete(additionalProperties, "flexSSOUserCostCents")
+		delete(additionalProperties, "flexSSOUserUnit")
+		delete(additionalProperties, "flexAPICreditCostCents")
+		delete(additionalProperties, "flexAPICreditUnit")
+		delete(additionalProperties, "flexSmallWidgetsCreditCostCents")
+		delete(additionalProperties, "flexSmallWidgetsCreditUnit")
+		delete(additionalProperties, "flexModeratorCostCents")
+		delete(additionalProperties, "flexModeratorUnit")
+		delete(additionalProperties, "flexAdminCostCents")
+		delete(additionalProperties, "flexAdminUnit")
+		delete(additionalProperties, "flexDomainCostCents")
+		delete(additionalProperties, "flexDomainUnit")
+		delete(additionalProperties, "flexChatGPTCostCents")
+		delete(additionalProperties, "flexChatGPTUnit")
+		delete(additionalProperties, "flexLLMCostCents")
+		delete(additionalProperties, "flexLLMUnit")
+		delete(additionalProperties, "flexMinimumCostCents")
+		delete(additionalProperties, "flexManagedTenantCostCents")
+		delete(additionalProperties, "flexSSOAdminCostCents")
+		delete(additionalProperties, "flexSSOAdminUnit")
+		delete(additionalProperties, "flexSSOModeratorCostCents")
+		delete(additionalProperties, "flexSSOModeratorUnit")
+		delete(additionalProperties, "flexFreeModerators")
+		delete(additionalProperties, "isSSOBillingMonthlyActiveUsers")
+		delete(additionalProperties, "hasAIAgents")
+		delete(additionalProperties, "maxAIAgents")
+		delete(additionalProperties, "aiAgentDailyBudgetCents")
+		delete(additionalProperties, "aiAgentMonthlyBudgetCents")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

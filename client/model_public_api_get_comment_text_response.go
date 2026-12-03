@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type PublicAPIGetCommentTextResponse struct {
 	Status APIStatus `json:"status"`
 	CommentText string `json:"commentText"`
 	SanitizedCommentText string `json:"sanitizedCommentText"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _PublicAPIGetCommentTextResponse PublicAPIGetCommentTextResponse
@@ -133,6 +133,11 @@ func (o PublicAPIGetCommentTextResponse) ToMap() (map[string]interface{}, error)
 	toSerialize["status"] = o.Status
 	toSerialize["commentText"] = o.CommentText
 	toSerialize["sanitizedCommentText"] = o.SanitizedCommentText
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -162,15 +167,22 @@ func (o *PublicAPIGetCommentTextResponse) UnmarshalJSON(data []byte) (err error)
 
 	varPublicAPIGetCommentTextResponse := _PublicAPIGetCommentTextResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varPublicAPIGetCommentTextResponse)
+	err = json.Unmarshal(data, &varPublicAPIGetCommentTextResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = PublicAPIGetCommentTextResponse(varPublicAPIGetCommentTextResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "commentText")
+		delete(additionalProperties, "sanitizedCommentText")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

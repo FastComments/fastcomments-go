@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -32,6 +31,7 @@ type UserBadgeProgress struct {
 	// Construct a type with a set of properties K of type T
 	Progress map[string]float64 `json:"progress"`
 	TosAcceptedAt *time.Time `json:"tosAcceptedAt,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UserBadgeProgress UserBadgeProgress
@@ -324,6 +324,11 @@ func (o UserBadgeProgress) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.TosAcceptedAt) {
 		toSerialize["tosAcceptedAt"] = o.TosAcceptedAt
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -356,15 +361,28 @@ func (o *UserBadgeProgress) UnmarshalJSON(data []byte) (err error) {
 
 	varUserBadgeProgress := _UserBadgeProgress{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUserBadgeProgress)
+	err = json.Unmarshal(data, &varUserBadgeProgress)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UserBadgeProgress(varUserBadgeProgress)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "_id")
+		delete(additionalProperties, "tenantId")
+		delete(additionalProperties, "userId")
+		delete(additionalProperties, "firstCommentId")
+		delete(additionalProperties, "firstCommentDate")
+		delete(additionalProperties, "autoTrustFactor")
+		delete(additionalProperties, "manualTrustFactor")
+		delete(additionalProperties, "progress")
+		delete(additionalProperties, "tosAcceptedAt")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

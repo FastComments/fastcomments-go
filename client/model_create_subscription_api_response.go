@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type CreateSubscriptionAPIResponse struct {
 	Code *string `json:"code,omitempty"`
 	Subscription *APIUserSubscription `json:"subscription,omitempty"`
 	Status string `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateSubscriptionAPIResponse CreateSubscriptionAPIResponse
@@ -187,6 +187,11 @@ func (o CreateSubscriptionAPIResponse) ToMap() (map[string]interface{}, error) {
 		toSerialize["subscription"] = o.Subscription
 	}
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -214,15 +219,23 @@ func (o *CreateSubscriptionAPIResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varCreateSubscriptionAPIResponse := _CreateSubscriptionAPIResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateSubscriptionAPIResponse)
+	err = json.Unmarshal(data, &varCreateSubscriptionAPIResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateSubscriptionAPIResponse(varCreateSubscriptionAPIResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "reason")
+		delete(additionalProperties, "code")
+		delete(additionalProperties, "subscription")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

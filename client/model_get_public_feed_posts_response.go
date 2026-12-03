@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type GetPublicFeedPostsResponse struct {
 	Status APIStatus `json:"status"`
 	FeedPosts []FeedPost `json:"feedPosts"`
 	User NullableUserSessionInfo `json:"user,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetPublicFeedPostsResponse GetPublicFeedPostsResponse
@@ -152,6 +152,11 @@ func (o GetPublicFeedPostsResponse) ToMap() (map[string]interface{}, error) {
 	if o.User.IsSet() {
 		toSerialize["user"] = o.User.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -180,15 +185,22 @@ func (o *GetPublicFeedPostsResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGetPublicFeedPostsResponse := _GetPublicFeedPostsResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetPublicFeedPostsResponse)
+	err = json.Unmarshal(data, &varGetPublicFeedPostsResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetPublicFeedPostsResponse(varGetPublicFeedPostsResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "feedPosts")
+		delete(additionalProperties, "user")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

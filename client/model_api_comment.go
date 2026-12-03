@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -75,6 +74,7 @@ type APIComment struct {
 	Votes NullableInt32 `json:"votes,omitempty"`
 	VotesDown NullableInt32 `json:"votesDown,omitempty"`
 	VotesUp NullableInt32 `json:"votesUp,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _APIComment APIComment
@@ -2088,6 +2088,11 @@ func (o APIComment) ToMap() (map[string]interface{}, error) {
 	if o.VotesUp.IsSet() {
 		toSerialize["votesUp"] = o.VotesUp.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -2125,15 +2130,72 @@ func (o *APIComment) UnmarshalJSON(data []byte) (err error) {
 
 	varAPIComment := _APIComment{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAPIComment)
+	err = json.Unmarshal(data, &varAPIComment)
 
 	if err != nil {
 		return err
 	}
 
 	*o = APIComment(varAPIComment)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "aiDeterminedSpam")
+		delete(additionalProperties, "anonUserId")
+		delete(additionalProperties, "approved")
+		delete(additionalProperties, "avatarSrc")
+		delete(additionalProperties, "badges")
+		delete(additionalProperties, "comment")
+		delete(additionalProperties, "commentHTML")
+		delete(additionalProperties, "commenterEmail")
+		delete(additionalProperties, "commenterLink")
+		delete(additionalProperties, "commenterName")
+		delete(additionalProperties, "date")
+		delete(additionalProperties, "displayLabel")
+		delete(additionalProperties, "domain")
+		delete(additionalProperties, "externalId")
+		delete(additionalProperties, "externalParentId")
+		delete(additionalProperties, "expireAt")
+		delete(additionalProperties, "feedbackIds")
+		delete(additionalProperties, "flagCount")
+		delete(additionalProperties, "fromProductId")
+		delete(additionalProperties, "hasCode")
+		delete(additionalProperties, "hasImages")
+		delete(additionalProperties, "hasLinks")
+		delete(additionalProperties, "hashTags")
+		delete(additionalProperties, "isByAdmin")
+		delete(additionalProperties, "isByModerator")
+		delete(additionalProperties, "isDeleted")
+		delete(additionalProperties, "isDeletedUser")
+		delete(additionalProperties, "isPinned")
+		delete(additionalProperties, "isLocked")
+		delete(additionalProperties, "isSpam")
+		delete(additionalProperties, "localDateHours")
+		delete(additionalProperties, "localDateString")
+		delete(additionalProperties, "locale")
+		delete(additionalProperties, "mentions")
+		delete(additionalProperties, "meta")
+		delete(additionalProperties, "moderationGroupIds")
+		delete(additionalProperties, "notificationSentForParent")
+		delete(additionalProperties, "notificationSentForParentTenant")
+		delete(additionalProperties, "pageTitle")
+		delete(additionalProperties, "parentId")
+		delete(additionalProperties, "rating")
+		delete(additionalProperties, "reviewed")
+		delete(additionalProperties, "tenantId")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "urlId")
+		delete(additionalProperties, "urlIdRaw")
+		delete(additionalProperties, "userId")
+		delete(additionalProperties, "verified")
+		delete(additionalProperties, "verifiedDate")
+		delete(additionalProperties, "votes")
+		delete(additionalProperties, "votesDown")
+		delete(additionalProperties, "votesUp")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

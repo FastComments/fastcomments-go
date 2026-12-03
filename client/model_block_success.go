@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type BlockSuccess struct {
 	Status APIStatus `json:"status"`
 	// Construct a type with a set of properties K of type T
 	CommentStatuses map[string]bool `json:"commentStatuses"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BlockSuccess BlockSuccess
@@ -107,6 +107,11 @@ func (o BlockSuccess) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["status"] = o.Status
 	toSerialize["commentStatuses"] = o.CommentStatuses
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *BlockSuccess) UnmarshalJSON(data []byte) (err error) {
 
 	varBlockSuccess := _BlockSuccess{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBlockSuccess)
+	err = json.Unmarshal(data, &varBlockSuccess)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BlockSuccess(varBlockSuccess)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "commentStatuses")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

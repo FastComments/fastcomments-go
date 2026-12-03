@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &GetUserInternalProfileResponse{}
 type GetUserInternalProfileResponse struct {
 	Profile GetUserInternalProfileResponseProfile `json:"profile"`
 	Status APIStatus `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetUserInternalProfileResponse GetUserInternalProfileResponse
@@ -106,6 +106,11 @@ func (o GetUserInternalProfileResponse) ToMap() (map[string]interface{}, error) 
 	toSerialize := map[string]interface{}{}
 	toSerialize["profile"] = o.Profile
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *GetUserInternalProfileResponse) UnmarshalJSON(data []byte) (err error) 
 
 	varGetUserInternalProfileResponse := _GetUserInternalProfileResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetUserInternalProfileResponse)
+	err = json.Unmarshal(data, &varGetUserInternalProfileResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetUserInternalProfileResponse(varGetUserInternalProfileResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "profile")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

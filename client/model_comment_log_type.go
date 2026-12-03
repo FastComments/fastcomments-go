@@ -76,6 +76,16 @@ const (
 	COMMENTLOGTYPE__53 CommentLogType = 53
 	COMMENTLOGTYPE__54 CommentLogType = 54
 	COMMENTLOGTYPE__55 CommentLogType = 55
+	COMMENTLOGTYPE__56 CommentLogType = 56
+	COMMENTLOGTYPE__57 CommentLogType = 57
+	COMMENTLOGTYPE__58 CommentLogType = 58
+	COMMENTLOGTYPE__59 CommentLogType = 59
+	COMMENTLOGTYPE__60 CommentLogType = 60
+	COMMENTLOGTYPE__61 CommentLogType = 61
+	COMMENTLOGTYPE__62 CommentLogType = 62
+	COMMENTLOGTYPE__63 CommentLogType = 63
+	COMMENTLOGTYPE__64 CommentLogType = 64
+	COMMENTLOGTYPE__65 CommentLogType = 65
 )
 
 // All allowed values of CommentLogType enum
@@ -136,6 +146,16 @@ var AllowedCommentLogTypeEnumValues = []CommentLogType{
 	53,
 	54,
 	55,
+	56,
+	57,
+	58,
+	59,
+	60,
+	61,
+	62,
+	63,
+	64,
+	65,
 }
 
 func (v *CommentLogType) UnmarshalJSON(src []byte) error {

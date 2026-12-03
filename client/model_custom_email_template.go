@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -34,6 +33,9 @@ type CustomEmailTemplate struct {
 	// Construct a type with a set of properties K of type T
 	TranslationOverridesByLocale map[string]map[string]string `json:"translationOverridesByLocale"`
 	TestData interface{} `json:"testData"`
+	// commenter-verify-post only: where the verify link sends the commenter instead of our success page.
+	VerifiedRedirectUrl NullableString `json:"verifiedRedirectUrl,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CustomEmailTemplate CustomEmailTemplate
@@ -353,6 +355,48 @@ func (o *CustomEmailTemplate) SetTestData(v interface{}) {
 	o.TestData = v
 }
 
+// GetVerifiedRedirectUrl returns the VerifiedRedirectUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CustomEmailTemplate) GetVerifiedRedirectUrl() string {
+	if o == nil || IsNil(o.VerifiedRedirectUrl.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.VerifiedRedirectUrl.Get()
+}
+
+// GetVerifiedRedirectUrlOk returns a tuple with the VerifiedRedirectUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CustomEmailTemplate) GetVerifiedRedirectUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.VerifiedRedirectUrl.Get(), o.VerifiedRedirectUrl.IsSet()
+}
+
+// HasVerifiedRedirectUrl returns a boolean if a field has been set.
+func (o *CustomEmailTemplate) HasVerifiedRedirectUrl() bool {
+	if o != nil && o.VerifiedRedirectUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetVerifiedRedirectUrl gets a reference to the given NullableString and assigns it to the VerifiedRedirectUrl field.
+func (o *CustomEmailTemplate) SetVerifiedRedirectUrl(v string) {
+	o.VerifiedRedirectUrl.Set(&v)
+}
+// SetVerifiedRedirectUrlNil sets the value for VerifiedRedirectUrl to be an explicit nil
+func (o *CustomEmailTemplate) SetVerifiedRedirectUrlNil() {
+	o.VerifiedRedirectUrl.Set(nil)
+}
+
+// UnsetVerifiedRedirectUrl ensures that no value is present for VerifiedRedirectUrl, not even an explicit nil
+func (o *CustomEmailTemplate) UnsetVerifiedRedirectUrl() {
+	o.VerifiedRedirectUrl.Unset()
+}
+
 func (o CustomEmailTemplate) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -378,6 +422,14 @@ func (o CustomEmailTemplate) ToMap() (map[string]interface{}, error) {
 	if o.TestData != nil {
 		toSerialize["testData"] = o.TestData
 	}
+	if o.VerifiedRedirectUrl.IsSet() {
+		toSerialize["verifiedRedirectUrl"] = o.VerifiedRedirectUrl.Get()
+	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -414,15 +466,31 @@ func (o *CustomEmailTemplate) UnmarshalJSON(data []byte) (err error) {
 
 	varCustomEmailTemplate := _CustomEmailTemplate{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCustomEmailTemplate)
+	err = json.Unmarshal(data, &varCustomEmailTemplate)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CustomEmailTemplate(varCustomEmailTemplate)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "_id")
+		delete(additionalProperties, "tenantId")
+		delete(additionalProperties, "emailTemplateId")
+		delete(additionalProperties, "displayName")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "updatedAt")
+		delete(additionalProperties, "updatedByUserId")
+		delete(additionalProperties, "domain")
+		delete(additionalProperties, "ejs")
+		delete(additionalProperties, "translationOverridesByLocale")
+		delete(additionalProperties, "testData")
+		delete(additionalProperties, "verifiedRedirectUrl")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

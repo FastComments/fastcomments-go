@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -26,6 +25,7 @@ type FlagCommentResponse struct {
 	Code *string `json:"code,omitempty"`
 	Reason *string `json:"reason,omitempty"`
 	WasUnapproved *bool `json:"wasUnapproved,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _FlagCommentResponse FlagCommentResponse
@@ -223,6 +223,11 @@ func (o FlagCommentResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.WasUnapproved) {
 		toSerialize["wasUnapproved"] = o.WasUnapproved
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -250,15 +255,24 @@ func (o *FlagCommentResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varFlagCommentResponse := _FlagCommentResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varFlagCommentResponse)
+	err = json.Unmarshal(data, &varFlagCommentResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = FlagCommentResponse(varFlagCommentResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "statusCode")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "code")
+		delete(additionalProperties, "reason")
+		delete(additionalProperties, "wasUnapproved")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

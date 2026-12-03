@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &GetFeedPostsResponse{}
 type GetFeedPostsResponse struct {
 	Status APIStatus `json:"status"`
 	FeedPosts []FeedPost `json:"feedPosts"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetFeedPostsResponse GetFeedPostsResponse
@@ -106,6 +106,11 @@ func (o GetFeedPostsResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["status"] = o.Status
 	toSerialize["feedPosts"] = o.FeedPosts
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *GetFeedPostsResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGetFeedPostsResponse := _GetFeedPostsResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetFeedPostsResponse)
+	err = json.Unmarshal(data, &varGetFeedPostsResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetFeedPostsResponse(varGetFeedPostsResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "feedPosts")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

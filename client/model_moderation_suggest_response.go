@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type ModerationSuggestResponse struct {
 	Pages []ModerationPageSearchProjected `json:"pages,omitempty"`
 	Users []ModerationUserSearchProjected `json:"users,omitempty"`
 	Code *string `json:"code,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ModerationSuggestResponse ModerationSuggestResponse
@@ -187,6 +187,11 @@ func (o ModerationSuggestResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Code) {
 		toSerialize["code"] = o.Code
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -214,15 +219,23 @@ func (o *ModerationSuggestResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varModerationSuggestResponse := _ModerationSuggestResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varModerationSuggestResponse)
+	err = json.Unmarshal(data, &varModerationSuggestResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ModerationSuggestResponse(varModerationSuggestResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "pages")
+		delete(additionalProperties, "users")
+		delete(additionalProperties, "code")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

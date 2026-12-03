@@ -30,6 +30,7 @@ Method | HTTP request | Description
 [**GetOfflineUsers**](PublicAPI.md#GetOfflineUsers) | **Get** /pages/{tenantId}/users/offline | 
 [**GetOnlineUsers**](PublicAPI.md#GetOnlineUsers) | **Get** /pages/{tenantId}/users/online | 
 [**GetPagesPublic**](PublicAPI.md#GetPagesPublic) | **Get** /pages/{tenantId} | 
+[**GetPollVoters**](PublicAPI.md#GetPollVoters) | **Get** /polls/{tenantId}/{commentId}/voters | 
 [**GetTranslations**](PublicAPI.md#GetTranslations) | **Get** /translations/{namespace}/{component} | 
 [**GetUserNotificationCount**](PublicAPI.md#GetUserNotificationCount) | **Get** /user-notifications/get-count | 
 [**GetUserNotifications**](PublicAPI.md#GetUserNotifications) | **Get** /user-notifications | 
@@ -47,6 +48,7 @@ Method | HTTP request | Description
 [**ResetUserNotifications**](PublicAPI.md#ResetUserNotifications) | **Post** /user-notifications/reset | 
 [**SearchUsers**](PublicAPI.md#SearchUsers) | **Get** /user-search/{tenantId} | 
 [**SetCommentText**](PublicAPI.md#SetCommentText) | **Post** /comments/{tenantId}/{commentId}/update-text | 
+[**TranslateComments**](PublicAPI.md#TranslateComments) | **Post** /comments/{tenantId}/translations | 
 [**UnBlockCommentPublic**](PublicAPI.md#UnBlockCommentPublic) | **Delete** /block-from-comment/{commentId} | 
 [**UnLockComment**](PublicAPI.md#UnLockComment) | **Post** /comments/{tenantId}/{commentId}/unlock | 
 [**UnPinComment**](PublicAPI.md#UnPinComment) | **Post** /comments/{tenantId}/{commentId}/unpin | 
@@ -56,6 +58,7 @@ Method | HTTP request | Description
 [**UpdateUserNotificationStatus**](PublicAPI.md#UpdateUserNotificationStatus) | **Post** /user-notifications/{notificationId}/mark/{newStatus} | 
 [**UploadImage**](PublicAPI.md#UploadImage) | **Post** /upload-image/{tenantId} | 
 [**VoteComment**](PublicAPI.md#VoteComment) | **Post** /comments/{tenantId}/{commentId}/vote | 
+[**VotePoll**](PublicAPI.md#VotePoll) | **Put** /polls/{tenantId}/{commentId}/vote | 
 
 
 
@@ -203,7 +206,7 @@ No authorization required
 
 ## CreateCommentPublic
 
-> SaveCommentsResponseWithPresence CreateCommentPublic(ctx, tenantId).UrlId(urlId).BroadcastId(broadcastId).CommentData(commentData).SessionId(sessionId).Sso(sso).Execute()
+> SaveCommentsResponseWithPresence CreateCommentPublic(ctx, tenantId).UrlId(urlId).BroadcastId(broadcastId).CommentData(commentData).SessionId(sessionId).Sso(sso).Locale(locale).Execute()
 
 
 
@@ -226,10 +229,11 @@ func main() {
 	commentData := *openapiclient.NewCommentData("CommenterName_example", "Comment_example", "Url_example", "UrlId_example") // CommentData | 
 	sessionId := "sessionId_example" // string |  (optional)
 	sso := "sso_example" // string |  (optional)
+	locale := "locale_example" // string |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PublicAPI.CreateCommentPublic(context.Background(), tenantId).UrlId(urlId).BroadcastId(broadcastId).CommentData(commentData).SessionId(sessionId).Sso(sso).Execute()
+	resp, r, err := apiClient.PublicAPI.CreateCommentPublic(context.Background(), tenantId).UrlId(urlId).BroadcastId(broadcastId).CommentData(commentData).SessionId(sessionId).Sso(sso).Locale(locale).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `PublicAPI.CreateCommentPublic``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -260,6 +264,7 @@ Name | Type | Description  | Notes
  **commentData** | [**CommentData**](CommentData.md) |  | 
  **sessionId** | **string** |  | 
  **sso** | **string** |  | 
+ **locale** | **string** |  | 
 
 ### Return type
 
@@ -355,7 +360,7 @@ No authorization required
 
 ## CreateV1PageReact
 
-> CreateV1PageReact CreateV1PageReact(ctx, tenantId).UrlId(urlId).Title(title).Execute()
+> CreateV1PageReact CreateV1PageReact(ctx, tenantId).UrlId(urlId).Title(title).Sso(sso).Execute()
 
 
 
@@ -375,10 +380,11 @@ func main() {
 	tenantId := "tenantId_example" // string | 
 	urlId := "urlId_example" // string | 
 	title := "title_example" // string |  (optional)
+	sso := "sso_example" // string |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PublicAPI.CreateV1PageReact(context.Background(), tenantId).UrlId(urlId).Title(title).Execute()
+	resp, r, err := apiClient.PublicAPI.CreateV1PageReact(context.Background(), tenantId).UrlId(urlId).Title(title).Sso(sso).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `PublicAPI.CreateV1PageReact``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -406,6 +412,7 @@ Name | Type | Description  | Notes
 
  **urlId** | **string** |  | 
  **title** | **string** |  | 
+ **sso** | **string** |  | 
 
 ### Return type
 
@@ -427,7 +434,7 @@ No authorization required
 
 ## CreateV2PageReact
 
-> CreateV1PageReact CreateV2PageReact(ctx, tenantId).UrlId(urlId).Id(id).Title(title).Execute()
+> CreateV1PageReact CreateV2PageReact(ctx, tenantId).UrlId(urlId).Id(id).Title(title).Sso(sso).Execute()
 
 
 
@@ -448,10 +455,11 @@ func main() {
 	urlId := "urlId_example" // string | 
 	id := "id_example" // string | 
 	title := "title_example" // string |  (optional)
+	sso := "sso_example" // string |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PublicAPI.CreateV2PageReact(context.Background(), tenantId).UrlId(urlId).Id(id).Title(title).Execute()
+	resp, r, err := apiClient.PublicAPI.CreateV2PageReact(context.Background(), tenantId).UrlId(urlId).Id(id).Title(title).Sso(sso).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `PublicAPI.CreateV2PageReact``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -480,6 +488,7 @@ Name | Type | Description  | Notes
  **urlId** | **string** |  | 
  **id** | **string** |  | 
  **title** | **string** |  | 
+ **sso** | **string** |  | 
 
 ### Return type
 
@@ -735,7 +744,7 @@ No authorization required
 
 ## DeleteV1PageReact
 
-> CreateV1PageReact DeleteV1PageReact(ctx, tenantId).UrlId(urlId).Execute()
+> CreateV1PageReact DeleteV1PageReact(ctx, tenantId).UrlId(urlId).Sso(sso).Execute()
 
 
 
@@ -754,10 +763,11 @@ import (
 func main() {
 	tenantId := "tenantId_example" // string | 
 	urlId := "urlId_example" // string | 
+	sso := "sso_example" // string |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PublicAPI.DeleteV1PageReact(context.Background(), tenantId).UrlId(urlId).Execute()
+	resp, r, err := apiClient.PublicAPI.DeleteV1PageReact(context.Background(), tenantId).UrlId(urlId).Sso(sso).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `PublicAPI.DeleteV1PageReact``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -784,6 +794,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **urlId** | **string** |  | 
+ **sso** | **string** |  | 
 
 ### Return type
 
@@ -805,7 +816,7 @@ No authorization required
 
 ## DeleteV2PageReact
 
-> CreateV1PageReact DeleteV2PageReact(ctx, tenantId).UrlId(urlId).Id(id).Execute()
+> CreateV1PageReact DeleteV2PageReact(ctx, tenantId).UrlId(urlId).Id(id).Sso(sso).Execute()
 
 
 
@@ -825,10 +836,11 @@ func main() {
 	tenantId := "tenantId_example" // string | 
 	urlId := "urlId_example" // string | 
 	id := "id_example" // string | 
+	sso := "sso_example" // string |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PublicAPI.DeleteV2PageReact(context.Background(), tenantId).UrlId(urlId).Id(id).Execute()
+	resp, r, err := apiClient.PublicAPI.DeleteV2PageReact(context.Background(), tenantId).UrlId(urlId).Id(id).Sso(sso).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `PublicAPI.DeleteV2PageReact``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -856,6 +868,7 @@ Name | Type | Description  | Notes
 
  **urlId** | **string** |  | 
  **id** | **string** |  | 
+ **sso** | **string** |  | 
 
 ### Return type
 
@@ -1177,7 +1190,7 @@ No authorization required
 
 ## GetCommentsPublic
 
-> GetCommentsResponseWithPresencePublicComment GetCommentsPublic(ctx, tenantId).UrlId(urlId).Page(page).Direction(direction).Sso(sso).Skip(skip).SkipChildren(skipChildren).Limit(limit).LimitChildren(limitChildren).CountChildren(countChildren).FetchPageForCommentId(fetchPageForCommentId).IncludeConfig(includeConfig).CountAll(countAll).Includei10n(includei10n).Locale(locale).Modules(modules).IsCrawler(isCrawler).IncludeNotificationCount(includeNotificationCount).AsTree(asTree).MaxTreeDepth(maxTreeDepth).UseFullTranslationIds(useFullTranslationIds).ParentId(parentId).SearchText(searchText).HashTags(hashTags).UserId(userId).CustomConfigStr(customConfigStr).AfterCommentId(afterCommentId).BeforeCommentId(beforeCommentId).Execute()
+> GetCommentsResponseWithPresencePublicComment GetCommentsPublic(ctx, tenantId).UrlId(urlId).Page(page).Direction(direction).Sso(sso).Skip(skip).SkipChildren(skipChildren).Limit(limit).LimitChildren(limitChildren).CountChildren(countChildren).FetchPageForCommentId(fetchPageForCommentId).IncludeConfig(includeConfig).CountAll(countAll).Includei10n(includei10n).Locale(locale).Modules(modules).IsCrawler(isCrawler).IncludeNotificationCount(includeNotificationCount).AsTree(asTree).MaxTreeDepth(maxTreeDepth).UseFullTranslationIds(useFullTranslationIds).ParentId(parentId).SearchText(searchText).HashTags(hashTags).UserId(userId).CustomConfigStr(customConfigStr).AfterCommentId(afterCommentId).BeforeCommentId(beforeCommentId).QuestionId(questionId).QuestionValue(questionValue).Execute()
 
 
 
@@ -1224,10 +1237,12 @@ func main() {
 	customConfigStr := "customConfigStr_example" // string |  (optional)
 	afterCommentId := "afterCommentId_example" // string |  (optional)
 	beforeCommentId := "beforeCommentId_example" // string |  (optional)
+	questionId := "questionId_example" // string |  (optional)
+	questionValue := int32(56) // int32 |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PublicAPI.GetCommentsPublic(context.Background(), tenantId).UrlId(urlId).Page(page).Direction(direction).Sso(sso).Skip(skip).SkipChildren(skipChildren).Limit(limit).LimitChildren(limitChildren).CountChildren(countChildren).FetchPageForCommentId(fetchPageForCommentId).IncludeConfig(includeConfig).CountAll(countAll).Includei10n(includei10n).Locale(locale).Modules(modules).IsCrawler(isCrawler).IncludeNotificationCount(includeNotificationCount).AsTree(asTree).MaxTreeDepth(maxTreeDepth).UseFullTranslationIds(useFullTranslationIds).ParentId(parentId).SearchText(searchText).HashTags(hashTags).UserId(userId).CustomConfigStr(customConfigStr).AfterCommentId(afterCommentId).BeforeCommentId(beforeCommentId).Execute()
+	resp, r, err := apiClient.PublicAPI.GetCommentsPublic(context.Background(), tenantId).UrlId(urlId).Page(page).Direction(direction).Sso(sso).Skip(skip).SkipChildren(skipChildren).Limit(limit).LimitChildren(limitChildren).CountChildren(countChildren).FetchPageForCommentId(fetchPageForCommentId).IncludeConfig(includeConfig).CountAll(countAll).Includei10n(includei10n).Locale(locale).Modules(modules).IsCrawler(isCrawler).IncludeNotificationCount(includeNotificationCount).AsTree(asTree).MaxTreeDepth(maxTreeDepth).UseFullTranslationIds(useFullTranslationIds).ParentId(parentId).SearchText(searchText).HashTags(hashTags).UserId(userId).CustomConfigStr(customConfigStr).AfterCommentId(afterCommentId).BeforeCommentId(beforeCommentId).QuestionId(questionId).QuestionValue(questionValue).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `PublicAPI.GetCommentsPublic``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1280,6 +1295,8 @@ Name | Type | Description  | Notes
  **customConfigStr** | **string** |  | 
  **afterCommentId** | **string** |  | 
  **beforeCommentId** | **string** |  | 
+ **questionId** | **string** |  | 
+ **questionValue** | **int32** |  | 
 
 ### Return type
 
@@ -2061,6 +2078,87 @@ No authorization required
 [[Back to README]](../README.md)
 
 
+## GetPollVoters
+
+> GetPollVoterNamesSuccessResponse GetPollVoters(ctx, tenantId, commentId).UrlId(urlId).Page(page).Search(search).Sso(sso).Execute()
+
+
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/fastcomments/fastcomments-go/client"
+)
+
+func main() {
+	tenantId := "tenantId_example" // string | 
+	commentId := "commentId_example" // string | 
+	urlId := "urlId_example" // string |  (optional)
+	page := int32(56) // int32 |  (optional)
+	search := "search_example" // string |  (optional)
+	sso := "sso_example" // string |  (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.PublicAPI.GetPollVoters(context.Background(), tenantId, commentId).UrlId(urlId).Page(page).Search(search).Sso(sso).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `PublicAPI.GetPollVoters``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetPollVoters`: GetPollVoterNamesSuccessResponse
+	fmt.Fprintf(os.Stdout, "Response from `PublicAPI.GetPollVoters`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**tenantId** | **string** |  | 
+**commentId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetPollVotersRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **urlId** | **string** |  | 
+ **page** | **int32** |  | 
+ **search** | **string** |  | 
+ **sso** | **string** |  | 
+
+### Return type
+
+[**GetPollVoterNamesSuccessResponse**](GetPollVoterNamesSuccessResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetTranslations
 
 > GetTranslationsResponse GetTranslations(ctx, namespace, component).Locale(locale).UseFullTranslationIds(useFullTranslationIds).Execute()
@@ -2502,7 +2600,7 @@ No authorization required
 
 ## GetV1PageLikes
 
-> GetV1PageLikes GetV1PageLikes(ctx, tenantId).UrlId(urlId).Execute()
+> GetV1PageLikes GetV1PageLikes(ctx, tenantId).UrlId(urlId).Sso(sso).IncludeUserInfo(includeUserInfo).Execute()
 
 
 
@@ -2521,10 +2619,12 @@ import (
 func main() {
 	tenantId := "tenantId_example" // string | 
 	urlId := "urlId_example" // string | 
+	sso := "sso_example" // string |  (optional)
+	includeUserInfo := openapiclient.PageReactIncludeUserInfo("public") // PageReactIncludeUserInfo | When set, returns the users who liked the page (avatars and usernames). Only \"public\" is accepted, which omits private profiles. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PublicAPI.GetV1PageLikes(context.Background(), tenantId).UrlId(urlId).Execute()
+	resp, r, err := apiClient.PublicAPI.GetV1PageLikes(context.Background(), tenantId).UrlId(urlId).Sso(sso).IncludeUserInfo(includeUserInfo).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `PublicAPI.GetV1PageLikes``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2551,6 +2651,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **urlId** | **string** |  | 
+ **sso** | **string** |  | 
+ **includeUserInfo** | [**PageReactIncludeUserInfo**](PageReactIncludeUserInfo.md) | When set, returns the users who liked the page (avatars and usernames). Only \&quot;public\&quot; is accepted, which omits private profiles. | 
 
 ### Return type
 
@@ -2572,7 +2674,7 @@ No authorization required
 
 ## GetV2PageReactUsers
 
-> GetV2PageReactUsersResponse GetV2PageReactUsers(ctx, tenantId).UrlId(urlId).Id(id).Execute()
+> GetV2PageReactUsersResponse GetV2PageReactUsers(ctx, tenantId).UrlId(urlId).Id(id).Sso(sso).Execute()
 
 
 
@@ -2592,10 +2694,11 @@ func main() {
 	tenantId := "tenantId_example" // string | 
 	urlId := "urlId_example" // string | 
 	id := "id_example" // string | 
+	sso := "sso_example" // string |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PublicAPI.GetV2PageReactUsers(context.Background(), tenantId).UrlId(urlId).Id(id).Execute()
+	resp, r, err := apiClient.PublicAPI.GetV2PageReactUsers(context.Background(), tenantId).UrlId(urlId).Id(id).Sso(sso).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `PublicAPI.GetV2PageReactUsers``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2623,6 +2726,7 @@ Name | Type | Description  | Notes
 
  **urlId** | **string** |  | 
  **id** | **string** |  | 
+ **sso** | **string** |  | 
 
 ### Return type
 
@@ -2644,7 +2748,7 @@ No authorization required
 
 ## GetV2PageReacts
 
-> GetV2PageReacts GetV2PageReacts(ctx, tenantId).UrlId(urlId).Execute()
+> GetV2PageReacts GetV2PageReacts(ctx, tenantId).UrlId(urlId).Sso(sso).IncludeUserInfo(includeUserInfo).Execute()
 
 
 
@@ -2663,10 +2767,12 @@ import (
 func main() {
 	tenantId := "tenantId_example" // string | 
 	urlId := "urlId_example" // string | 
+	sso := "sso_example" // string |  (optional)
+	includeUserInfo := openapiclient.PageReactIncludeUserInfo("public") // PageReactIncludeUserInfo | When set, returns the users for each react id (avatars and usernames). Only \"public\" is accepted, which omits private profiles. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PublicAPI.GetV2PageReacts(context.Background(), tenantId).UrlId(urlId).Execute()
+	resp, r, err := apiClient.PublicAPI.GetV2PageReacts(context.Background(), tenantId).UrlId(urlId).Sso(sso).IncludeUserInfo(includeUserInfo).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `PublicAPI.GetV2PageReacts``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2693,6 +2799,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **urlId** | **string** |  | 
+ **sso** | **string** |  | 
+ **includeUserInfo** | [**PageReactIncludeUserInfo**](PageReactIncludeUserInfo.md) | When set, returns the users for each react id (avatars and usernames). Only \&quot;public\&quot; is accepted, which omits private profiles. | 
 
 ### Return type
 
@@ -3284,6 +3392,84 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**PublicAPISetCommentTextResponse**](PublicAPISetCommentTextResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## TranslateComments
+
+> CommentTranslationsResponse TranslateComments(ctx, tenantId).UrlId(urlId).CommentTranslationsRequest(commentTranslationsRequest).Sso(sso).Locale(locale).Execute()
+
+
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/fastcomments/fastcomments-go/client"
+)
+
+func main() {
+	tenantId := "tenantId_example" // string | 
+	urlId := "urlId_example" // string | 
+	commentTranslationsRequest := *openapiclient.NewCommentTranslationsRequest([]string{"CommentIds_example"}) // CommentTranslationsRequest | 
+	sso := "sso_example" // string |  (optional)
+	locale := "locale_example" // string |  (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.PublicAPI.TranslateComments(context.Background(), tenantId).UrlId(urlId).CommentTranslationsRequest(commentTranslationsRequest).Sso(sso).Locale(locale).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `PublicAPI.TranslateComments``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `TranslateComments`: CommentTranslationsResponse
+	fmt.Fprintf(os.Stdout, "Response from `PublicAPI.TranslateComments`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**tenantId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiTranslateCommentsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **urlId** | **string** |  | 
+ **commentTranslationsRequest** | [**CommentTranslationsRequest**](CommentTranslationsRequest.md) |  | 
+ **sso** | **string** |  | 
+ **locale** | **string** |  | 
+
+### Return type
+
+[**CommentTranslationsResponse**](CommentTranslationsResponse.md)
 
 ### Authorization
 
@@ -3976,6 +4162,85 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**VoteResponse**](VoteResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## VotePoll
+
+> VotePollResponse VotePoll(ctx, tenantId, commentId).VotePollBody(votePollBody).UrlId(urlId).BroadcastId(broadcastId).Sso(sso).Execute()
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/fastcomments/fastcomments-go/client"
+)
+
+func main() {
+	tenantId := "tenantId_example" // string | 
+	commentId := "commentId_example" // string | 
+	votePollBody := *openapiclient.NewVotePollBody("OptionId_example") // VotePollBody | 
+	urlId := "urlId_example" // string |  (optional)
+	broadcastId := "broadcastId_example" // string |  (optional)
+	sso := "sso_example" // string |  (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.PublicAPI.VotePoll(context.Background(), tenantId, commentId).VotePollBody(votePollBody).UrlId(urlId).BroadcastId(broadcastId).Sso(sso).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `PublicAPI.VotePoll``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `VotePoll`: VotePollResponse
+	fmt.Fprintf(os.Stdout, "Response from `PublicAPI.VotePoll`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**tenantId** | **string** |  | 
+**commentId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiVotePollRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **votePollBody** | [**VotePollBody**](VotePollBody.md) |  | 
+ **urlId** | **string** |  | 
+ **broadcastId** | **string** |  | 
+ **sso** | **string** |  | 
+
+### Return type
+
+[**VotePollResponse**](VotePollResponse.md)
 
 ### Authorization
 

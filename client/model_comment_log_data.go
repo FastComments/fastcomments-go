@@ -48,6 +48,7 @@ type CommentLogData struct {
 	VotesDownAfter NullableFloat64 `json:"votesDownAfter,omitempty"`
 	RepeatAction *RepeatCommentHandlingAction `json:"repeatAction,omitempty"`
 	Reason *RepeatCommentCheckIgnoredReason `json:"reason,omitempty"`
+	SkipReason *string `json:"skipReason,omitempty"`
 	OtherData interface{} `json:"otherData,omitempty"`
 	SpamBefore *bool `json:"spamBefore,omitempty"`
 	SpamAfter *bool `json:"spamAfter,omitempty"`
@@ -67,7 +68,13 @@ type CommentLogData struct {
 	InvalidLocale *string `json:"invalidLocale,omitempty"`
 	DetectedLocale *string `json:"detectedLocale,omitempty"`
 	DetectedLanguage *string `json:"detectedLanguage,omitempty"`
+	RecipientUserId *string `json:"recipientUserId,omitempty"`
+	NotifySkipReason *NotificationSkipReason `json:"notifySkipReason,omitempty"`
+	EmailQueued *bool `json:"emailQueued,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _CommentLogData CommentLogData
 
 // NewCommentLogData instantiates a new CommentLogData object
 // This constructor will assign default values to properties that have it defined,
@@ -1042,6 +1049,38 @@ func (o *CommentLogData) SetReason(v RepeatCommentCheckIgnoredReason) {
 	o.Reason = &v
 }
 
+// GetSkipReason returns the SkipReason field value if set, zero value otherwise.
+func (o *CommentLogData) GetSkipReason() string {
+	if o == nil || IsNil(o.SkipReason) {
+		var ret string
+		return ret
+	}
+	return *o.SkipReason
+}
+
+// GetSkipReasonOk returns a tuple with the SkipReason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CommentLogData) GetSkipReasonOk() (*string, bool) {
+	if o == nil || IsNil(o.SkipReason) {
+		return nil, false
+	}
+	return o.SkipReason, true
+}
+
+// HasSkipReason returns a boolean if a field has been set.
+func (o *CommentLogData) HasSkipReason() bool {
+	if o != nil && !IsNil(o.SkipReason) {
+		return true
+	}
+
+	return false
+}
+
+// SetSkipReason gets a reference to the given string and assigns it to the SkipReason field.
+func (o *CommentLogData) SetSkipReason(v string) {
+	o.SkipReason = &v
+}
+
 // GetOtherData returns the OtherData field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CommentLogData) GetOtherData() interface{} {
 	if o == nil {
@@ -1681,6 +1720,102 @@ func (o *CommentLogData) SetDetectedLanguage(v string) {
 	o.DetectedLanguage = &v
 }
 
+// GetRecipientUserId returns the RecipientUserId field value if set, zero value otherwise.
+func (o *CommentLogData) GetRecipientUserId() string {
+	if o == nil || IsNil(o.RecipientUserId) {
+		var ret string
+		return ret
+	}
+	return *o.RecipientUserId
+}
+
+// GetRecipientUserIdOk returns a tuple with the RecipientUserId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CommentLogData) GetRecipientUserIdOk() (*string, bool) {
+	if o == nil || IsNil(o.RecipientUserId) {
+		return nil, false
+	}
+	return o.RecipientUserId, true
+}
+
+// HasRecipientUserId returns a boolean if a field has been set.
+func (o *CommentLogData) HasRecipientUserId() bool {
+	if o != nil && !IsNil(o.RecipientUserId) {
+		return true
+	}
+
+	return false
+}
+
+// SetRecipientUserId gets a reference to the given string and assigns it to the RecipientUserId field.
+func (o *CommentLogData) SetRecipientUserId(v string) {
+	o.RecipientUserId = &v
+}
+
+// GetNotifySkipReason returns the NotifySkipReason field value if set, zero value otherwise.
+func (o *CommentLogData) GetNotifySkipReason() NotificationSkipReason {
+	if o == nil || IsNil(o.NotifySkipReason) {
+		var ret NotificationSkipReason
+		return ret
+	}
+	return *o.NotifySkipReason
+}
+
+// GetNotifySkipReasonOk returns a tuple with the NotifySkipReason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CommentLogData) GetNotifySkipReasonOk() (*NotificationSkipReason, bool) {
+	if o == nil || IsNil(o.NotifySkipReason) {
+		return nil, false
+	}
+	return o.NotifySkipReason, true
+}
+
+// HasNotifySkipReason returns a boolean if a field has been set.
+func (o *CommentLogData) HasNotifySkipReason() bool {
+	if o != nil && !IsNil(o.NotifySkipReason) {
+		return true
+	}
+
+	return false
+}
+
+// SetNotifySkipReason gets a reference to the given NotificationSkipReason and assigns it to the NotifySkipReason field.
+func (o *CommentLogData) SetNotifySkipReason(v NotificationSkipReason) {
+	o.NotifySkipReason = &v
+}
+
+// GetEmailQueued returns the EmailQueued field value if set, zero value otherwise.
+func (o *CommentLogData) GetEmailQueued() bool {
+	if o == nil || IsNil(o.EmailQueued) {
+		var ret bool
+		return ret
+	}
+	return *o.EmailQueued
+}
+
+// GetEmailQueuedOk returns a tuple with the EmailQueued field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CommentLogData) GetEmailQueuedOk() (*bool, bool) {
+	if o == nil || IsNil(o.EmailQueued) {
+		return nil, false
+	}
+	return o.EmailQueued, true
+}
+
+// HasEmailQueued returns a boolean if a field has been set.
+func (o *CommentLogData) HasEmailQueued() bool {
+	if o != nil && !IsNil(o.EmailQueued) {
+		return true
+	}
+
+	return false
+}
+
+// SetEmailQueued gets a reference to the given bool and assigns it to the EmailQueued field.
+func (o *CommentLogData) SetEmailQueued(v bool) {
+	o.EmailQueued = &v
+}
+
 func (o CommentLogData) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -1775,6 +1910,9 @@ func (o CommentLogData) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Reason) {
 		toSerialize["reason"] = o.Reason
 	}
+	if !IsNil(o.SkipReason) {
+		toSerialize["skipReason"] = o.SkipReason
+	}
 	if o.OtherData != nil {
 		toSerialize["otherData"] = o.OtherData
 	}
@@ -1832,7 +1970,92 @@ func (o CommentLogData) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DetectedLanguage) {
 		toSerialize["detectedLanguage"] = o.DetectedLanguage
 	}
+	if !IsNil(o.RecipientUserId) {
+		toSerialize["recipientUserId"] = o.RecipientUserId
+	}
+	if !IsNil(o.NotifySkipReason) {
+		toSerialize["notifySkipReason"] = o.NotifySkipReason
+	}
+	if !IsNil(o.EmailQueued) {
+		toSerialize["emailQueued"] = o.EmailQueued
+	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *CommentLogData) UnmarshalJSON(data []byte) (err error) {
+	varCommentLogData := _CommentLogData{}
+
+	err = json.Unmarshal(data, &varCommentLogData)
+
+	if err != nil {
+		return err
+	}
+
+	*o = CommentLogData(varCommentLogData)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "clearContent")
+		delete(additionalProperties, "isDeletedUser")
+		delete(additionalProperties, "phrase")
+		delete(additionalProperties, "badWord")
+		delete(additionalProperties, "word")
+		delete(additionalProperties, "locale")
+		delete(additionalProperties, "tenantBadgeId")
+		delete(additionalProperties, "badgeId")
+		delete(additionalProperties, "wasLoggedIn")
+		delete(additionalProperties, "foundUser")
+		delete(additionalProperties, "verified")
+		delete(additionalProperties, "engine")
+		delete(additionalProperties, "engineResponse")
+		delete(additionalProperties, "engineTokens")
+		delete(additionalProperties, "trustFactor")
+		delete(additionalProperties, "source")
+		delete(additionalProperties, "rule")
+		delete(additionalProperties, "userId")
+		delete(additionalProperties, "subscribers")
+		delete(additionalProperties, "notificationCount")
+		delete(additionalProperties, "votesBefore")
+		delete(additionalProperties, "votesUpBefore")
+		delete(additionalProperties, "votesDownBefore")
+		delete(additionalProperties, "votesAfter")
+		delete(additionalProperties, "votesUpAfter")
+		delete(additionalProperties, "votesDownAfter")
+		delete(additionalProperties, "repeatAction")
+		delete(additionalProperties, "reason")
+		delete(additionalProperties, "skipReason")
+		delete(additionalProperties, "otherData")
+		delete(additionalProperties, "spamBefore")
+		delete(additionalProperties, "spamAfter")
+		delete(additionalProperties, "permanentFlag")
+		delete(additionalProperties, "approvedBefore")
+		delete(additionalProperties, "approvedAfter")
+		delete(additionalProperties, "reviewedBefore")
+		delete(additionalProperties, "reviewedAfter")
+		delete(additionalProperties, "textBefore")
+		delete(additionalProperties, "textAfter")
+		delete(additionalProperties, "expireBefore")
+		delete(additionalProperties, "expireAfter")
+		delete(additionalProperties, "flagCountBefore")
+		delete(additionalProperties, "trustFactorBefore")
+		delete(additionalProperties, "trustFactorAfter")
+		delete(additionalProperties, "referencedCommentId")
+		delete(additionalProperties, "invalidLocale")
+		delete(additionalProperties, "detectedLocale")
+		delete(additionalProperties, "detectedLanguage")
+		delete(additionalProperties, "recipientUserId")
+		delete(additionalProperties, "notifySkipReason")
+		delete(additionalProperties, "emailQueued")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableCommentLogData struct {

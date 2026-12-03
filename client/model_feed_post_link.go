@@ -23,7 +23,10 @@ type FeedPostLink struct {
 	Title *string `json:"title,omitempty"`
 	Description *string `json:"description,omitempty"`
 	Url *string `json:"url,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _FeedPostLink FeedPostLink
 
 // NewFeedPostLink instantiates a new FeedPostLink object
 // This constructor will assign default values to properties that have it defined,
@@ -192,7 +195,36 @@ func (o FeedPostLink) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Url) {
 		toSerialize["url"] = o.Url
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *FeedPostLink) UnmarshalJSON(data []byte) (err error) {
+	varFeedPostLink := _FeedPostLink{}
+
+	err = json.Unmarshal(data, &varFeedPostLink)
+
+	if err != nil {
+		return err
+	}
+
+	*o = FeedPostLink(varFeedPostLink)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "text")
+		delete(additionalProperties, "title")
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "url")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableFeedPostLink struct {

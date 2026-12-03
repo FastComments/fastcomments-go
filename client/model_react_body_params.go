@@ -20,7 +20,10 @@ var _ MappedNullable = &ReactBodyParams{}
 // ReactBodyParams struct for ReactBodyParams
 type ReactBodyParams struct {
 	ReactType *string `json:"reactType,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ReactBodyParams ReactBodyParams
 
 // NewReactBodyParams instantiates a new ReactBodyParams object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o ReactBodyParams) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ReactType) {
 		toSerialize["reactType"] = o.ReactType
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ReactBodyParams) UnmarshalJSON(data []byte) (err error) {
+	varReactBodyParams := _ReactBodyParams{}
+
+	err = json.Unmarshal(data, &varReactBodyParams)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ReactBodyParams(varReactBodyParams)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "reactType")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableReactBodyParams struct {

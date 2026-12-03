@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -26,6 +25,7 @@ type CommentUserMentionInfo struct {
 	RawTag *string `json:"rawTag,omitempty"`
 	Type *string `json:"type,omitempty"`
 	Sent *bool `json:"sent,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CommentUserMentionInfo CommentUserMentionInfo
@@ -214,6 +214,11 @@ func (o CommentUserMentionInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Sent) {
 		toSerialize["sent"] = o.Sent
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -242,15 +247,24 @@ func (o *CommentUserMentionInfo) UnmarshalJSON(data []byte) (err error) {
 
 	varCommentUserMentionInfo := _CommentUserMentionInfo{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCommentUserMentionInfo)
+	err = json.Unmarshal(data, &varCommentUserMentionInfo)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CommentUserMentionInfo(varCommentUserMentionInfo)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "tag")
+		delete(additionalProperties, "rawTag")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "sent")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -26,6 +25,7 @@ type UserNotificationCount struct {
 	Count float64 `json:"count"`
 	CreatedAt time.Time `json:"createdAt"`
 	ExpireAt time.Time `json:"expireAt"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UserNotificationCount UserNotificationCount
@@ -161,6 +161,11 @@ func (o UserNotificationCount) ToMap() (map[string]interface{}, error) {
 	toSerialize["count"] = o.Count
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["expireAt"] = o.ExpireAt
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -191,15 +196,23 @@ func (o *UserNotificationCount) UnmarshalJSON(data []byte) (err error) {
 
 	varUserNotificationCount := _UserNotificationCount{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUserNotificationCount)
+	err = json.Unmarshal(data, &varUserNotificationCount)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UserNotificationCount(varUserNotificationCount)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "_id")
+		delete(additionalProperties, "count")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "expireAt")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

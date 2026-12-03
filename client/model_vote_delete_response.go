@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &VoteDeleteResponse{}
 type VoteDeleteResponse struct {
 	Status APIStatus `json:"status"`
 	WasPendingVote *bool `json:"wasPendingVote,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _VoteDeleteResponse VoteDeleteResponse
@@ -115,6 +115,11 @@ func (o VoteDeleteResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.WasPendingVote) {
 		toSerialize["wasPendingVote"] = o.WasPendingVote
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -142,15 +147,21 @@ func (o *VoteDeleteResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varVoteDeleteResponse := _VoteDeleteResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varVoteDeleteResponse)
+	err = json.Unmarshal(data, &varVoteDeleteResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = VoteDeleteResponse(varVoteDeleteResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "wasPendingVote")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

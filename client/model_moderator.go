@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -41,6 +40,7 @@ type Moderator struct {
 	CreatedAt time.Time `json:"createdAt"`
 	ModerationGroupIds []string `json:"moderationGroupIds"`
 	IsEmailSuppressed *bool `json:"isEmailSuppressed,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _Moderator Moderator
@@ -587,6 +587,11 @@ func (o Moderator) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.IsEmailSuppressed) {
 		toSerialize["isEmailSuppressed"] = o.IsEmailSuppressed
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -631,15 +636,38 @@ func (o *Moderator) UnmarshalJSON(data []byte) (err error) {
 
 	varModerator := _Moderator{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varModerator)
+	err = json.Unmarshal(data, &varModerator)
 
 	if err != nil {
 		return err
 	}
 
 	*o = Moderator(varModerator)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "_id")
+		delete(additionalProperties, "tenantId")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "userId")
+		delete(additionalProperties, "acceptedInvite")
+		delete(additionalProperties, "email")
+		delete(additionalProperties, "markReviewedCount")
+		delete(additionalProperties, "deletedCount")
+		delete(additionalProperties, "markedSpamCount")
+		delete(additionalProperties, "markedNotSpamCount")
+		delete(additionalProperties, "approvedCount")
+		delete(additionalProperties, "unApprovedCount")
+		delete(additionalProperties, "editedCount")
+		delete(additionalProperties, "bannedCount")
+		delete(additionalProperties, "unFlaggedCount")
+		delete(additionalProperties, "verificationId")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "moderationGroupIds")
+		delete(additionalProperties, "isEmailSuppressed")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

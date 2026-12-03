@@ -23,7 +23,10 @@ type APIBanUserChangeLog struct {
 	UpdatedBannedUserId *string `json:"updatedBannedUserId,omitempty"`
 	DeletedBannedUsers []APIBannedUser `json:"deletedBannedUsers,omitempty"`
 	ChangedValuesBefore *APIBanUserChangedValues `json:"changedValuesBefore,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _APIBanUserChangeLog APIBanUserChangeLog
 
 // NewAPIBanUserChangeLog instantiates a new APIBanUserChangeLog object
 // This constructor will assign default values to properties that have it defined,
@@ -192,7 +195,36 @@ func (o APIBanUserChangeLog) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ChangedValuesBefore) {
 		toSerialize["changedValuesBefore"] = o.ChangedValuesBefore
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *APIBanUserChangeLog) UnmarshalJSON(data []byte) (err error) {
+	varAPIBanUserChangeLog := _APIBanUserChangeLog{}
+
+	err = json.Unmarshal(data, &varAPIBanUserChangeLog)
+
+	if err != nil {
+		return err
+	}
+
+	*o = APIBanUserChangeLog(varAPIBanUserChangeLog)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "createdBannedUserId")
+		delete(additionalProperties, "updatedBannedUserId")
+		delete(additionalProperties, "deletedBannedUsers")
+		delete(additionalProperties, "changedValuesBefore")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableAPIBanUserChangeLog struct {

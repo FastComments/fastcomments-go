@@ -20,7 +20,10 @@ var _ MappedNullable = &UpdateUserBadgeParams{}
 // UpdateUserBadgeParams struct for UpdateUserBadgeParams
 type UpdateUserBadgeParams struct {
 	DisplayedOnComments *bool `json:"displayedOnComments,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _UpdateUserBadgeParams UpdateUserBadgeParams
 
 // NewUpdateUserBadgeParams instantiates a new UpdateUserBadgeParams object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o UpdateUserBadgeParams) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DisplayedOnComments) {
 		toSerialize["displayedOnComments"] = o.DisplayedOnComments
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *UpdateUserBadgeParams) UnmarshalJSON(data []byte) (err error) {
+	varUpdateUserBadgeParams := _UpdateUserBadgeParams{}
+
+	err = json.Unmarshal(data, &varUpdateUserBadgeParams)
+
+	if err != nil {
+		return err
+	}
+
+	*o = UpdateUserBadgeParams(varUpdateUserBadgeParams)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "displayedOnComments")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableUpdateUserBadgeParams struct {

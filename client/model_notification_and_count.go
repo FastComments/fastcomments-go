@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &NotificationAndCount{}
 type NotificationAndCount struct {
 	Type NotificationType `json:"type"`
 	Count int64 `json:"count"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _NotificationAndCount NotificationAndCount
@@ -106,6 +106,11 @@ func (o NotificationAndCount) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["type"] = o.Type
 	toSerialize["count"] = o.Count
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *NotificationAndCount) UnmarshalJSON(data []byte) (err error) {
 
 	varNotificationAndCount := _NotificationAndCount{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varNotificationAndCount)
+	err = json.Unmarshal(data, &varNotificationAndCount)
 
 	if err != nil {
 		return err
 	}
 
 	*o = NotificationAndCount(varNotificationAndCount)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "count")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

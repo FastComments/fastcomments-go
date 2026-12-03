@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -26,6 +25,7 @@ type VoteResponse struct {
 	IsVerified *bool `json:"isVerified,omitempty"`
 	User *VoteResponseUser `json:"user,omitempty"`
 	EditKey *string `json:"editKey,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _VoteResponse VoteResponse
@@ -223,6 +223,11 @@ func (o VoteResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.EditKey) {
 		toSerialize["editKey"] = o.EditKey
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -250,15 +255,24 @@ func (o *VoteResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varVoteResponse := _VoteResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varVoteResponse)
+	err = json.Unmarshal(data, &varVoteResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = VoteResponse(varVoteResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "voteId")
+		delete(additionalProperties, "isVerified")
+		delete(additionalProperties, "user")
+		delete(additionalProperties, "editKey")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

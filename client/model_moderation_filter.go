@@ -33,7 +33,10 @@ type ModerationFilter struct {
 	CommentTextSearch []string `json:"commentTextSearch,omitempty"`
 	// Set by the `exact=\"...\"` search syntax. The comment text must equal this value exactly (case-sensitive, full-string), as opposed to the substring matching of commentTextSearch.
 	ExactCommentText *string `json:"exactCommentText,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ModerationFilter ModerationFilter
 
 // NewModerationFilter instantiates a new ModerationFilter object
 // This constructor will assign default values to properties that have it defined,
@@ -482,7 +485,44 @@ func (o ModerationFilter) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ExactCommentText) {
 		toSerialize["exactCommentText"] = o.ExactCommentText
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ModerationFilter) UnmarshalJSON(data []byte) (err error) {
+	varModerationFilter := _ModerationFilter{}
+
+	err = json.Unmarshal(data, &varModerationFilter)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ModerationFilter(varModerationFilter)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "reviewed")
+		delete(additionalProperties, "approved")
+		delete(additionalProperties, "isSpam")
+		delete(additionalProperties, "isBannedUser")
+		delete(additionalProperties, "isLocked")
+		delete(additionalProperties, "flagCountGt")
+		delete(additionalProperties, "userId")
+		delete(additionalProperties, "urlId")
+		delete(additionalProperties, "domain")
+		delete(additionalProperties, "moderationGroupIds")
+		delete(additionalProperties, "commentTextSearch")
+		delete(additionalProperties, "exactCommentText")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableModerationFilter struct {

@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -42,6 +41,7 @@ type RenderableUserNotification struct {
 	Url string `json:"url"`
 	UrlId string `json:"urlId"`
 	Id string `json:"_id"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _RenderableUserNotification RenderableUserNotification
@@ -768,6 +768,11 @@ func (o RenderableUserNotification) ToMap() (map[string]interface{}, error) {
 	toSerialize["url"] = o.Url
 	toSerialize["urlId"] = o.UrlId
 	toSerialize["_id"] = o.Id
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -804,15 +809,40 @@ func (o *RenderableUserNotification) UnmarshalJSON(data []byte) (err error) {
 
 	varRenderableUserNotification := _RenderableUserNotification{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varRenderableUserNotification)
+	err = json.Unmarshal(data, &varRenderableUserNotification)
 
 	if err != nil {
 		return err
 	}
 
 	*o = RenderableUserNotification(varRenderableUserNotification)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "conversationId")
+		delete(additionalProperties, "contextHTML")
+		delete(additionalProperties, "fromUserNames")
+		delete(additionalProperties, "fromUserIds")
+		delete(additionalProperties, "relatedIds")
+		delete(additionalProperties, "count")
+		delete(additionalProperties, "optedOut")
+		delete(additionalProperties, "fromUserAvatarSrc")
+		delete(additionalProperties, "fromUserId")
+		delete(additionalProperties, "fromUserName")
+		delete(additionalProperties, "fromCommentId")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "sent")
+		delete(additionalProperties, "viewed")
+		delete(additionalProperties, "relatedObjectId")
+		delete(additionalProperties, "relatedObjectType")
+		delete(additionalProperties, "pageTitle")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "urlId")
+		delete(additionalProperties, "_id")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ModerationPageSearchResponse{}
 type ModerationPageSearchResponse struct {
 	Pages []ModerationPageSearchProjected `json:"pages"`
 	Status APIStatus `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ModerationPageSearchResponse ModerationPageSearchResponse
@@ -106,6 +106,11 @@ func (o ModerationPageSearchResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["pages"] = o.Pages
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *ModerationPageSearchResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varModerationPageSearchResponse := _ModerationPageSearchResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varModerationPageSearchResponse)
+	err = json.Unmarshal(data, &varModerationPageSearchResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ModerationPageSearchResponse(varModerationPageSearchResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "pages")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

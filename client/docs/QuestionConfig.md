@@ -14,16 +14,19 @@ Name | Type | Description | Notes
 **CreatedBy** | **string** |  | 
 **UsedCount** | **float64** |  | 
 **LastUsed** | **time.Time** |  | 
-**Type** | **string** |  | 
+**Type** | **string** | One of nps, slider, star, thumbs, choice, multi, emoji, scale. Answers: nps 0-10, slider min-max, star 1-numStars, thumbs 1 (up) or 0 (down), choice &#x3D; option index, multi &#x3D; option indexes (values), emoji/scale &#x3D; option index + 1. | 
 **NumStars** | **float64** |  | 
 **Min** | **float64** |  | 
 **Max** | **float64** |  | 
 **DefaultValue** | **float64** |  | 
 **LabelNegative** | **string** |  | 
 **LabelPositive** | **string** |  | 
-**CustomOptions** | [**[]QuestionConfigCustomOptionsInner**](QuestionConfigCustomOptionsInner.md) |  | 
+**CustomOptions** | [**[]QuestionConfigCustomOptionsInner**](QuestionConfigCustomOptionsInner.md) | Option labels for choice, multi, emoji and scale questions. | 
 **SubQuestionIds** | **[]string** |  | 
 **AlwaysShowSubQuestions** | **bool** |  | 
+**SubQuestionConditions** | Pointer to [**[]SubQuestionCondition**](SubQuestionCondition.md) | Sub-questions listed here only show when this question&#39;s answer matches. Others always show. | [optional] 
+**CommentBoxCondition** | Pointer to [**QuestionCondition**](QuestionCondition.md) |  | [optional] 
+**CommentBoxPrompt** | Pointer to **string** | Placeholder for the comment box when commentBoxCondition reveals it. | [optional] 
 **ReportingOrder** | **float64** |  | 
 
 ## Methods
@@ -449,6 +452,81 @@ and a boolean to check if the value has been set.
 
 SetAlwaysShowSubQuestions sets AlwaysShowSubQuestions field to given value.
 
+
+### GetSubQuestionConditions
+
+`func (o *QuestionConfig) GetSubQuestionConditions() []SubQuestionCondition`
+
+GetSubQuestionConditions returns the SubQuestionConditions field if non-nil, zero value otherwise.
+
+### GetSubQuestionConditionsOk
+
+`func (o *QuestionConfig) GetSubQuestionConditionsOk() (*[]SubQuestionCondition, bool)`
+
+GetSubQuestionConditionsOk returns a tuple with the SubQuestionConditions field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSubQuestionConditions
+
+`func (o *QuestionConfig) SetSubQuestionConditions(v []SubQuestionCondition)`
+
+SetSubQuestionConditions sets SubQuestionConditions field to given value.
+
+### HasSubQuestionConditions
+
+`func (o *QuestionConfig) HasSubQuestionConditions() bool`
+
+HasSubQuestionConditions returns a boolean if a field has been set.
+
+### GetCommentBoxCondition
+
+`func (o *QuestionConfig) GetCommentBoxCondition() QuestionCondition`
+
+GetCommentBoxCondition returns the CommentBoxCondition field if non-nil, zero value otherwise.
+
+### GetCommentBoxConditionOk
+
+`func (o *QuestionConfig) GetCommentBoxConditionOk() (*QuestionCondition, bool)`
+
+GetCommentBoxConditionOk returns a tuple with the CommentBoxCondition field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCommentBoxCondition
+
+`func (o *QuestionConfig) SetCommentBoxCondition(v QuestionCondition)`
+
+SetCommentBoxCondition sets CommentBoxCondition field to given value.
+
+### HasCommentBoxCondition
+
+`func (o *QuestionConfig) HasCommentBoxCondition() bool`
+
+HasCommentBoxCondition returns a boolean if a field has been set.
+
+### GetCommentBoxPrompt
+
+`func (o *QuestionConfig) GetCommentBoxPrompt() string`
+
+GetCommentBoxPrompt returns the CommentBoxPrompt field if non-nil, zero value otherwise.
+
+### GetCommentBoxPromptOk
+
+`func (o *QuestionConfig) GetCommentBoxPromptOk() (*string, bool)`
+
+GetCommentBoxPromptOk returns a tuple with the CommentBoxPrompt field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCommentBoxPrompt
+
+`func (o *QuestionConfig) SetCommentBoxPrompt(v string)`
+
+SetCommentBoxPrompt sets CommentBoxPrompt field to given value.
+
+### HasCommentBoxPrompt
+
+`func (o *QuestionConfig) HasCommentBoxPrompt() bool`
+
+HasCommentBoxPrompt returns a boolean if a field has been set.
 
 ### GetReportingOrder
 

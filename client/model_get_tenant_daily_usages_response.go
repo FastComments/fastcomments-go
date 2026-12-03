@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &GetTenantDailyUsagesResponse{}
 type GetTenantDailyUsagesResponse struct {
 	Status APIStatus `json:"status"`
 	TenantDailyUsages []APITenantDailyUsage `json:"tenantDailyUsages"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetTenantDailyUsagesResponse GetTenantDailyUsagesResponse
@@ -106,6 +106,11 @@ func (o GetTenantDailyUsagesResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["status"] = o.Status
 	toSerialize["tenantDailyUsages"] = o.TenantDailyUsages
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *GetTenantDailyUsagesResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGetTenantDailyUsagesResponse := _GetTenantDailyUsagesResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetTenantDailyUsagesResponse)
+	err = json.Unmarshal(data, &varGetTenantDailyUsagesResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetTenantDailyUsagesResponse(varGetTenantDailyUsagesResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "tenantDailyUsages")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ChangeTicketStateResponse{}
 type ChangeTicketStateResponse struct {
 	Status APIStatus `json:"status"`
 	Ticket APITicket `json:"ticket"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ChangeTicketStateResponse ChangeTicketStateResponse
@@ -106,6 +106,11 @@ func (o ChangeTicketStateResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["status"] = o.Status
 	toSerialize["ticket"] = o.Ticket
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *ChangeTicketStateResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varChangeTicketStateResponse := _ChangeTicketStateResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varChangeTicketStateResponse)
+	err = json.Unmarshal(data, &varChangeTicketStateResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ChangeTicketStateResponse(varChangeTicketStateResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "ticket")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

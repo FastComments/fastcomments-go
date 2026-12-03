@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -47,10 +46,12 @@ type APITenant struct {
 	SendProfaneToSpam *bool `json:"sendProfaneToSpam,omitempty"`
 	HasFlexPricing *bool `json:"hasFlexPricing,omitempty"`
 	HasAuditing *bool `json:"hasAuditing,omitempty"`
+	HasDebranding *bool `json:"hasDebranding,omitempty"`
 	FlexLastBilledAmount *float64 `json:"flexLastBilledAmount,omitempty"`
 	DeAnonIpAddr *float64 `json:"deAnonIpAddr,omitempty"`
 	// Construct a type with a set of properties K of type T
 	Meta *map[string]string `json:"meta,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _APITenant APITenant
@@ -805,6 +806,38 @@ func (o *APITenant) SetHasAuditing(v bool) {
 	o.HasAuditing = &v
 }
 
+// GetHasDebranding returns the HasDebranding field value if set, zero value otherwise.
+func (o *APITenant) GetHasDebranding() bool {
+	if o == nil || IsNil(o.HasDebranding) {
+		var ret bool
+		return ret
+	}
+	return *o.HasDebranding
+}
+
+// GetHasDebrandingOk returns a tuple with the HasDebranding field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *APITenant) GetHasDebrandingOk() (*bool, bool) {
+	if o == nil || IsNil(o.HasDebranding) {
+		return nil, false
+	}
+	return o.HasDebranding, true
+}
+
+// HasHasDebranding returns a boolean if a field has been set.
+func (o *APITenant) HasHasDebranding() bool {
+	if o != nil && !IsNil(o.HasDebranding) {
+		return true
+	}
+
+	return false
+}
+
+// SetHasDebranding gets a reference to the given bool and assigns it to the HasDebranding field.
+func (o *APITenant) SetHasDebranding(v bool) {
+	o.HasDebranding = &v
+}
+
 // GetFlexLastBilledAmount returns the FlexLastBilledAmount field value if set, zero value otherwise.
 func (o *APITenant) GetFlexLastBilledAmount() float64 {
 	if o == nil || IsNil(o.FlexLastBilledAmount) {
@@ -964,6 +997,9 @@ func (o APITenant) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.HasAuditing) {
 		toSerialize["hasAuditing"] = o.HasAuditing
 	}
+	if !IsNil(o.HasDebranding) {
+		toSerialize["hasDebranding"] = o.HasDebranding
+	}
 	if !IsNil(o.FlexLastBilledAmount) {
 		toSerialize["flexLastBilledAmount"] = o.FlexLastBilledAmount
 	}
@@ -973,6 +1009,11 @@ func (o APITenant) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Meta) {
 		toSerialize["meta"] = o.Meta
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -1010,15 +1051,48 @@ func (o *APITenant) UnmarshalJSON(data []byte) (err error) {
 
 	varAPITenant := _APITenant{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAPITenant)
+	err = json.Unmarshal(data, &varAPITenant)
 
 	if err != nil {
 		return err
 	}
 
 	*o = APITenant(varAPITenant)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "email")
+		delete(additionalProperties, "signUpDate")
+		delete(additionalProperties, "packageId")
+		delete(additionalProperties, "paymentFrequency")
+		delete(additionalProperties, "billingInfoValid")
+		delete(additionalProperties, "billingHandledExternally")
+		delete(additionalProperties, "createdBy")
+		delete(additionalProperties, "isSetup")
+		delete(additionalProperties, "domainConfiguration")
+		delete(additionalProperties, "billingInfo")
+		delete(additionalProperties, "stripeCustomerId")
+		delete(additionalProperties, "stripeSubscriptionId")
+		delete(additionalProperties, "stripePlanId")
+		delete(additionalProperties, "enableProfanityFilter")
+		delete(additionalProperties, "enableSpamFilter")
+		delete(additionalProperties, "lastBillingIssueReminderDate")
+		delete(additionalProperties, "removeUnverifiedComments")
+		delete(additionalProperties, "unverifiedCommentsTTLms")
+		delete(additionalProperties, "commentsRequireApproval")
+		delete(additionalProperties, "autoApproveCommentOnVerification")
+		delete(additionalProperties, "sendProfaneToSpam")
+		delete(additionalProperties, "hasFlexPricing")
+		delete(additionalProperties, "hasAuditing")
+		delete(additionalProperties, "hasDebranding")
+		delete(additionalProperties, "flexLastBilledAmount")
+		delete(additionalProperties, "deAnonIpAddr")
+		delete(additionalProperties, "meta")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

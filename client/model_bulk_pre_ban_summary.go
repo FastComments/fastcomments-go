@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -27,6 +26,7 @@ type BulkPreBanSummary struct {
 	Emails []string `json:"emails"`
 	UserIds []string `json:"userIds"`
 	IpHashes []string `json:"ipHashes"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BulkPreBanSummary BulkPreBanSummary
@@ -214,6 +214,11 @@ func (o BulkPreBanSummary) ToMap() (map[string]interface{}, error) {
 	toSerialize["emails"] = o.Emails
 	toSerialize["userIds"] = o.UserIds
 	toSerialize["ipHashes"] = o.IpHashes
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -246,15 +251,25 @@ func (o *BulkPreBanSummary) UnmarshalJSON(data []byte) (err error) {
 
 	varBulkPreBanSummary := _BulkPreBanSummary{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBulkPreBanSummary)
+	err = json.Unmarshal(data, &varBulkPreBanSummary)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BulkPreBanSummary(varBulkPreBanSummary)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "totalRelatedCommentCount")
+		delete(additionalProperties, "emailDomains")
+		delete(additionalProperties, "emails")
+		delete(additionalProperties, "userIds")
+		delete(additionalProperties, "ipHashes")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

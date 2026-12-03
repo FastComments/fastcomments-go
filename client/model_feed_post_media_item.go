@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type FeedPostMediaItem struct {
 	Title *string `json:"title,omitempty"`
 	LinkUrl *string `json:"linkUrl,omitempty"`
 	Sizes []FeedPostMediaItemAsset `json:"sizes"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _FeedPostMediaItem FeedPostMediaItem
@@ -151,6 +151,11 @@ func (o FeedPostMediaItem) ToMap() (map[string]interface{}, error) {
 		toSerialize["linkUrl"] = o.LinkUrl
 	}
 	toSerialize["sizes"] = o.Sizes
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -178,15 +183,22 @@ func (o *FeedPostMediaItem) UnmarshalJSON(data []byte) (err error) {
 
 	varFeedPostMediaItem := _FeedPostMediaItem{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varFeedPostMediaItem)
+	err = json.Unmarshal(data, &varFeedPostMediaItem)
 
 	if err != nil {
 		return err
 	}
 
 	*o = FeedPostMediaItem(varFeedPostMediaItem)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "title")
+		delete(additionalProperties, "linkUrl")
+		delete(additionalProperties, "sizes")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

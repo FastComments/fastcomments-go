@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &APIGetCommentsResponse{}
 type APIGetCommentsResponse struct {
 	Status APIStatus `json:"status"`
 	Comments []APIComment `json:"comments"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _APIGetCommentsResponse APIGetCommentsResponse
@@ -106,6 +106,11 @@ func (o APIGetCommentsResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["status"] = o.Status
 	toSerialize["comments"] = o.Comments
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *APIGetCommentsResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varAPIGetCommentsResponse := _APIGetCommentsResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAPIGetCommentsResponse)
+	err = json.Unmarshal(data, &varAPIGetCommentsResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = APIGetCommentsResponse(varAPIGetCommentsResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "comments")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

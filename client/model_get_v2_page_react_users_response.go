@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &GetV2PageReactUsersResponse{}
 type GetV2PageReactUsersResponse struct {
 	UserNames []string `json:"userNames"`
 	Status APIStatus `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetV2PageReactUsersResponse GetV2PageReactUsersResponse
@@ -106,6 +106,11 @@ func (o GetV2PageReactUsersResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["userNames"] = o.UserNames
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *GetV2PageReactUsersResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGetV2PageReactUsersResponse := _GetV2PageReactUsersResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetV2PageReactUsersResponse)
+	err = json.Unmarshal(data, &varGetV2PageReactUsersResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetV2PageReactUsersResponse(varGetV2PageReactUsersResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "userNames")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

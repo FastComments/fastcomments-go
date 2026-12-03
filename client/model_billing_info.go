@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -31,6 +30,9 @@ type BillingInfo struct {
 	Currency NullableString `json:"currency,omitempty"`
 	// Email for invoices.
 	Email *string `json:"email,omitempty"`
+	// VAT / Tax ID for invoices. Only persisted once Stripe has accepted it.
+	VatId NullableString `json:"vatId,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BillingInfo BillingInfo
@@ -276,6 +278,48 @@ func (o *BillingInfo) SetEmail(v string) {
 	o.Email = &v
 }
 
+// GetVatId returns the VatId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BillingInfo) GetVatId() string {
+	if o == nil || IsNil(o.VatId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.VatId.Get()
+}
+
+// GetVatIdOk returns a tuple with the VatId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BillingInfo) GetVatIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.VatId.Get(), o.VatId.IsSet()
+}
+
+// HasVatId returns a boolean if a field has been set.
+func (o *BillingInfo) HasVatId() bool {
+	if o != nil && o.VatId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetVatId gets a reference to the given NullableString and assigns it to the VatId field.
+func (o *BillingInfo) SetVatId(v string) {
+	o.VatId.Set(&v)
+}
+// SetVatIdNil sets the value for VatId to be an explicit nil
+func (o *BillingInfo) SetVatIdNil() {
+	o.VatId.Set(nil)
+}
+
+// UnsetVatId ensures that no value is present for VatId, not even an explicit nil
+func (o *BillingInfo) UnsetVatId() {
+	o.VatId.Unset()
+}
+
 func (o BillingInfo) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -298,6 +342,14 @@ func (o BillingInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Email) {
 		toSerialize["email"] = o.Email
 	}
+	if o.VatId.IsSet() {
+		toSerialize["vatId"] = o.VatId.Get()
+	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -330,15 +382,28 @@ func (o *BillingInfo) UnmarshalJSON(data []byte) (err error) {
 
 	varBillingInfo := _BillingInfo{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBillingInfo)
+	err = json.Unmarshal(data, &varBillingInfo)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BillingInfo(varBillingInfo)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "address")
+		delete(additionalProperties, "city")
+		delete(additionalProperties, "state")
+		delete(additionalProperties, "zip")
+		delete(additionalProperties, "country")
+		delete(additionalProperties, "currency")
+		delete(additionalProperties, "email")
+		delete(additionalProperties, "vatId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -22,6 +21,7 @@ var _ MappedNullable = &DeleteDomainConfigResponse{}
 // DeleteDomainConfigResponse struct for DeleteDomainConfigResponse
 type DeleteDomainConfigResponse struct {
 	Status interface{} `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _DeleteDomainConfigResponse DeleteDomainConfigResponse
@@ -83,6 +83,11 @@ func (o DeleteDomainConfigResponse) ToMap() (map[string]interface{}, error) {
 	if o.Status != nil {
 		toSerialize["status"] = o.Status
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -110,15 +115,20 @@ func (o *DeleteDomainConfigResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varDeleteDomainConfigResponse := _DeleteDomainConfigResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varDeleteDomainConfigResponse)
+	err = json.Unmarshal(data, &varDeleteDomainConfigResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = DeleteDomainConfigResponse(varDeleteDomainConfigResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

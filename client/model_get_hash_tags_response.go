@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &GetHashTagsResponse{}
 type GetHashTagsResponse struct {
 	Status APIStatus `json:"status"`
 	HashTags []TenantHashTag `json:"hashTags"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetHashTagsResponse GetHashTagsResponse
@@ -106,6 +106,11 @@ func (o GetHashTagsResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["status"] = o.Status
 	toSerialize["hashTags"] = o.HashTags
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *GetHashTagsResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGetHashTagsResponse := _GetHashTagsResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetHashTagsResponse)
+	err = json.Unmarshal(data, &varGetHashTagsResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetHashTagsResponse(varGetHashTagsResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "hashTags")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

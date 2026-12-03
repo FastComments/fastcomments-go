@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &GetPendingWebhookEventsResponse{}
 type GetPendingWebhookEventsResponse struct {
 	Status APIStatus `json:"status"`
 	PendingWebhookEvents []PendingCommentToSyncOutbound `json:"pendingWebhookEvents"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetPendingWebhookEventsResponse GetPendingWebhookEventsResponse
@@ -106,6 +106,11 @@ func (o GetPendingWebhookEventsResponse) ToMap() (map[string]interface{}, error)
 	toSerialize := map[string]interface{}{}
 	toSerialize["status"] = o.Status
 	toSerialize["pendingWebhookEvents"] = o.PendingWebhookEvents
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *GetPendingWebhookEventsResponse) UnmarshalJSON(data []byte) (err error)
 
 	varGetPendingWebhookEventsResponse := _GetPendingWebhookEventsResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetPendingWebhookEventsResponse)
+	err = json.Unmarshal(data, &varGetPendingWebhookEventsResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetPendingWebhookEventsResponse(varGetPendingWebhookEventsResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "pendingWebhookEvents")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &APIModerateGetUserBanPreferencesResponse{}
 type APIModerateGetUserBanPreferencesResponse struct {
 	Preferences NullableAPIModerateUserBanPreferences `json:"preferences"`
 	Status APIStatus `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _APIModerateGetUserBanPreferencesResponse APIModerateGetUserBanPreferencesResponse
@@ -108,6 +108,11 @@ func (o APIModerateGetUserBanPreferencesResponse) ToMap() (map[string]interface{
 	toSerialize := map[string]interface{}{}
 	toSerialize["preferences"] = o.Preferences.Get()
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *APIModerateGetUserBanPreferencesResponse) UnmarshalJSON(data []byte) (e
 
 	varAPIModerateGetUserBanPreferencesResponse := _APIModerateGetUserBanPreferencesResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAPIModerateGetUserBanPreferencesResponse)
+	err = json.Unmarshal(data, &varAPIModerateGetUserBanPreferencesResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = APIModerateGetUserBanPreferencesResponse(varAPIModerateGetUserBanPreferencesResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "preferences")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

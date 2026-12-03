@@ -15,9 +15,11 @@ Method | HTTP request | Description
 [**BulkAggregateQuestionResults**](DefaultAPI.md#BulkAggregateQuestionResults) | **Post** /api/v1/question-results-aggregation/bulk | 
 [**ChangeTicketState**](DefaultAPI.md#ChangeTicketState) | **Patch** /api/v1/tickets/{id}/state | 
 [**CombineCommentsWithQuestionResults**](DefaultAPI.md#CombineCommentsWithQuestionResults) | **Get** /api/v1/question-results-aggregation/combine/comments | 
+[**CreateAgentTenant**](DefaultAPI.md#CreateAgentTenant) | **Post** /api/v1/agent-tenants | 
 [**CreateEmailTemplate**](DefaultAPI.md#CreateEmailTemplate) | **Post** /api/v1/email-templates | 
 [**CreateFeedPost**](DefaultAPI.md#CreateFeedPost) | **Post** /api/v1/feed-posts | 
 [**CreateModerator**](DefaultAPI.md#CreateModerator) | **Post** /api/v1/moderators | 
+[**CreatePollVote**](DefaultAPI.md#CreatePollVote) | **Post** /api/v1/poll-votes | 
 [**CreateQuestionConfig**](DefaultAPI.md#CreateQuestionConfig) | **Post** /api/v1/question-configs | 
 [**CreateQuestionResult**](DefaultAPI.md#CreateQuestionResult) | **Post** /api/v1/question-results | 
 [**CreateSubscription**](DefaultAPI.md#CreateSubscription) | **Post** /api/v1/subscriptions | 
@@ -27,6 +29,7 @@ Method | HTTP request | Description
 [**CreateTicket**](DefaultAPI.md#CreateTicket) | **Post** /api/v1/tickets | 
 [**CreateUserBadge**](DefaultAPI.md#CreateUserBadge) | **Post** /api/v1/user-badges | 
 [**CreateVote**](DefaultAPI.md#CreateVote) | **Post** /api/v1/votes | 
+[**CreateWebhook**](DefaultAPI.md#CreateWebhook) | **Post** /api/v1/webhooks | 
 [**DeleteComment**](DefaultAPI.md#DeleteComment) | **Delete** /api/v1/comments/{id} | 
 [**DeleteDomainConfig**](DefaultAPI.md#DeleteDomainConfig) | **Delete** /api/v1/domain-configs/{domain} | 
 [**DeleteEmailTemplate**](DefaultAPI.md#DeleteEmailTemplate) | **Delete** /api/v1/email-templates/{id} | 
@@ -36,6 +39,8 @@ Method | HTTP request | Description
 [**DeleteNotificationCount**](DefaultAPI.md#DeleteNotificationCount) | **Delete** /api/v1/notification-count/{id} | 
 [**DeletePage**](DefaultAPI.md#DeletePage) | **Delete** /api/v1/pages/{id} | 
 [**DeletePendingWebhookEvent**](DefaultAPI.md#DeletePendingWebhookEvent) | **Delete** /api/v1/pending-webhook-events/{id} | 
+[**DeletePoll**](DefaultAPI.md#DeletePoll) | **Delete** /api/v1/polls/{commentId} | 
+[**DeletePollVote**](DefaultAPI.md#DeletePollVote) | **Delete** /api/v1/poll-votes/{id} | 
 [**DeleteQuestionConfig**](DefaultAPI.md#DeleteQuestionConfig) | **Delete** /api/v1/question-configs/{id} | 
 [**DeleteQuestionResult**](DefaultAPI.md#DeleteQuestionResult) | **Delete** /api/v1/question-results/{id} | 
 [**DeleteSSOUser**](DefaultAPI.md#DeleteSSOUser) | **Delete** /api/v1/sso-users/{id} | 
@@ -45,8 +50,11 @@ Method | HTTP request | Description
 [**DeleteTenantUser**](DefaultAPI.md#DeleteTenantUser) | **Delete** /api/v1/tenant-users/{id} | 
 [**DeleteUserBadge**](DefaultAPI.md#DeleteUserBadge) | **Delete** /api/v1/user-badges/{id} | 
 [**DeleteVote**](DefaultAPI.md#DeleteVote) | **Delete** /api/v1/votes/{id} | 
+[**DeleteWebhook**](DefaultAPI.md#DeleteWebhook) | **Delete** /api/v1/webhooks/{id} | 
 [**FlagComment**](DefaultAPI.md#FlagComment) | **Post** /api/v1/comments/{id}/flag | 
 [**GetAuditLogs**](DefaultAPI.md#GetAuditLogs) | **Get** /api/v1/audit-logs | 
+[**GetBatchJob**](DefaultAPI.md#GetBatchJob) | **Get** /api/v1/batch-jobs/{id} | 
+[**GetBatchJobs**](DefaultAPI.md#GetBatchJobs) | **Get** /api/v1/batch-jobs | 
 [**GetCachedNotificationCount**](DefaultAPI.md#GetCachedNotificationCount) | **Get** /api/v1/notification-count/{id} | 
 [**GetComment**](DefaultAPI.md#GetComment) | **Get** /api/v1/comments/{id} | 
 [**GetComments**](DefaultAPI.md#GetComments) | **Get** /api/v1/comments | 
@@ -58,14 +66,20 @@ Method | HTTP request | Description
 [**GetEmailTemplates**](DefaultAPI.md#GetEmailTemplates) | **Get** /api/v1/email-templates | 
 [**GetFeedPosts**](DefaultAPI.md#GetFeedPosts) | **Get** /api/v1/feed-posts | 
 [**GetHashTags**](DefaultAPI.md#GetHashTags) | **Get** /api/v1/hash-tags | 
+[**GetMe**](DefaultAPI.md#GetMe) | **Get** /api/v1/me | 
 [**GetModerator**](DefaultAPI.md#GetModerator) | **Get** /api/v1/moderators/{id} | 
 [**GetModerators**](DefaultAPI.md#GetModerators) | **Get** /api/v1/moderators | 
 [**GetNotificationCount**](DefaultAPI.md#GetNotificationCount) | **Get** /api/v1/notifications/count | 
 [**GetNotifications**](DefaultAPI.md#GetNotifications) | **Get** /api/v1/notifications | 
 [**GetPageByURLId**](DefaultAPI.md#GetPageByURLId) | **Get** /api/v1/pages/by-url-id | 
+[**GetPageLikes**](DefaultAPI.md#GetPageLikes) | **Get** /api/v1/pages/likes | 
+[**GetPageReacts**](DefaultAPI.md#GetPageReacts) | **Get** /api/v1/pages/reacts | 
 [**GetPages**](DefaultAPI.md#GetPages) | **Get** /api/v1/pages | 
 [**GetPendingWebhookEventCount**](DefaultAPI.md#GetPendingWebhookEventCount) | **Get** /api/v1/pending-webhook-events/count | 
 [**GetPendingWebhookEvents**](DefaultAPI.md#GetPendingWebhookEvents) | **Get** /api/v1/pending-webhook-events | 
+[**GetPoll**](DefaultAPI.md#GetPoll) | **Get** /api/v1/polls/{commentId} | 
+[**GetPollVote**](DefaultAPI.md#GetPollVote) | **Get** /api/v1/poll-votes/{id} | 
+[**GetPollVotes**](DefaultAPI.md#GetPollVotes) | **Get** /api/v1/poll-votes | 
 [**GetQuestionConfig**](DefaultAPI.md#GetQuestionConfig) | **Get** /api/v1/question-configs/{id} | 
 [**GetQuestionConfigs**](DefaultAPI.md#GetQuestionConfigs) | **Get** /api/v1/question-configs | 
 [**GetQuestionResult**](DefaultAPI.md#GetQuestionResult) | **Get** /api/v1/question-results/{id} | 
@@ -91,11 +105,16 @@ Method | HTTP request | Description
 [**GetUserBadges**](DefaultAPI.md#GetUserBadges) | **Get** /api/v1/user-badges | 
 [**GetVotes**](DefaultAPI.md#GetVotes) | **Get** /api/v1/votes | 
 [**GetVotesForUser**](DefaultAPI.md#GetVotesForUser) | **Get** /api/v1/votes/for-user | 
+[**GetWebhookSamplePayloads**](DefaultAPI.md#GetWebhookSamplePayloads) | **Get** /api/v1/webhooks/sample-payloads | 
+[**GetWebhooks**](DefaultAPI.md#GetWebhooks) | **Get** /api/v1/webhooks | 
+[**MigratePages**](DefaultAPI.md#MigratePages) | **Post** /api/v1/pages/migrations | 
 [**PatchDomainConfig**](DefaultAPI.md#PatchDomainConfig) | **Patch** /api/v1/domain-configs/{domainToUpdate} | 
 [**PatchHashTag**](DefaultAPI.md#PatchHashTag) | **Patch** /api/v1/hash-tags/{tag} | 
 [**PatchPage**](DefaultAPI.md#PatchPage) | **Patch** /api/v1/pages/{id} | 
+[**PatchPoll**](DefaultAPI.md#PatchPoll) | **Patch** /api/v1/polls/{commentId} | 
 [**PatchSSOUser**](DefaultAPI.md#PatchSSOUser) | **Patch** /api/v1/sso-users/{id} | 
 [**PutDomainConfig**](DefaultAPI.md#PutDomainConfig) | **Put** /api/v1/domain-configs/{domainToUpdate} | 
+[**PutPoll**](DefaultAPI.md#PutPoll) | **Put** /api/v1/polls/{commentId} | 
 [**PutSSOUser**](DefaultAPI.md#PutSSOUser) | **Put** /api/v1/sso-users/{id} | 
 [**RenderEmailTemplate**](DefaultAPI.md#RenderEmailTemplate) | **Post** /api/v1/email-templates/render | 
 [**ReplaceTenantPackage**](DefaultAPI.md#ReplaceTenantPackage) | **Put** /api/v1/tenant-packages/{id} | 
@@ -106,6 +125,7 @@ Method | HTTP request | Description
 [**SendLoginLink**](DefaultAPI.md#SendLoginLink) | **Post** /api/v1/tenant-users/{id}/send-login-link | 
 [**UnBlockUserFromComment**](DefaultAPI.md#UnBlockUserFromComment) | **Post** /api/v1/comments/{id}/un-block | 
 [**UnFlagComment**](DefaultAPI.md#UnFlagComment) | **Post** /api/v1/comments/{id}/un-flag | 
+[**UndoPageMigrations**](DefaultAPI.md#UndoPageMigrations) | **Post** /api/v1/pages/migrations/{undoId}/undo | 
 [**UpdateComment**](DefaultAPI.md#UpdateComment) | **Patch** /api/v1/comments/{id} | 
 [**UpdateEmailTemplate**](DefaultAPI.md#UpdateEmailTemplate) | **Patch** /api/v1/email-templates/{id} | 
 [**UpdateFeedPost**](DefaultAPI.md#UpdateFeedPost) | **Patch** /api/v1/feed-posts/{id} | 
@@ -899,6 +919,72 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## CreateAgentTenant
+
+> CreateAgentTenantResponse CreateAgentTenant(ctx).CreateAgentTenantBody(createAgentTenantBody).Execute()
+
+
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/fastcomments/fastcomments-go/client"
+)
+
+func main() {
+	createAgentTenantBody := *openapiclient.NewCreateAgentTenantBody() // CreateAgentTenantBody | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.DefaultAPI.CreateAgentTenant(context.Background()).CreateAgentTenantBody(createAgentTenantBody).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `DefaultAPI.CreateAgentTenant``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateAgentTenant`: CreateAgentTenantResponse
+	fmt.Fprintf(os.Stdout, "Response from `DefaultAPI.CreateAgentTenant`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateAgentTenantRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAgentTenantBody** | [**CreateAgentTenantBody**](CreateAgentTenantBody.md) |  | 
+
+### Return type
+
+[**CreateAgentTenantResponse**](CreateAgentTenantResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## CreateEmailTemplate
 
 > CreateEmailTemplateResponse CreateEmailTemplate(ctx).TenantId(tenantId).CreateEmailTemplateBody(createEmailTemplateBody).Execute()
@@ -1105,6 +1191,74 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## CreatePollVote
+
+> CreatePollVoteResponse CreatePollVote(ctx).TenantId(tenantId).CreatePollVoteBody(createPollVoteBody).Execute()
+
+
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/fastcomments/fastcomments-go/client"
+)
+
+func main() {
+	tenantId := "tenantId_example" // string | 
+	createPollVoteBody := *openapiclient.NewCreatePollVoteBody("CommentId_example", "OptionId_example") // CreatePollVoteBody | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.DefaultAPI.CreatePollVote(context.Background()).TenantId(tenantId).CreatePollVoteBody(createPollVoteBody).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `DefaultAPI.CreatePollVote``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreatePollVote`: CreatePollVoteResponse
+	fmt.Fprintf(os.Stdout, "Response from `DefaultAPI.CreatePollVote`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreatePollVoteRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **string** |  | 
+ **createPollVoteBody** | [**CreatePollVoteBody**](CreatePollVoteBody.md) |  | 
+
+### Return type
+
+[**CreatePollVoteResponse**](CreatePollVoteResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## CreateQuestionConfig
 
 > CreateQuestionConfigResponse CreateQuestionConfig(ctx).TenantId(tenantId).CreateQuestionConfigBody(createQuestionConfigBody).Execute()
@@ -1191,7 +1345,7 @@ import (
 
 func main() {
 	tenantId := "tenantId_example" // string | 
-	createQuestionResultBody := *openapiclient.NewCreateQuestionResultBody("UrlId_example", float64(123), "QuestionId_example") // CreateQuestionResultBody | 
+	createQuestionResultBody := *openapiclient.NewCreateQuestionResultBody("UrlId_example", "QuestionId_example") // CreateQuestionResultBody | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1701,6 +1855,74 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CreateWebhook
+
+> CreateWebhookResponse CreateWebhook(ctx).TenantId(tenantId).CreateWebhookParams(createWebhookParams).Execute()
+
+
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/fastcomments/fastcomments-go/client"
+)
+
+func main() {
+	tenantId := "tenantId_example" // string | 
+	createWebhookParams := *openapiclient.NewCreateWebhookParams("Url_example", openapiclient.WebhookEventName("comment-created")) // CreateWebhookParams | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.DefaultAPI.CreateWebhook(context.Background()).TenantId(tenantId).CreateWebhookParams(createWebhookParams).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `DefaultAPI.CreateWebhook``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateWebhook`: CreateWebhookResponse
+	fmt.Fprintf(os.Stdout, "Response from `DefaultAPI.CreateWebhook`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateWebhookRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **string** |  | 
+ **createWebhookParams** | [**CreateWebhookParams**](CreateWebhookParams.md) |  | 
+
+### Return type
+
+[**CreateWebhookResponse**](CreateWebhookResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2334,6 +2556,150 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**APIEmptyResponse**](APIEmptyResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## DeletePoll
+
+> APIEmptyResponse DeletePoll(ctx, commentId).TenantId(tenantId).Execute()
+
+
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/fastcomments/fastcomments-go/client"
+)
+
+func main() {
+	tenantId := "tenantId_example" // string | 
+	commentId := "commentId_example" // string | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.DefaultAPI.DeletePoll(context.Background(), commentId).TenantId(tenantId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `DefaultAPI.DeletePoll``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DeletePoll`: APIEmptyResponse
+	fmt.Fprintf(os.Stdout, "Response from `DefaultAPI.DeletePoll`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**commentId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeletePollRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **string** |  | 
+
+
+### Return type
+
+[**APIEmptyResponse**](APIEmptyResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## DeletePollVote
+
+> DeletePollVoteResponse DeletePollVote(ctx, id).TenantId(tenantId).Execute()
+
+
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/fastcomments/fastcomments-go/client"
+)
+
+func main() {
+	tenantId := "tenantId_example" // string | 
+	id := "id_example" // string | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.DefaultAPI.DeletePollVote(context.Background(), id).TenantId(tenantId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `DefaultAPI.DeletePollVote``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DeletePollVote`: DeletePollVoteResponse
+	fmt.Fprintf(os.Stdout, "Response from `DefaultAPI.DeletePollVote`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeletePollVoteRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **string** |  | 
+
+
+### Return type
+
+[**DeletePollVoteResponse**](DeletePollVoteResponse.md)
 
 ### Authorization
 
@@ -2993,6 +3359,78 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## DeleteWebhook
+
+> APIEmptyResponse DeleteWebhook(ctx, id).TenantId(tenantId).Execute()
+
+
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/fastcomments/fastcomments-go/client"
+)
+
+func main() {
+	tenantId := "tenantId_example" // string | 
+	id := "id_example" // string | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.DefaultAPI.DeleteWebhook(context.Background(), id).TenantId(tenantId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `DefaultAPI.DeleteWebhook``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DeleteWebhook`: APIEmptyResponse
+	fmt.Fprintf(os.Stdout, "Response from `DefaultAPI.DeleteWebhook`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteWebhookRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **string** |  | 
+
+
+### Return type
+
+[**APIEmptyResponse**](APIEmptyResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## FlagComment
 
 > FlagCommentResponse FlagComment(ctx, id).TenantId(tenantId).UserId(userId).AnonUserId(anonUserId).Execute()
@@ -3069,7 +3507,7 @@ Name | Type | Description  | Notes
 
 ## GetAuditLogs
 
-> GetAuditLogsResponse GetAuditLogs(ctx).TenantId(tenantId).Limit(limit).Skip(skip).Order(order).After(after).Before(before).Execute()
+> GetAuditLogsResponse GetAuditLogs(ctx).TenantId(tenantId).Limit(limit).Skip(skip).Order(order).After(after).Before(before).Username(username).Ip(ip).CrudType(crudType).ResourceName(resourceName).TargetId(targetId).Target(target).IncludeManagedTenants(includeManagedTenants).Execute()
 
 
 
@@ -3086,16 +3524,23 @@ import (
 )
 
 func main() {
-	tenantId := "tenantId_example" // string | 
-	limit := float64(1.2) // float64 |  (optional)
-	skip := float64(1.2) // float64 |  (optional)
-	order := openapiclient.SORT_DIR("ASC") // SORTDIR |  (optional)
-	after := float64(1.2) // float64 |  (optional)
-	before := float64(1.2) // float64 |  (optional)
+	tenantId := "tenantId_example" // string | The tenant to read audit logs for.
+	limit := int32(56) // int32 | How many logs to return. Max 10000, defaults to 1000. (optional)
+	skip := int32(56) // int32 | How many logs to skip, for paging. (optional)
+	order := openapiclient.SORT_DIR("ASC") // SORTDIR | Sort direction on the event time. Defaults to DESC (newest first). (optional)
+	after := int64(789) // int64 |  (optional)
+	before := int64(789) // int64 |  (optional)
+	username := "username_example" // string | Only return events performed by this username. (optional)
+	ip := "ip_example" // string | Only return events from this IP address. (optional)
+	crudType := "crudType_example" // string | Only return events of this type: c, r, u, d, or login. (optional)
+	resourceName := "resourceName_example" // string | Only return events for this resource, e.g. User or Moderator. (optional)
+	targetId := "targetId_example" // string | Only return events whose affected object has this id. (optional)
+	target := "target_example" // string | Case-insensitive substring match on the affected object's label, e.g. a username or email. (optional)
+	includeManagedTenants := true // bool | Also return events from tenants this tenant manages. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.DefaultAPI.GetAuditLogs(context.Background()).TenantId(tenantId).Limit(limit).Skip(skip).Order(order).After(after).Before(before).Execute()
+	resp, r, err := apiClient.DefaultAPI.GetAuditLogs(context.Background()).TenantId(tenantId).Limit(limit).Skip(skip).Order(order).After(after).Before(before).Username(username).Ip(ip).CrudType(crudType).ResourceName(resourceName).TargetId(targetId).Target(target).IncludeManagedTenants(includeManagedTenants).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `DefaultAPI.GetAuditLogs``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3116,16 +3561,167 @@ Other parameters are passed through a pointer to a apiGetAuditLogsRequest struct
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **tenantId** | **string** |  | 
- **limit** | **float64** |  | 
- **skip** | **float64** |  | 
- **order** | [**SORTDIR**](SORTDIR.md) |  | 
- **after** | **float64** |  | 
- **before** | **float64** |  | 
+ **tenantId** | **string** | The tenant to read audit logs for. | 
+ **limit** | **int32** | How many logs to return. Max 10000, defaults to 1000. | 
+ **skip** | **int32** | How many logs to skip, for paging. | 
+ **order** | [**SORTDIR**](SORTDIR.md) | Sort direction on the event time. Defaults to DESC (newest first). | 
+ **after** | **int64** |  | 
+ **before** | **int64** |  | 
+ **username** | **string** | Only return events performed by this username. | 
+ **ip** | **string** | Only return events from this IP address. | 
+ **crudType** | **string** | Only return events of this type: c, r, u, d, or login. | 
+ **resourceName** | **string** | Only return events for this resource, e.g. User or Moderator. | 
+ **targetId** | **string** | Only return events whose affected object has this id. | 
+ **target** | **string** | Case-insensitive substring match on the affected object&#39;s label, e.g. a username or email. | 
+ **includeManagedTenants** | **bool** | Also return events from tenants this tenant manages. | 
 
 ### Return type
 
 [**GetAuditLogsResponse**](GetAuditLogsResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetBatchJob
+
+> GetBatchJobAPIResponse GetBatchJob(ctx, id).TenantId(tenantId).Execute()
+
+
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/fastcomments/fastcomments-go/client"
+)
+
+func main() {
+	tenantId := "tenantId_example" // string | 
+	id := "id_example" // string | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.DefaultAPI.GetBatchJob(context.Background(), id).TenantId(tenantId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `DefaultAPI.GetBatchJob``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetBatchJob`: GetBatchJobAPIResponse
+	fmt.Fprintf(os.Stdout, "Response from `DefaultAPI.GetBatchJob`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetBatchJobRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **string** |  | 
+
+
+### Return type
+
+[**GetBatchJobAPIResponse**](GetBatchJobAPIResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetBatchJobs
+
+> GetBatchJobsAPIResponse GetBatchJobs(ctx).TenantId(tenantId).Type_(type_).Status(status).Skip(skip).Execute()
+
+
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/fastcomments/fastcomments-go/client"
+)
+
+func main() {
+	tenantId := "tenantId_example" // string | 
+	type_ := "type__example" // string | Only jobs of this type, for example migrate-pages. (optional)
+	status := "status_example" // string | Only jobs in this status: requested, running, success or failed. (optional)
+	skip := int32(56) // int32 | How many jobs to skip, for paging. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.DefaultAPI.GetBatchJobs(context.Background()).TenantId(tenantId).Type_(type_).Status(status).Skip(skip).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `DefaultAPI.GetBatchJobs``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetBatchJobs`: GetBatchJobsAPIResponse
+	fmt.Fprintf(os.Stdout, "Response from `DefaultAPI.GetBatchJobs`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetBatchJobsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **string** |  | 
+ **type_** | **string** | Only jobs of this type, for example migrate-pages. | 
+ **status** | **string** | Only jobs in this status: requested, running, success or failed. | 
+ **skip** | **int32** | How many jobs to skip, for paging. | 
+
+### Return type
+
+[**GetBatchJobsAPIResponse**](GetBatchJobsAPIResponse.md)
 
 ### Authorization
 
@@ -3921,6 +4517,72 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetMe
+
+> GetMeResponse GetMe(ctx).TenantId(tenantId).Execute()
+
+
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/fastcomments/fastcomments-go/client"
+)
+
+func main() {
+	tenantId := "tenantId_example" // string | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.DefaultAPI.GetMe(context.Background()).TenantId(tenantId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `DefaultAPI.GetMe``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetMe`: GetMeResponse
+	fmt.Fprintf(os.Stdout, "Response from `DefaultAPI.GetMe`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetMeRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **string** |  | 
+
+### Return type
+
+[**GetMeResponse**](GetMeResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetModerator
 
 > GetModeratorResponse GetModerator(ctx, id).TenantId(tenantId).Execute()
@@ -4273,6 +4935,146 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetPageLikes
+
+> GetPageLikesAPIResponse GetPageLikes(ctx).TenantId(tenantId).UrlId(urlId).IncludeUserInfo(includeUserInfo).Execute()
+
+
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/fastcomments/fastcomments-go/client"
+)
+
+func main() {
+	tenantId := "tenantId_example" // string | 
+	urlId := "urlId_example" // string | 
+	includeUserInfo := openapiclient.PageReactIncludeUserInfo("public") // PageReactIncludeUserInfo | \"public\" omits users with private profiles, \"include-private\" includes them. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.DefaultAPI.GetPageLikes(context.Background()).TenantId(tenantId).UrlId(urlId).IncludeUserInfo(includeUserInfo).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `DefaultAPI.GetPageLikes``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetPageLikes`: GetPageLikesAPIResponse
+	fmt.Fprintf(os.Stdout, "Response from `DefaultAPI.GetPageLikes`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetPageLikesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **string** |  | 
+ **urlId** | **string** |  | 
+ **includeUserInfo** | [**PageReactIncludeUserInfo**](PageReactIncludeUserInfo.md) | \&quot;public\&quot; omits users with private profiles, \&quot;include-private\&quot; includes them. | 
+
+### Return type
+
+[**GetPageLikesAPIResponse**](GetPageLikesAPIResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetPageReacts
+
+> GetPageReactsAPIResponse GetPageReacts(ctx).TenantId(tenantId).UrlId(urlId).IncludeUserInfo(includeUserInfo).Execute()
+
+
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/fastcomments/fastcomments-go/client"
+)
+
+func main() {
+	tenantId := "tenantId_example" // string | 
+	urlId := "urlId_example" // string | 
+	includeUserInfo := openapiclient.PageReactIncludeUserInfo("public") // PageReactIncludeUserInfo | \"public\" omits users with private profiles, \"include-private\" includes them. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.DefaultAPI.GetPageReacts(context.Background()).TenantId(tenantId).UrlId(urlId).IncludeUserInfo(includeUserInfo).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `DefaultAPI.GetPageReacts``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetPageReacts`: GetPageReactsAPIResponse
+	fmt.Fprintf(os.Stdout, "Response from `DefaultAPI.GetPageReacts`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetPageReactsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **string** |  | 
+ **urlId** | **string** |  | 
+ **includeUserInfo** | [**PageReactIncludeUserInfo**](PageReactIncludeUserInfo.md) | \&quot;public\&quot; omits users with private profiles, \&quot;include-private\&quot; includes them. | 
+
+### Return type
+
+[**GetPageReactsAPIResponse**](GetPageReactsAPIResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetPages
 
 > GetPagesAPIResponse GetPages(ctx).TenantId(tenantId).Execute()
@@ -4476,6 +5278,220 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**GetPendingWebhookEventsResponse**](GetPendingWebhookEventsResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetPoll
+
+> GetPollResponse GetPoll(ctx, commentId).TenantId(tenantId).Execute()
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/fastcomments/fastcomments-go/client"
+)
+
+func main() {
+	tenantId := "tenantId_example" // string | 
+	commentId := "commentId_example" // string | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.DefaultAPI.GetPoll(context.Background(), commentId).TenantId(tenantId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `DefaultAPI.GetPoll``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetPoll`: GetPollResponse
+	fmt.Fprintf(os.Stdout, "Response from `DefaultAPI.GetPoll`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**commentId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetPollRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **string** |  | 
+
+
+### Return type
+
+[**GetPollResponse**](GetPollResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetPollVote
+
+> GetPollVoteResponse GetPollVote(ctx, id).TenantId(tenantId).Execute()
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/fastcomments/fastcomments-go/client"
+)
+
+func main() {
+	tenantId := "tenantId_example" // string | 
+	id := "id_example" // string | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.DefaultAPI.GetPollVote(context.Background(), id).TenantId(tenantId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `DefaultAPI.GetPollVote``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetPollVote`: GetPollVoteResponse
+	fmt.Fprintf(os.Stdout, "Response from `DefaultAPI.GetPollVote`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetPollVoteRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **string** |  | 
+
+
+### Return type
+
+[**GetPollVoteResponse**](GetPollVoteResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetPollVotes
+
+> GetPollVotesResponse GetPollVotes(ctx).TenantId(tenantId).CommentId(commentId).VoterId(voterId).OptionId(optionId).Skip(skip).Execute()
+
+
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/fastcomments/fastcomments-go/client"
+)
+
+func main() {
+	tenantId := "tenantId_example" // string | 
+	commentId := "commentId_example" // string | 
+	voterId := "voterId_example" // string |  (optional)
+	optionId := "optionId_example" // string |  (optional)
+	skip := int32(56) // int32 |  (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.DefaultAPI.GetPollVotes(context.Background()).TenantId(tenantId).CommentId(commentId).VoterId(voterId).OptionId(optionId).Skip(skip).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `DefaultAPI.GetPollVotes``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetPollVotes`: GetPollVotesResponse
+	fmt.Fprintf(os.Stdout, "Response from `DefaultAPI.GetPollVotes`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetPollVotesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **string** |  | 
+ **commentId** | **string** |  | 
+ **voterId** | **string** |  | 
+ **optionId** | **string** |  | 
+ **skip** | **int32** |  | 
+
+### Return type
+
+[**GetPollVotesResponse**](GetPollVotesResponse.md)
 
 ### Authorization
 
@@ -6233,6 +7249,218 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetWebhookSamplePayloads
+
+> GetWebhookSamplePayloadsResponse GetWebhookSamplePayloads(ctx).TenantId(tenantId).Event(event).Limit(limit).Execute()
+
+
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/fastcomments/fastcomments-go/client"
+)
+
+func main() {
+	tenantId := "tenantId_example" // string | 
+	event := openapiclient.WebhookEventName("comment-created") // WebhookEventName |  (optional)
+	limit := float64(1.2) // float64 |  (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.DefaultAPI.GetWebhookSamplePayloads(context.Background()).TenantId(tenantId).Event(event).Limit(limit).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `DefaultAPI.GetWebhookSamplePayloads``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetWebhookSamplePayloads`: GetWebhookSamplePayloadsResponse
+	fmt.Fprintf(os.Stdout, "Response from `DefaultAPI.GetWebhookSamplePayloads`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetWebhookSamplePayloadsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **string** |  | 
+ **event** | [**WebhookEventName**](WebhookEventName.md) |  | 
+ **limit** | **float64** |  | 
+
+### Return type
+
+[**GetWebhookSamplePayloadsResponse**](GetWebhookSamplePayloadsResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetWebhooks
+
+> GetWebhooksResponse GetWebhooks(ctx).TenantId(tenantId).Event(event).Domain(domain).Source(source).Skip(skip).Execute()
+
+
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/fastcomments/fastcomments-go/client"
+)
+
+func main() {
+	tenantId := "tenantId_example" // string | 
+	event := openapiclient.WebhookEventName("comment-created") // WebhookEventName |  (optional)
+	domain := "domain_example" // string |  (optional)
+	source := openapiclient.WebhookSource("dashboard") // WebhookSource |  (optional)
+	skip := float64(1.2) // float64 |  (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.DefaultAPI.GetWebhooks(context.Background()).TenantId(tenantId).Event(event).Domain(domain).Source(source).Skip(skip).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `DefaultAPI.GetWebhooks``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetWebhooks`: GetWebhooksResponse
+	fmt.Fprintf(os.Stdout, "Response from `DefaultAPI.GetWebhooks`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetWebhooksRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **string** |  | 
+ **event** | [**WebhookEventName**](WebhookEventName.md) |  | 
+ **domain** | **string** |  | 
+ **source** | [**WebhookSource**](WebhookSource.md) |  | 
+ **skip** | **float64** |  | 
+
+### Return type
+
+[**GetWebhooksResponse**](GetWebhooksResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## MigratePages
+
+> QueuePageMigrationJobAPIResponse MigratePages(ctx).TenantId(tenantId).MigrateAPIPagesData(migrateAPIPagesData).Execute()
+
+
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/fastcomments/fastcomments-go/client"
+)
+
+func main() {
+	tenantId := "tenantId_example" // string | 
+	migrateAPIPagesData := *openapiclient.NewMigrateAPIPagesData([]openapiclient.PageMigration{*openapiclient.NewPageMigration("From_example", "To_example", openapiclient.PageMigrationType("urlId"))}) // MigrateAPIPagesData | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.DefaultAPI.MigratePages(context.Background()).TenantId(tenantId).MigrateAPIPagesData(migrateAPIPagesData).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `DefaultAPI.MigratePages``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `MigratePages`: QueuePageMigrationJobAPIResponse
+	fmt.Fprintf(os.Stdout, "Response from `DefaultAPI.MigratePages`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiMigratePagesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **string** |  | 
+ **migrateAPIPagesData** | [**MigrateAPIPagesData**](MigrateAPIPagesData.md) |  | 
+
+### Return type
+
+[**QueuePageMigrationJobAPIResponse**](QueuePageMigrationJobAPIResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## PatchDomainConfig
 
 > PatchDomainConfigResponse PatchDomainConfig(ctx, domainToUpdate).TenantId(tenantId).PatchDomainConfigParams(patchDomainConfigParams).Execute()
@@ -6449,6 +7677,80 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## PatchPoll
+
+> SavePollResponse PatchPoll(ctx, commentId).TenantId(tenantId).CommentPollPatch(commentPollPatch).Execute()
+
+
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/fastcomments/fastcomments-go/client"
+)
+
+func main() {
+	tenantId := "tenantId_example" // string | 
+	commentId := "commentId_example" // string | 
+	commentPollPatch := *openapiclient.NewCommentPollPatch() // CommentPollPatch | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.DefaultAPI.PatchPoll(context.Background(), commentId).TenantId(tenantId).CommentPollPatch(commentPollPatch).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `DefaultAPI.PatchPoll``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `PatchPoll`: SavePollResponse
+	fmt.Fprintf(os.Stdout, "Response from `DefaultAPI.PatchPoll`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**commentId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiPatchPollRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **string** |  | 
+
+ **commentPollPatch** | [**CommentPollPatch**](CommentPollPatch.md) |  | 
+
+### Return type
+
+[**SavePollResponse**](SavePollResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## PatchSSOUser
 
 > PatchSSOUserAPIResponse PatchSSOUser(ctx, id).TenantId(tenantId).UpdateAPISSOUserData(updateAPISSOUserData).UpdateComments(updateComments).Execute()
@@ -6580,6 +7882,82 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**PutDomainConfigResponse**](PutDomainConfigResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## PutPoll
+
+> SavePollResponse PutPoll(ctx, commentId).TenantId(tenantId).CommentPollPutInput(commentPollPutInput).ReplaceVotes(replaceVotes).Execute()
+
+
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/fastcomments/fastcomments-go/client"
+)
+
+func main() {
+	tenantId := "tenantId_example" // string | 
+	commentId := "commentId_example" // string | 
+	commentPollPutInput := *openapiclient.NewCommentPollPutInput("Question_example", []openapiclient.CommentPollOptionInput{*openapiclient.NewCommentPollOptionInput("Label_example")}) // CommentPollPutInput | 
+	replaceVotes := true // bool |  (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.DefaultAPI.PutPoll(context.Background(), commentId).TenantId(tenantId).CommentPollPutInput(commentPollPutInput).ReplaceVotes(replaceVotes).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `DefaultAPI.PutPoll``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `PutPoll`: SavePollResponse
+	fmt.Fprintf(os.Stdout, "Response from `DefaultAPI.PutPoll`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**commentId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiPutPollRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **string** |  | 
+
+ **commentPollPutInput** | [**CommentPollPutInput**](CommentPollPutInput.md) |  | 
+ **replaceVotes** | **bool** |  | 
+
+### Return type
+
+[**SavePollResponse**](SavePollResponse.md)
 
 ### Authorization
 
@@ -7310,6 +8688,78 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**FlagCommentResponse**](FlagCommentResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## UndoPageMigrations
+
+> QueuePageMigrationJobAPIResponse UndoPageMigrations(ctx, undoId).TenantId(tenantId).Execute()
+
+
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/fastcomments/fastcomments-go/client"
+)
+
+func main() {
+	tenantId := "tenantId_example" // string | 
+	undoId := "undoId_example" // string | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.DefaultAPI.UndoPageMigrations(context.Background(), undoId).TenantId(tenantId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `DefaultAPI.UndoPageMigrations``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `UndoPageMigrations`: QueuePageMigrationJobAPIResponse
+	fmt.Fprintf(os.Stdout, "Response from `DefaultAPI.UndoPageMigrations`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**undoId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUndoPageMigrationsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **string** |  | 
+
+
+### Return type
+
+[**QueuePageMigrationJobAPIResponse**](QueuePageMigrationJobAPIResponse.md)
 
 ### Authorization
 

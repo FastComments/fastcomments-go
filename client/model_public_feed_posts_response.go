@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -28,6 +27,7 @@ type PublicFeedPostsResponse struct {
 	UserIdWS *string `json:"userIdWS,omitempty"`
 	TenantIdWS *string `json:"tenantIdWS,omitempty"`
 	MyReacts *map[string]map[string]bool `json:"myReacts,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _PublicFeedPostsResponse PublicFeedPostsResponse
@@ -296,6 +296,11 @@ func (o PublicFeedPostsResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.MyReacts) {
 		toSerialize["myReacts"] = o.MyReacts
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -324,15 +329,26 @@ func (o *PublicFeedPostsResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varPublicFeedPostsResponse := _PublicFeedPostsResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varPublicFeedPostsResponse)
+	err = json.Unmarshal(data, &varPublicFeedPostsResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = PublicFeedPostsResponse(varPublicFeedPostsResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "feedPosts")
+		delete(additionalProperties, "user")
+		delete(additionalProperties, "urlIdWS")
+		delete(additionalProperties, "userIdWS")
+		delete(additionalProperties, "tenantIdWS")
+		delete(additionalProperties, "myReacts")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

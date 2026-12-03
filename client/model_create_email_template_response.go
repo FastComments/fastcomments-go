@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &CreateEmailTemplateResponse{}
 type CreateEmailTemplateResponse struct {
 	Status APIStatus `json:"status"`
 	EmailTemplate CustomEmailTemplate `json:"emailTemplate"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateEmailTemplateResponse CreateEmailTemplateResponse
@@ -106,6 +106,11 @@ func (o CreateEmailTemplateResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["status"] = o.Status
 	toSerialize["emailTemplate"] = o.EmailTemplate
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *CreateEmailTemplateResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varCreateEmailTemplateResponse := _CreateEmailTemplateResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateEmailTemplateResponse)
+	err = json.Unmarshal(data, &varCreateEmailTemplateResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateEmailTemplateResponse(varCreateEmailTemplateResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "emailTemplate")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

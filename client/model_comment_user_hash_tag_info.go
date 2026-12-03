@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type CommentUserHashTagInfo struct {
 	Tag string `json:"tag"`
 	Url NullableString `json:"url"`
 	Retain *bool `json:"retain,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CommentUserHashTagInfo CommentUserHashTagInfo
@@ -171,6 +171,11 @@ func (o CommentUserHashTagInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Retain) {
 		toSerialize["retain"] = o.Retain
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -200,15 +205,23 @@ func (o *CommentUserHashTagInfo) UnmarshalJSON(data []byte) (err error) {
 
 	varCommentUserHashTagInfo := _CommentUserHashTagInfo{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCommentUserHashTagInfo)
+	err = json.Unmarshal(data, &varCommentUserHashTagInfo)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CommentUserHashTagInfo(varCommentUserHashTagInfo)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "tag")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "retain")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

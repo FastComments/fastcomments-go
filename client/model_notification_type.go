@@ -33,6 +33,8 @@ const (
 	NOTIFICATIONTYPE__82 NotificationType = 82
 	NOTIFICATIONTYPE__9 NotificationType = 9
 	NOTIFICATIONTYPE__10 NotificationType = 10
+	NOTIFICATIONTYPE__11 NotificationType = 11
+	NOTIFICATIONTYPE__12 NotificationType = 12
 )
 
 // All allowed values of NotificationType enum
@@ -50,6 +52,8 @@ var AllowedNotificationTypeEnumValues = []NotificationType{
 	82,
 	9,
 	10,
+	11,
+	12,
 }
 
 func (v *NotificationType) UnmarshalJSON(src []byte) error {

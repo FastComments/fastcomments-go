@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &GifGetLargeResponse{}
 type GifGetLargeResponse struct {
 	Src string `json:"src"`
 	Status APIStatus `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GifGetLargeResponse GifGetLargeResponse
@@ -106,6 +106,11 @@ func (o GifGetLargeResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["src"] = o.Src
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *GifGetLargeResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGifGetLargeResponse := _GifGetLargeResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGifGetLargeResponse)
+	err = json.Unmarshal(data, &varGifGetLargeResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GifGetLargeResponse(varGifGetLargeResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "src")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

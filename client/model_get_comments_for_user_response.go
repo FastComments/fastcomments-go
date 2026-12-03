@@ -20,7 +20,10 @@ var _ MappedNullable = &GetCommentsForUserResponse{}
 // GetCommentsForUserResponse struct for GetCommentsForUserResponse
 type GetCommentsForUserResponse struct {
 	ModeratingTenantIds []string `json:"moderatingTenantIds,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GetCommentsForUserResponse GetCommentsForUserResponse
 
 // NewGetCommentsForUserResponse instantiates a new GetCommentsForUserResponse object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o GetCommentsForUserResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ModeratingTenantIds) {
 		toSerialize["moderatingTenantIds"] = o.ModeratingTenantIds
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GetCommentsForUserResponse) UnmarshalJSON(data []byte) (err error) {
+	varGetCommentsForUserResponse := _GetCommentsForUserResponse{}
+
+	err = json.Unmarshal(data, &varGetCommentsForUserResponse)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetCommentsForUserResponse(varGetCommentsForUserResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "moderatingTenantIds")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGetCommentsForUserResponse struct {

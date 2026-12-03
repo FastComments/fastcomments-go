@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -26,6 +25,7 @@ type AggregationRequest struct {
 	GroupBy []string `json:"groupBy,omitempty"`
 	Operations []AggregationOperation `json:"operations"`
 	Sort *AggregationRequestSort `json:"sort,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AggregationRequest AggregationRequest
@@ -214,6 +214,11 @@ func (o AggregationRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Sort) {
 		toSerialize["sort"] = o.Sort
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -242,15 +247,24 @@ func (o *AggregationRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varAggregationRequest := _AggregationRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAggregationRequest)
+	err = json.Unmarshal(data, &varAggregationRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AggregationRequest(varAggregationRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "query")
+		delete(additionalProperties, "resourceName")
+		delete(additionalProperties, "groupBy")
+		delete(additionalProperties, "operations")
+		delete(additionalProperties, "sort")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

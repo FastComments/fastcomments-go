@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type ChangeCommentPinStatusResponse struct {
 	// Construct a type with a set of properties K of type T
 	CommentPositions map[string]RecordStringBeforeStringOrNullAfterStringOrNullValue `json:"commentPositions"`
 	Status APIStatus `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ChangeCommentPinStatusResponse ChangeCommentPinStatusResponse
@@ -107,6 +107,11 @@ func (o ChangeCommentPinStatusResponse) ToMap() (map[string]interface{}, error) 
 	toSerialize := map[string]interface{}{}
 	toSerialize["commentPositions"] = o.CommentPositions
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *ChangeCommentPinStatusResponse) UnmarshalJSON(data []byte) (err error) 
 
 	varChangeCommentPinStatusResponse := _ChangeCommentPinStatusResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varChangeCommentPinStatusResponse)
+	err = json.Unmarshal(data, &varChangeCommentPinStatusResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ChangeCommentPinStatusResponse(varChangeCommentPinStatusResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "commentPositions")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

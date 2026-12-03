@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &GetUserNotificationCountResponse{}
 type GetUserNotificationCountResponse struct {
 	Status APIStatus `json:"status"`
 	Count int64 `json:"count"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetUserNotificationCountResponse GetUserNotificationCountResponse
@@ -106,6 +106,11 @@ func (o GetUserNotificationCountResponse) ToMap() (map[string]interface{}, error
 	toSerialize := map[string]interface{}{}
 	toSerialize["status"] = o.Status
 	toSerialize["count"] = o.Count
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *GetUserNotificationCountResponse) UnmarshalJSON(data []byte) (err error
 
 	varGetUserNotificationCountResponse := _GetUserNotificationCountResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetUserNotificationCountResponse)
+	err = json.Unmarshal(data, &varGetUserNotificationCountResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetUserNotificationCountResponse(varGetUserNotificationCountResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "count")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

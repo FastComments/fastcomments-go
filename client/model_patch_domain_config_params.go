@@ -27,7 +27,10 @@ type PatchDomainConfigParams struct {
 	FooterUnsubscribeURL *string `json:"footerUnsubscribeURL,omitempty"`
 	// Construct a type with a set of properties K of type T
 	EmailHeaders *map[string]string `json:"emailHeaders,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _PatchDomainConfigParams PatchDomainConfigParams
 
 // NewPatchDomainConfigParams instantiates a new PatchDomainConfigParams object
 // This constructor will assign default values to properties that have it defined,
@@ -301,7 +304,39 @@ func (o PatchDomainConfigParams) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.EmailHeaders) {
 		toSerialize["emailHeaders"] = o.EmailHeaders
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *PatchDomainConfigParams) UnmarshalJSON(data []byte) (err error) {
+	varPatchDomainConfigParams := _PatchDomainConfigParams{}
+
+	err = json.Unmarshal(data, &varPatchDomainConfigParams)
+
+	if err != nil {
+		return err
+	}
+
+	*o = PatchDomainConfigParams(varPatchDomainConfigParams)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "domain")
+		delete(additionalProperties, "emailFromName")
+		delete(additionalProperties, "emailFromEmail")
+		delete(additionalProperties, "logoSrc")
+		delete(additionalProperties, "logoSrc100px")
+		delete(additionalProperties, "footerUnsubscribeURL")
+		delete(additionalProperties, "emailHeaders")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullablePatchDomainConfigParams struct {

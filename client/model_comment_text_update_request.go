@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type CommentTextUpdateRequest struct {
 	Comment string `json:"comment"`
 	Mentions []CommentUserMentionInfo `json:"mentions,omitempty"`
 	HashTags []CommentUserHashTagInfo `json:"hashTags,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CommentTextUpdateRequest CommentTextUpdateRequest
@@ -151,6 +151,11 @@ func (o CommentTextUpdateRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.HashTags) {
 		toSerialize["hashTags"] = o.HashTags
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -178,15 +183,22 @@ func (o *CommentTextUpdateRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varCommentTextUpdateRequest := _CommentTextUpdateRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCommentTextUpdateRequest)
+	err = json.Unmarshal(data, &varCommentTextUpdateRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CommentTextUpdateRequest(varCommentTextUpdateRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "comment")
+		delete(additionalProperties, "mentions")
+		delete(additionalProperties, "hashTags")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

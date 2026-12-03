@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -46,6 +45,7 @@ type UserNotification struct {
 	RelatedIds []string `json:"relatedIds,omitempty"`
 	FromUserIds []string `json:"fromUserIds,omitempty"`
 	FromUserNames []string `json:"fromUserNames,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UserNotification UserNotification
@@ -889,6 +889,11 @@ func (o UserNotification) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.FromUserNames) {
 		toSerialize["fromUserNames"] = o.FromUserNames
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -927,15 +932,43 @@ func (o *UserNotification) UnmarshalJSON(data []byte) (err error) {
 
 	varUserNotification := _UserNotification{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUserNotification)
+	err = json.Unmarshal(data, &varUserNotification)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UserNotification(varUserNotification)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "_id")
+		delete(additionalProperties, "tenantId")
+		delete(additionalProperties, "userId")
+		delete(additionalProperties, "anonUserId")
+		delete(additionalProperties, "urlId")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "pageTitle")
+		delete(additionalProperties, "relatedObjectType")
+		delete(additionalProperties, "relatedObjectId")
+		delete(additionalProperties, "viewed")
+		delete(additionalProperties, "isUnreadMessage")
+		delete(additionalProperties, "sent")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "fromCommentId")
+		delete(additionalProperties, "fromVoteId")
+		delete(additionalProperties, "fromUserName")
+		delete(additionalProperties, "fromUserId")
+		delete(additionalProperties, "fromUserAvatarSrc")
+		delete(additionalProperties, "optedOut")
+		delete(additionalProperties, "count")
+		delete(additionalProperties, "relatedIds")
+		delete(additionalProperties, "fromUserIds")
+		delete(additionalProperties, "fromUserNames")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

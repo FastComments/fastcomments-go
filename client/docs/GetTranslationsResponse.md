@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Locale** | **string** | The locale the translations were resolved for. Clients use it to set text direction. | 
 **Translations** | **map[string]string** | Construct a type with a set of properties K of type T | 
 **Status** | [**APIStatus**](APIStatus.md) |  | 
 
@@ -11,7 +12,7 @@ Name | Type | Description | Notes
 
 ### NewGetTranslationsResponse
 
-`func NewGetTranslationsResponse(translations map[string]string, status APIStatus, ) *GetTranslationsResponse`
+`func NewGetTranslationsResponse(locale string, translations map[string]string, status APIStatus, ) *GetTranslationsResponse`
 
 NewGetTranslationsResponse instantiates a new GetTranslationsResponse object
 This constructor will assign default values to properties that have it defined,
@@ -25,6 +26,26 @@ will change when the set of required properties is changed
 NewGetTranslationsResponseWithDefaults instantiates a new GetTranslationsResponse object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetLocale
+
+`func (o *GetTranslationsResponse) GetLocale() string`
+
+GetLocale returns the Locale field if non-nil, zero value otherwise.
+
+### GetLocaleOk
+
+`func (o *GetTranslationsResponse) GetLocaleOk() (*string, bool)`
+
+GetLocaleOk returns a tuple with the Locale field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLocale
+
+`func (o *GetTranslationsResponse) SetLocale(v string)`
+
+SetLocale sets Locale field to given value.
+
 
 ### GetTranslations
 

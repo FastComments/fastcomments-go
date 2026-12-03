@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type VoteBodyParams struct {
 	CommenterName NullableString `json:"commenterName"`
 	VoteDir string `json:"voteDir"`
 	Url NullableString `json:"url"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _VoteBodyParams VoteBodyParams
@@ -166,6 +166,11 @@ func (o VoteBodyParams) ToMap() (map[string]interface{}, error) {
 	toSerialize["commenterName"] = o.CommenterName.Get()
 	toSerialize["voteDir"] = o.VoteDir
 	toSerialize["url"] = o.Url.Get()
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -196,15 +201,23 @@ func (o *VoteBodyParams) UnmarshalJSON(data []byte) (err error) {
 
 	varVoteBodyParams := _VoteBodyParams{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varVoteBodyParams)
+	err = json.Unmarshal(data, &varVoteBodyParams)
 
 	if err != nil {
 		return err
 	}
 
 	*o = VoteBodyParams(varVoteBodyParams)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "commenterEmail")
+		delete(additionalProperties, "commenterName")
+		delete(additionalProperties, "voteDir")
+		delete(additionalProperties, "url")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

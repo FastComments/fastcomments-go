@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -34,6 +33,7 @@ type APITicketDetail struct {
 	ReopenedAt NullableString `json:"reopenedAt,omitempty"`
 	ResolvedAt NullableString `json:"resolvedAt,omitempty"`
 	AckAt NullableString `json:"ackAt,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _APITicketDetail APITicketDetail
@@ -460,6 +460,11 @@ func (o APITicketDetail) ToMap() (map[string]interface{}, error) {
 	if o.AckAt.IsSet() {
 		toSerialize["ackAt"] = o.AckAt.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -496,15 +501,32 @@ func (o *APITicketDetail) UnmarshalJSON(data []byte) (err error) {
 
 	varAPITicketDetail := _APITicketDetail{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAPITicketDetail)
+	err = json.Unmarshal(data, &varAPITicketDetail)
 
 	if err != nil {
 		return err
 	}
 
 	*o = APITicketDetail(varAPITicketDetail)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "_id")
+		delete(additionalProperties, "urlId")
+		delete(additionalProperties, "userId")
+		delete(additionalProperties, "managedByTenantId")
+		delete(additionalProperties, "assignedUserIds")
+		delete(additionalProperties, "subject")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "state")
+		delete(additionalProperties, "fileCount")
+		delete(additionalProperties, "files")
+		delete(additionalProperties, "reopenedAt")
+		delete(additionalProperties, "resolvedAt")
+		delete(additionalProperties, "ackAt")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -29,6 +28,7 @@ type UpdateDomainConfigParams struct {
 	FooterUnsubscribeURL *string `json:"footerUnsubscribeURL,omitempty"`
 	// Construct a type with a set of properties K of type T
 	EmailHeaders *map[string]string `json:"emailHeaders,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UpdateDomainConfigParams UpdateDomainConfigParams
@@ -296,6 +296,11 @@ func (o UpdateDomainConfigParams) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.EmailHeaders) {
 		toSerialize["emailHeaders"] = o.EmailHeaders
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -323,15 +328,26 @@ func (o *UpdateDomainConfigParams) UnmarshalJSON(data []byte) (err error) {
 
 	varUpdateDomainConfigParams := _UpdateDomainConfigParams{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUpdateDomainConfigParams)
+	err = json.Unmarshal(data, &varUpdateDomainConfigParams)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UpdateDomainConfigParams(varUpdateDomainConfigParams)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "domain")
+		delete(additionalProperties, "emailFromName")
+		delete(additionalProperties, "emailFromEmail")
+		delete(additionalProperties, "logoSrc")
+		delete(additionalProperties, "logoSrc100px")
+		delete(additionalProperties, "footerUnsubscribeURL")
+		delete(additionalProperties, "emailHeaders")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

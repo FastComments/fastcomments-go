@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &QuestionConfigCustomOptionsInner{}
 type QuestionConfigCustomOptionsInner struct {
 	ImageSrc string `json:"imageSrc"`
 	Name string `json:"name"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _QuestionConfigCustomOptionsInner QuestionConfigCustomOptionsInner
@@ -106,6 +106,11 @@ func (o QuestionConfigCustomOptionsInner) ToMap() (map[string]interface{}, error
 	toSerialize := map[string]interface{}{}
 	toSerialize["imageSrc"] = o.ImageSrc
 	toSerialize["name"] = o.Name
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *QuestionConfigCustomOptionsInner) UnmarshalJSON(data []byte) (err error
 
 	varQuestionConfigCustomOptionsInner := _QuestionConfigCustomOptionsInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varQuestionConfigCustomOptionsInner)
+	err = json.Unmarshal(data, &varQuestionConfigCustomOptionsInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = QuestionConfigCustomOptionsInner(varQuestionConfigCustomOptionsInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "imageSrc")
+		delete(additionalProperties, "name")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

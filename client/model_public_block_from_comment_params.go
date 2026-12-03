@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &PublicBlockFromCommentParams{}
 type PublicBlockFromCommentParams struct {
 	// A list of comment ids to check if are blocked after performing the update.
 	CommentIds []string `json:"commentIds"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _PublicBlockFromCommentParams PublicBlockFromCommentParams
@@ -84,6 +84,11 @@ func (o PublicBlockFromCommentParams) ToMap() (map[string]interface{}, error) {
 	if o.CommentIds != nil {
 		toSerialize["commentIds"] = o.CommentIds
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -111,15 +116,20 @@ func (o *PublicBlockFromCommentParams) UnmarshalJSON(data []byte) (err error) {
 
 	varPublicBlockFromCommentParams := _PublicBlockFromCommentParams{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varPublicBlockFromCommentParams)
+	err = json.Unmarshal(data, &varPublicBlockFromCommentParams)
 
 	if err != nil {
 		return err
 	}
 
 	*o = PublicBlockFromCommentParams(varPublicBlockFromCommentParams)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "commentIds")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

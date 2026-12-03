@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &AggregationResponseStats{}
 type AggregationResponseStats struct {
 	TimeMS int64 `json:"timeMS"`
 	Scanned int64 `json:"scanned"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AggregationResponseStats AggregationResponseStats
@@ -106,6 +106,11 @@ func (o AggregationResponseStats) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["timeMS"] = o.TimeMS
 	toSerialize["scanned"] = o.Scanned
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *AggregationResponseStats) UnmarshalJSON(data []byte) (err error) {
 
 	varAggregationResponseStats := _AggregationResponseStats{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAggregationResponseStats)
+	err = json.Unmarshal(data, &varAggregationResponseStats)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AggregationResponseStats(varAggregationResponseStats)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "timeMS")
+		delete(additionalProperties, "scanned")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

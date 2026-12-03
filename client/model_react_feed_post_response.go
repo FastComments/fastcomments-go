@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type ReactFeedPostResponse struct {
 	Status APIStatus `json:"status"`
 	ReactType string `json:"reactType"`
 	IsUndo bool `json:"isUndo"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ReactFeedPostResponse ReactFeedPostResponse
@@ -133,6 +133,11 @@ func (o ReactFeedPostResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize["status"] = o.Status
 	toSerialize["reactType"] = o.ReactType
 	toSerialize["isUndo"] = o.IsUndo
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -162,15 +167,22 @@ func (o *ReactFeedPostResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varReactFeedPostResponse := _ReactFeedPostResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varReactFeedPostResponse)
+	err = json.Unmarshal(data, &varReactFeedPostResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ReactFeedPostResponse(varReactFeedPostResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "reactType")
+		delete(additionalProperties, "isUndo")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

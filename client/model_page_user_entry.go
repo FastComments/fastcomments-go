@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type PageUserEntry struct {
 	AvatarSrc *string `json:"avatarSrc,omitempty"`
 	DisplayName string `json:"displayName"`
 	Id string `json:"id"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _PageUserEntry PageUserEntry
@@ -178,6 +178,11 @@ func (o PageUserEntry) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["displayName"] = o.DisplayName
 	toSerialize["id"] = o.Id
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -206,15 +211,23 @@ func (o *PageUserEntry) UnmarshalJSON(data []byte) (err error) {
 
 	varPageUserEntry := _PageUserEntry{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varPageUserEntry)
+	err = json.Unmarshal(data, &varPageUserEntry)
 
 	if err != nil {
 		return err
 	}
 
 	*o = PageUserEntry(varPageUserEntry)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "isPrivate")
+		delete(additionalProperties, "avatarSrc")
+		delete(additionalProperties, "displayName")
+		delete(additionalProperties, "id")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

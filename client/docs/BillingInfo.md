@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **Country** | **string** |  | 
 **Currency** | Pointer to **NullableString** | Currency for invoices. | [optional] 
 **Email** | Pointer to **string** | Email for invoices. | [optional] 
+**VatId** | Pointer to **NullableString** | VAT / Tax ID for invoices. Only persisted once Stripe has accepted it. | [optional] 
 
 ## Methods
 
@@ -212,6 +213,41 @@ SetEmail sets Email field to given value.
 
 HasEmail returns a boolean if a field has been set.
 
+### GetVatId
+
+`func (o *BillingInfo) GetVatId() string`
+
+GetVatId returns the VatId field if non-nil, zero value otherwise.
+
+### GetVatIdOk
+
+`func (o *BillingInfo) GetVatIdOk() (*string, bool)`
+
+GetVatIdOk returns a tuple with the VatId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetVatId
+
+`func (o *BillingInfo) SetVatId(v string)`
+
+SetVatId sets VatId field to given value.
+
+### HasVatId
+
+`func (o *BillingInfo) HasVatId() bool`
+
+HasVatId returns a boolean if a field has been set.
+
+### SetVatIdNil
+
+`func (o *BillingInfo) SetVatIdNil(b bool)`
+
+ SetVatIdNil sets the value for VatId to be an explicit nil
+
+### UnsetVatId
+`func (o *BillingInfo) UnsetVatId()`
+
+UnsetVatId ensures that no value is present for VatId, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

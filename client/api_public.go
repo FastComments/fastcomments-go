@@ -308,6 +308,7 @@ type ApiCreateCommentPublicRequest struct {
 	commentData *CommentData
 	sessionId *string
 	sso *string
+	locale *string
 }
 
 func (r ApiCreateCommentPublicRequest) UrlId(urlId string) ApiCreateCommentPublicRequest {
@@ -332,6 +333,11 @@ func (r ApiCreateCommentPublicRequest) SessionId(sessionId string) ApiCreateComm
 
 func (r ApiCreateCommentPublicRequest) Sso(sso string) ApiCreateCommentPublicRequest {
 	r.sso = &sso
+	return r
+}
+
+func (r ApiCreateCommentPublicRequest) Locale(locale string) ApiCreateCommentPublicRequest {
+	r.locale = &locale
 	return r
 }
 
@@ -392,6 +398,9 @@ func (a *PublicAPIService) CreateCommentPublicExecute(r ApiCreateCommentPublicRe
 	}
 	if r.sso != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sso", r.sso, "form", "")
+	}
+	if r.locale != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "locale", r.locale, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{"application/json"}
@@ -601,6 +610,7 @@ type ApiCreateV1PageReactRequest struct {
 	tenantId string
 	urlId *string
 	title *string
+	sso *string
 }
 
 func (r ApiCreateV1PageReactRequest) UrlId(urlId string) ApiCreateV1PageReactRequest {
@@ -610,6 +620,11 @@ func (r ApiCreateV1PageReactRequest) UrlId(urlId string) ApiCreateV1PageReactReq
 
 func (r ApiCreateV1PageReactRequest) Title(title string) ApiCreateV1PageReactRequest {
 	r.title = &title
+	return r
+}
+
+func (r ApiCreateV1PageReactRequest) Sso(sso string) ApiCreateV1PageReactRequest {
+	r.sso = &sso
 	return r
 }
 
@@ -660,6 +675,9 @@ func (a *PublicAPIService) CreateV1PageReactExecute(r ApiCreateV1PageReactReques
 	parameterAddToHeaderOrQuery(localVarQueryParams, "urlId", r.urlId, "form", "")
 	if r.title != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "title", r.title, "form", "")
+	}
+	if r.sso != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sso", r.sso, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -730,6 +748,7 @@ type ApiCreateV2PageReactRequest struct {
 	urlId *string
 	id *string
 	title *string
+	sso *string
 }
 
 func (r ApiCreateV2PageReactRequest) UrlId(urlId string) ApiCreateV2PageReactRequest {
@@ -744,6 +763,11 @@ func (r ApiCreateV2PageReactRequest) Id(id string) ApiCreateV2PageReactRequest {
 
 func (r ApiCreateV2PageReactRequest) Title(title string) ApiCreateV2PageReactRequest {
 	r.title = &title
+	return r
+}
+
+func (r ApiCreateV2PageReactRequest) Sso(sso string) ApiCreateV2PageReactRequest {
+	r.sso = &sso
 	return r
 }
 
@@ -798,6 +822,9 @@ func (a *PublicAPIService) CreateV2PageReactExecute(r ApiCreateV2PageReactReques
 	parameterAddToHeaderOrQuery(localVarQueryParams, "id", r.id, "form", "")
 	if r.title != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "title", r.title, "form", "")
+	}
+	if r.sso != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sso", r.sso, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -1293,10 +1320,16 @@ type ApiDeleteV1PageReactRequest struct {
 	ApiService *PublicAPIService
 	tenantId string
 	urlId *string
+	sso *string
 }
 
 func (r ApiDeleteV1PageReactRequest) UrlId(urlId string) ApiDeleteV1PageReactRequest {
 	r.urlId = &urlId
+	return r
+}
+
+func (r ApiDeleteV1PageReactRequest) Sso(sso string) ApiDeleteV1PageReactRequest {
+	r.sso = &sso
 	return r
 }
 
@@ -1345,6 +1378,9 @@ func (a *PublicAPIService) DeleteV1PageReactExecute(r ApiDeleteV1PageReactReques
 	}
 
 	parameterAddToHeaderOrQuery(localVarQueryParams, "urlId", r.urlId, "form", "")
+	if r.sso != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sso", r.sso, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1413,6 +1449,7 @@ type ApiDeleteV2PageReactRequest struct {
 	tenantId string
 	urlId *string
 	id *string
+	sso *string
 }
 
 func (r ApiDeleteV2PageReactRequest) UrlId(urlId string) ApiDeleteV2PageReactRequest {
@@ -1422,6 +1459,11 @@ func (r ApiDeleteV2PageReactRequest) UrlId(urlId string) ApiDeleteV2PageReactReq
 
 func (r ApiDeleteV2PageReactRequest) Id(id string) ApiDeleteV2PageReactRequest {
 	r.id = &id
+	return r
+}
+
+func (r ApiDeleteV2PageReactRequest) Sso(sso string) ApiDeleteV2PageReactRequest {
+	r.sso = &sso
 	return r
 }
 
@@ -1474,6 +1516,9 @@ func (a *PublicAPIService) DeleteV2PageReactExecute(r ApiDeleteV2PageReactReques
 
 	parameterAddToHeaderOrQuery(localVarQueryParams, "urlId", r.urlId, "form", "")
 	parameterAddToHeaderOrQuery(localVarQueryParams, "id", r.id, "form", "")
+	if r.sso != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sso", r.sso, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2136,6 +2181,8 @@ type ApiGetCommentsPublicRequest struct {
 	customConfigStr *string
 	afterCommentId *string
 	beforeCommentId *string
+	questionId *string
+	questionValue *int32
 }
 
 func (r ApiGetCommentsPublicRequest) UrlId(urlId string) ApiGetCommentsPublicRequest {
@@ -2270,6 +2317,16 @@ func (r ApiGetCommentsPublicRequest) AfterCommentId(afterCommentId string) ApiGe
 
 func (r ApiGetCommentsPublicRequest) BeforeCommentId(beforeCommentId string) ApiGetCommentsPublicRequest {
 	r.beforeCommentId = &beforeCommentId
+	return r
+}
+
+func (r ApiGetCommentsPublicRequest) QuestionId(questionId string) ApiGetCommentsPublicRequest {
+	r.questionId = &questionId
+	return r
+}
+
+func (r ApiGetCommentsPublicRequest) QuestionValue(questionValue int32) ApiGetCommentsPublicRequest {
+	r.questionValue = &questionValue
 	return r
 }
 
@@ -2408,6 +2465,12 @@ func (a *PublicAPIService) GetCommentsPublicExecute(r ApiGetCommentsPublicReques
 	}
 	if r.beforeCommentId != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "beforeCommentId", r.beforeCommentId, "form", "")
+	}
+	if r.questionId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "questionId", r.questionId, "form", "")
+	}
+	if r.questionValue != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "questionValue", r.questionValue, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -4003,6 +4066,157 @@ func (a *PublicAPIService) GetPagesPublicExecute(r ApiGetPagesPublicRequest) (*G
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiGetPollVotersRequest struct {
+	ctx context.Context
+	ApiService *PublicAPIService
+	tenantId string
+	commentId string
+	urlId *string
+	page *int32
+	search *string
+	sso *string
+}
+
+func (r ApiGetPollVotersRequest) UrlId(urlId string) ApiGetPollVotersRequest {
+	r.urlId = &urlId
+	return r
+}
+
+func (r ApiGetPollVotersRequest) Page(page int32) ApiGetPollVotersRequest {
+	r.page = &page
+	return r
+}
+
+func (r ApiGetPollVotersRequest) Search(search string) ApiGetPollVotersRequest {
+	r.search = &search
+	return r
+}
+
+func (r ApiGetPollVotersRequest) Sso(sso string) ApiGetPollVotersRequest {
+	r.sso = &sso
+	return r
+}
+
+func (r ApiGetPollVotersRequest) Execute() (*GetPollVoterNamesSuccessResponse, *http.Response, error) {
+	return r.ApiService.GetPollVotersExecute(r)
+}
+
+/*
+GetPollVoters Method for GetPollVoters
+
+Who voted for which option. Anonymous polls never answer, admins-only polls answer only for an admin or moderator.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param tenantId
+ @param commentId
+ @return ApiGetPollVotersRequest
+*/
+func (a *PublicAPIService) GetPollVoters(ctx context.Context, tenantId string, commentId string) ApiGetPollVotersRequest {
+	return ApiGetPollVotersRequest{
+		ApiService: a,
+		ctx: ctx,
+		tenantId: tenantId,
+		commentId: commentId,
+	}
+}
+
+// Execute executes the request
+//  @return GetPollVoterNamesSuccessResponse
+func (a *PublicAPIService) GetPollVotersExecute(r ApiGetPollVotersRequest) (*GetPollVoterNamesSuccessResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *GetPollVoterNamesSuccessResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PublicAPIService.GetPollVoters")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/polls/{tenantId}/{commentId}/voters"
+	localVarPath = strings.Replace(localVarPath, "{"+"tenantId"+"}", url.PathEscape(parameterValueToString(r.tenantId, "tenantId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"commentId"+"}", url.PathEscape(parameterValueToString(r.commentId, "commentId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.urlId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "urlId", r.urlId, "form", "")
+	}
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	}
+	if r.search != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "search", r.search, "form", "")
+	}
+	if r.sso != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sso", r.sso, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+			var v APIError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiGetTranslationsRequest struct {
 	ctx context.Context
 	ApiService *PublicAPIService
@@ -4916,10 +5130,23 @@ type ApiGetV1PageLikesRequest struct {
 	ApiService *PublicAPIService
 	tenantId string
 	urlId *string
+	sso *string
+	includeUserInfo *PageReactIncludeUserInfo
 }
 
 func (r ApiGetV1PageLikesRequest) UrlId(urlId string) ApiGetV1PageLikesRequest {
 	r.urlId = &urlId
+	return r
+}
+
+func (r ApiGetV1PageLikesRequest) Sso(sso string) ApiGetV1PageLikesRequest {
+	r.sso = &sso
+	return r
+}
+
+// When set, returns the users who liked the page (avatars and usernames). Only \&quot;public\&quot; is accepted, which omits private profiles.
+func (r ApiGetV1PageLikesRequest) IncludeUserInfo(includeUserInfo PageReactIncludeUserInfo) ApiGetV1PageLikesRequest {
+	r.includeUserInfo = &includeUserInfo
 	return r
 }
 
@@ -4968,6 +5195,12 @@ func (a *PublicAPIService) GetV1PageLikesExecute(r ApiGetV1PageLikesRequest) (*G
 	}
 
 	parameterAddToHeaderOrQuery(localVarQueryParams, "urlId", r.urlId, "form", "")
+	if r.sso != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sso", r.sso, "form", "")
+	}
+	if r.includeUserInfo != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "includeUserInfo", r.includeUserInfo, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -5036,6 +5269,7 @@ type ApiGetV2PageReactUsersRequest struct {
 	tenantId string
 	urlId *string
 	id *string
+	sso *string
 }
 
 func (r ApiGetV2PageReactUsersRequest) UrlId(urlId string) ApiGetV2PageReactUsersRequest {
@@ -5045,6 +5279,11 @@ func (r ApiGetV2PageReactUsersRequest) UrlId(urlId string) ApiGetV2PageReactUser
 
 func (r ApiGetV2PageReactUsersRequest) Id(id string) ApiGetV2PageReactUsersRequest {
 	r.id = &id
+	return r
+}
+
+func (r ApiGetV2PageReactUsersRequest) Sso(sso string) ApiGetV2PageReactUsersRequest {
+	r.sso = &sso
 	return r
 }
 
@@ -5097,6 +5336,9 @@ func (a *PublicAPIService) GetV2PageReactUsersExecute(r ApiGetV2PageReactUsersRe
 
 	parameterAddToHeaderOrQuery(localVarQueryParams, "urlId", r.urlId, "form", "")
 	parameterAddToHeaderOrQuery(localVarQueryParams, "id", r.id, "form", "")
+	if r.sso != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sso", r.sso, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -5164,10 +5406,23 @@ type ApiGetV2PageReactsRequest struct {
 	ApiService *PublicAPIService
 	tenantId string
 	urlId *string
+	sso *string
+	includeUserInfo *PageReactIncludeUserInfo
 }
 
 func (r ApiGetV2PageReactsRequest) UrlId(urlId string) ApiGetV2PageReactsRequest {
 	r.urlId = &urlId
+	return r
+}
+
+func (r ApiGetV2PageReactsRequest) Sso(sso string) ApiGetV2PageReactsRequest {
+	r.sso = &sso
+	return r
+}
+
+// When set, returns the users for each react id (avatars and usernames). Only \&quot;public\&quot; is accepted, which omits private profiles.
+func (r ApiGetV2PageReactsRequest) IncludeUserInfo(includeUserInfo PageReactIncludeUserInfo) ApiGetV2PageReactsRequest {
+	r.includeUserInfo = &includeUserInfo
 	return r
 }
 
@@ -5216,6 +5471,12 @@ func (a *PublicAPIService) GetV2PageReactsExecute(r ApiGetV2PageReactsRequest) (
 	}
 
 	parameterAddToHeaderOrQuery(localVarQueryParams, "urlId", r.urlId, "form", "")
+	if r.sso != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sso", r.sso, "form", "")
+	}
+	if r.includeUserInfo != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "includeUserInfo", r.includeUserInfo, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -6353,6 +6614,157 @@ func (a *PublicAPIService) SetCommentTextExecute(r ApiSetCommentTextRequest) (*P
 	}
 	// body params
 	localVarPostBody = r.commentTextUpdateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+			var v APIError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiTranslateCommentsRequest struct {
+	ctx context.Context
+	ApiService *PublicAPIService
+	tenantId string
+	urlId *string
+	commentTranslationsRequest *CommentTranslationsRequest
+	sso *string
+	locale *string
+}
+
+func (r ApiTranslateCommentsRequest) UrlId(urlId string) ApiTranslateCommentsRequest {
+	r.urlId = &urlId
+	return r
+}
+
+func (r ApiTranslateCommentsRequest) CommentTranslationsRequest(commentTranslationsRequest CommentTranslationsRequest) ApiTranslateCommentsRequest {
+	r.commentTranslationsRequest = &commentTranslationsRequest
+	return r
+}
+
+func (r ApiTranslateCommentsRequest) Sso(sso string) ApiTranslateCommentsRequest {
+	r.sso = &sso
+	return r
+}
+
+func (r ApiTranslateCommentsRequest) Locale(locale string) ApiTranslateCommentsRequest {
+	r.locale = &locale
+	return r
+}
+
+func (r ApiTranslateCommentsRequest) Execute() (*CommentTranslationsResponse, *http.Response, error) {
+	return r.ApiService.TranslateCommentsExecute(r)
+}
+
+/*
+TranslateComments Method for TranslateComments
+
+Translates the given comments into the widget locale. Only available when the matching widget
+customization rule has Comment Translation set to Automatic or Manual.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param tenantId
+ @return ApiTranslateCommentsRequest
+*/
+func (a *PublicAPIService) TranslateComments(ctx context.Context, tenantId string) ApiTranslateCommentsRequest {
+	return ApiTranslateCommentsRequest{
+		ApiService: a,
+		ctx: ctx,
+		tenantId: tenantId,
+	}
+}
+
+// Execute executes the request
+//  @return CommentTranslationsResponse
+func (a *PublicAPIService) TranslateCommentsExecute(r ApiTranslateCommentsRequest) (*CommentTranslationsResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *CommentTranslationsResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PublicAPIService.TranslateComments")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/comments/{tenantId}/translations"
+	localVarPath = strings.Replace(localVarPath, "{"+"tenantId"+"}", url.PathEscape(parameterValueToString(r.tenantId, "tenantId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.urlId == nil {
+		return localVarReturnValue, nil, reportError("urlId is required and must be specified")
+	}
+	if r.commentTranslationsRequest == nil {
+		return localVarReturnValue, nil, reportError("commentTranslationsRequest is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "urlId", r.urlId, "form", "")
+	if r.sso != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sso", r.sso, "form", "")
+	}
+	if r.locale != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "locale", r.locale, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.commentTranslationsRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -7644,6 +8056,157 @@ func (a *PublicAPIService) VoteCommentExecute(r ApiVoteCommentRequest) (*VoteRes
 	}
 	// body params
 	localVarPostBody = r.voteBodyParams
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+			var v APIError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiVotePollRequest struct {
+	ctx context.Context
+	ApiService *PublicAPIService
+	tenantId string
+	commentId string
+	votePollBody *VotePollBody
+	urlId *string
+	broadcastId *string
+	sso *string
+}
+
+func (r ApiVotePollRequest) VotePollBody(votePollBody VotePollBody) ApiVotePollRequest {
+	r.votePollBody = &votePollBody
+	return r
+}
+
+func (r ApiVotePollRequest) UrlId(urlId string) ApiVotePollRequest {
+	r.urlId = &urlId
+	return r
+}
+
+func (r ApiVotePollRequest) BroadcastId(broadcastId string) ApiVotePollRequest {
+	r.broadcastId = &broadcastId
+	return r
+}
+
+func (r ApiVotePollRequest) Sso(sso string) ApiVotePollRequest {
+	r.sso = &sso
+	return r
+}
+
+func (r ApiVotePollRequest) Execute() (*VotePollResponse, *http.Response, error) {
+	return r.ApiService.VotePollExecute(r)
+}
+
+/*
+VotePoll Method for VotePoll
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param tenantId
+ @param commentId
+ @return ApiVotePollRequest
+*/
+func (a *PublicAPIService) VotePoll(ctx context.Context, tenantId string, commentId string) ApiVotePollRequest {
+	return ApiVotePollRequest{
+		ApiService: a,
+		ctx: ctx,
+		tenantId: tenantId,
+		commentId: commentId,
+	}
+}
+
+// Execute executes the request
+//  @return VotePollResponse
+func (a *PublicAPIService) VotePollExecute(r ApiVotePollRequest) (*VotePollResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *VotePollResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PublicAPIService.VotePoll")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/polls/{tenantId}/{commentId}/vote"
+	localVarPath = strings.Replace(localVarPath, "{"+"tenantId"+"}", url.PathEscape(parameterValueToString(r.tenantId, "tenantId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"commentId"+"}", url.PathEscape(parameterValueToString(r.commentId, "commentId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.votePollBody == nil {
+		return localVarReturnValue, nil, reportError("votePollBody is required and must be specified")
+	}
+
+	if r.urlId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "urlId", r.urlId, "form", "")
+	}
+	if r.broadcastId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "broadcastId", r.broadcastId, "form", "")
+	}
+	if r.sso != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sso", r.sso, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.votePollBody
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

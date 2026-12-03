@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Users** | Pointer to [**[]PageCustomReactUser**](PageCustomReactUser.md) | One entry per react, most recent first. Present when includeUserInfo is passed. Capped at 100 reacts. | [optional] 
 **ReactedIds** | Pointer to **[]string** |  | [optional] 
 **Counts** | Pointer to **map[string]float64** | Construct a type with a set of properties K of type T | [optional] 
 **Status** | [**APIStatus**](APIStatus.md) |  | 
@@ -26,6 +27,31 @@ will change when the set of required properties is changed
 NewGetV2PageReactsWithDefaults instantiates a new GetV2PageReacts object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetUsers
+
+`func (o *GetV2PageReacts) GetUsers() []PageCustomReactUser`
+
+GetUsers returns the Users field if non-nil, zero value otherwise.
+
+### GetUsersOk
+
+`func (o *GetV2PageReacts) GetUsersOk() (*[]PageCustomReactUser, bool)`
+
+GetUsersOk returns a tuple with the Users field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUsers
+
+`func (o *GetV2PageReacts) SetUsers(v []PageCustomReactUser)`
+
+SetUsers sets Users field to given value.
+
+### HasUsers
+
+`func (o *GetV2PageReacts) HasUsers() bool`
+
+HasUsers returns a boolean if a field has been set.
 
 ### GetReactedIds
 

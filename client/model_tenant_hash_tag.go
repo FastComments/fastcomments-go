@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -27,6 +26,7 @@ type TenantHashTag struct {
 	TenantId string `json:"tenantId"`
 	Tag string `json:"tag"`
 	Url *string `json:"url,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _TenantHashTag TenantHashTag
@@ -197,6 +197,11 @@ func (o TenantHashTag) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Url) {
 		toSerialize["url"] = o.Url
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -227,15 +232,24 @@ func (o *TenantHashTag) UnmarshalJSON(data []byte) (err error) {
 
 	varTenantHashTag := _TenantHashTag{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varTenantHashTag)
+	err = json.Unmarshal(data, &varTenantHashTag)
 
 	if err != nil {
 		return err
 	}
 
 	*o = TenantHashTag(varTenantHashTag)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "_id")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "tenantId")
+		delete(additionalProperties, "tag")
+		delete(additionalProperties, "url")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

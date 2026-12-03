@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &IgnoredResponse{}
 type IgnoredResponse struct {
 	Status APIStatus `json:"status"`
 	Note string `json:"note"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _IgnoredResponse IgnoredResponse
@@ -106,6 +106,11 @@ func (o IgnoredResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["status"] = o.Status
 	toSerialize["note"] = o.Note
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *IgnoredResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varIgnoredResponse := _IgnoredResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varIgnoredResponse)
+	err = json.Unmarshal(data, &varIgnoredResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = IgnoredResponse(varIgnoredResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "note")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

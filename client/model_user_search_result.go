@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -26,6 +25,7 @@ type UserSearchResult struct {
 	DisplayName *string `json:"displayName,omitempty"`
 	AvatarSrc NullableString `json:"avatarSrc,omitempty"`
 	Type string `json:"type"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UserSearchResult UserSearchResult
@@ -215,6 +215,11 @@ func (o UserSearchResult) ToMap() (map[string]interface{}, error) {
 		toSerialize["avatarSrc"] = o.AvatarSrc.Get()
 	}
 	toSerialize["type"] = o.Type
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -244,15 +249,24 @@ func (o *UserSearchResult) UnmarshalJSON(data []byte) (err error) {
 
 	varUserSearchResult := _UserSearchResult{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUserSearchResult)
+	err = json.Unmarshal(data, &varUserSearchResult)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UserSearchResult(varUserSearchResult)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "displayName")
+		delete(additionalProperties, "avatarSrc")
+		delete(additionalProperties, "type")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

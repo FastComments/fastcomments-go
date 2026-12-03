@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type UserNotificationWriteResponse struct {
 	Status APIStatus `json:"status"`
 	MatchedCount int64 `json:"matchedCount"`
 	ModifiedCount int64 `json:"modifiedCount"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UserNotificationWriteResponse UserNotificationWriteResponse
@@ -133,6 +133,11 @@ func (o UserNotificationWriteResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize["status"] = o.Status
 	toSerialize["matchedCount"] = o.MatchedCount
 	toSerialize["modifiedCount"] = o.ModifiedCount
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -162,15 +167,22 @@ func (o *UserNotificationWriteResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varUserNotificationWriteResponse := _UserNotificationWriteResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUserNotificationWriteResponse)
+	err = json.Unmarshal(data, &varUserNotificationWriteResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UserNotificationWriteResponse(varUserNotificationWriteResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "matchedCount")
+		delete(additionalProperties, "modifiedCount")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

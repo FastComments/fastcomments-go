@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -35,6 +34,7 @@ type HeaderAccountNotification struct {
 	CreatedAt time.Time `json:"createdAt"`
 	// Discriminator for notifications with a special layout/click handler (e.g. \"feedback-offer\").
 	Type NullableString `json:"type,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _HeaderAccountNotification HeaderAccountNotification
@@ -357,6 +357,11 @@ func (o HeaderAccountNotification) ToMap() (map[string]interface{}, error) {
 	if o.Type.IsSet() {
 		toSerialize["type"] = o.Type.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -392,15 +397,29 @@ func (o *HeaderAccountNotification) UnmarshalJSON(data []byte) (err error) {
 
 	varHeaderAccountNotification := _HeaderAccountNotification{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varHeaderAccountNotification)
+	err = json.Unmarshal(data, &varHeaderAccountNotification)
 
 	if err != nil {
 		return err
 	}
 
 	*o = HeaderAccountNotification(varHeaderAccountNotification)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "_id")
+		delete(additionalProperties, "title")
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "messagesByLocale")
+		delete(additionalProperties, "dates")
+		delete(additionalProperties, "severity")
+		delete(additionalProperties, "linkUrl")
+		delete(additionalProperties, "linkText")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "type")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

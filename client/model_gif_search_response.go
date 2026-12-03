@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &GifSearchResponse{}
 type GifSearchResponse struct {
 	Images [][]GifSearchResponseImagesInnerInner `json:"images"`
 	Status APIStatus `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GifSearchResponse GifSearchResponse
@@ -106,6 +106,11 @@ func (o GifSearchResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["images"] = o.Images
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *GifSearchResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGifSearchResponse := _GifSearchResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGifSearchResponse)
+	err = json.Unmarshal(data, &varGifSearchResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GifSearchResponse(varGifSearchResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "images")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

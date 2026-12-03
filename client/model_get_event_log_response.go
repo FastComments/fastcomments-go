@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &GetEventLogResponse{}
 type GetEventLogResponse struct {
 	Events []EventLogEntry `json:"events"`
 	Status APIStatus `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetEventLogResponse GetEventLogResponse
@@ -106,6 +106,11 @@ func (o GetEventLogResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["events"] = o.Events
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *GetEventLogResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGetEventLogResponse := _GetEventLogResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetEventLogResponse)
+	err = json.Unmarshal(data, &varGetEventLogResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetEventLogResponse(varGetEventLogResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "events")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

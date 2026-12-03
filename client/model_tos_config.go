@@ -24,7 +24,10 @@ type TOSConfig struct {
 	// Construct a type with a set of properties K of type T
 	TextByLocale *map[string]string `json:"textByLocale,omitempty"`
 	LastUpdated *time.Time `json:"lastUpdated,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _TOSConfig TOSConfig
 
 // NewTOSConfig instantiates a new TOSConfig object
 // This constructor will assign default values to properties that have it defined,
@@ -158,7 +161,35 @@ func (o TOSConfig) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.LastUpdated) {
 		toSerialize["lastUpdated"] = o.LastUpdated
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *TOSConfig) UnmarshalJSON(data []byte) (err error) {
+	varTOSConfig := _TOSConfig{}
+
+	err = json.Unmarshal(data, &varTOSConfig)
+
+	if err != nil {
+		return err
+	}
+
+	*o = TOSConfig(varTOSConfig)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "enabled")
+		delete(additionalProperties, "textByLocale")
+		delete(additionalProperties, "lastUpdated")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableTOSConfig struct {

@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -41,6 +40,7 @@ type APISSOUser struct {
 	IsProfileDMDisabled *bool `json:"isProfileDMDisabled,omitempty"`
 	HasBlockedUsers *bool `json:"hasBlockedUsers,omitempty"`
 	GroupIds []string `json:"groupIds,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _APISSOUser APISSOUser
@@ -664,6 +664,11 @@ func (o APISSOUser) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.GroupIds) {
 		toSerialize["groupIds"] = o.GroupIds
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -702,15 +707,39 @@ func (o *APISSOUser) UnmarshalJSON(data []byte) (err error) {
 
 	varAPISSOUser := _APISSOUser{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAPISSOUser)
+	err = json.Unmarshal(data, &varAPISSOUser)
 
 	if err != nil {
 		return err
 	}
 
 	*o = APISSOUser(varAPISSOUser)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "username")
+		delete(additionalProperties, "websiteUrl")
+		delete(additionalProperties, "email")
+		delete(additionalProperties, "signUpDate")
+		delete(additionalProperties, "createdFromUrlId")
+		delete(additionalProperties, "loginCount")
+		delete(additionalProperties, "avatarSrc")
+		delete(additionalProperties, "optedInNotifications")
+		delete(additionalProperties, "optedInSubscriptionNotifications")
+		delete(additionalProperties, "displayLabel")
+		delete(additionalProperties, "displayName")
+		delete(additionalProperties, "isAccountOwner")
+		delete(additionalProperties, "isAdminAdmin")
+		delete(additionalProperties, "isCommentModeratorAdmin")
+		delete(additionalProperties, "isProfileActivityPrivate")
+		delete(additionalProperties, "isProfileCommentsPrivate")
+		delete(additionalProperties, "isProfileDMDisabled")
+		delete(additionalProperties, "hasBlockedUsers")
+		delete(additionalProperties, "groupIds")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

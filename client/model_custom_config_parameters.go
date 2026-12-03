@@ -25,10 +25,20 @@ type CustomConfigParameters struct {
 	AllowAnonFlag *bool `json:"allowAnonFlag,omitempty"`
 	AllowAnonVotes *bool `json:"allowAnonVotes,omitempty"`
 	AllowedLanguages []string `json:"allowedLanguages,omitempty"`
+	// Simple SSO users on this page or domain can be admins and moderators: they keep those flags and pick them up from a matching email.
+	AllowSimpleSSOAdmins *bool `json:"allowSimpleSSOAdmins,omitempty"`
+	// Serve each new visitor a unique generated username as the prefilled defaultUsername.
+	AutoGenerateUsername *bool `json:"autoGenerateUsername,omitempty"`
+	// Comments from Simple SSO users on this page or domain are verified right away, instead of through an emailed link.
+	AutoVerifySimpleSSOComments *bool `json:"autoVerifySimpleSSOComments,omitempty"`
 	CollapseReplies *bool `json:"collapseReplies,omitempty"`
 	CommentCountFormat NullableString `json:"commentCountFormat,omitempty"`
 	CommentHTMLRenderingMode *CommentHTMLRenderingMode `json:"commentHTMLRenderingMode,omitempty"`
+	// Hold every new or edited comment on this page or domain for moderation, like the tenant-wide setting but scoped.
+	CommentsRequireApproval *bool `json:"commentsRequireApproval,omitempty"`
 	CommentThreadDeleteMode NullableCommentThreadDeletionMode `json:"commentThreadDeleteMode,omitempty"`
+	PollCreation NullablePollCreationMode `json:"pollCreation,omitempty"`
+	PollVoting NullablePollVotingMode `json:"pollVoting,omitempty"`
 	CommenterNameFormat NullableCommenterNameFormats `json:"commenterNameFormat,omitempty"`
 	CountAboveToggle *int32 `json:"countAboveToggle,omitempty"`
 	CustomCSS NullableString `json:"customCSS,omitempty"`
@@ -108,7 +118,11 @@ type CustomConfigParameters struct {
 	TicketMaxFileSize *int32 `json:"ticketMaxFileSize,omitempty"`
 	TicketAutoAssignUserIds []string `json:"ticketAutoAssignUserIds,omitempty"`
 	Tos *TOSConfig `json:"tos,omitempty"`
+	CommentTranslation NullableCommentTranslationMode `json:"commentTranslation,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _CustomConfigParameters CustomConfigParameters
 
 // NewCustomConfigParameters instantiates a new CustomConfigParameters object
 // This constructor will assign default values to properties that have it defined,
@@ -320,6 +334,102 @@ func (o *CustomConfigParameters) SetAllowedLanguages(v []string) {
 	o.AllowedLanguages = v
 }
 
+// GetAllowSimpleSSOAdmins returns the AllowSimpleSSOAdmins field value if set, zero value otherwise.
+func (o *CustomConfigParameters) GetAllowSimpleSSOAdmins() bool {
+	if o == nil || IsNil(o.AllowSimpleSSOAdmins) {
+		var ret bool
+		return ret
+	}
+	return *o.AllowSimpleSSOAdmins
+}
+
+// GetAllowSimpleSSOAdminsOk returns a tuple with the AllowSimpleSSOAdmins field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CustomConfigParameters) GetAllowSimpleSSOAdminsOk() (*bool, bool) {
+	if o == nil || IsNil(o.AllowSimpleSSOAdmins) {
+		return nil, false
+	}
+	return o.AllowSimpleSSOAdmins, true
+}
+
+// HasAllowSimpleSSOAdmins returns a boolean if a field has been set.
+func (o *CustomConfigParameters) HasAllowSimpleSSOAdmins() bool {
+	if o != nil && !IsNil(o.AllowSimpleSSOAdmins) {
+		return true
+	}
+
+	return false
+}
+
+// SetAllowSimpleSSOAdmins gets a reference to the given bool and assigns it to the AllowSimpleSSOAdmins field.
+func (o *CustomConfigParameters) SetAllowSimpleSSOAdmins(v bool) {
+	o.AllowSimpleSSOAdmins = &v
+}
+
+// GetAutoGenerateUsername returns the AutoGenerateUsername field value if set, zero value otherwise.
+func (o *CustomConfigParameters) GetAutoGenerateUsername() bool {
+	if o == nil || IsNil(o.AutoGenerateUsername) {
+		var ret bool
+		return ret
+	}
+	return *o.AutoGenerateUsername
+}
+
+// GetAutoGenerateUsernameOk returns a tuple with the AutoGenerateUsername field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CustomConfigParameters) GetAutoGenerateUsernameOk() (*bool, bool) {
+	if o == nil || IsNil(o.AutoGenerateUsername) {
+		return nil, false
+	}
+	return o.AutoGenerateUsername, true
+}
+
+// HasAutoGenerateUsername returns a boolean if a field has been set.
+func (o *CustomConfigParameters) HasAutoGenerateUsername() bool {
+	if o != nil && !IsNil(o.AutoGenerateUsername) {
+		return true
+	}
+
+	return false
+}
+
+// SetAutoGenerateUsername gets a reference to the given bool and assigns it to the AutoGenerateUsername field.
+func (o *CustomConfigParameters) SetAutoGenerateUsername(v bool) {
+	o.AutoGenerateUsername = &v
+}
+
+// GetAutoVerifySimpleSSOComments returns the AutoVerifySimpleSSOComments field value if set, zero value otherwise.
+func (o *CustomConfigParameters) GetAutoVerifySimpleSSOComments() bool {
+	if o == nil || IsNil(o.AutoVerifySimpleSSOComments) {
+		var ret bool
+		return ret
+	}
+	return *o.AutoVerifySimpleSSOComments
+}
+
+// GetAutoVerifySimpleSSOCommentsOk returns a tuple with the AutoVerifySimpleSSOComments field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CustomConfigParameters) GetAutoVerifySimpleSSOCommentsOk() (*bool, bool) {
+	if o == nil || IsNil(o.AutoVerifySimpleSSOComments) {
+		return nil, false
+	}
+	return o.AutoVerifySimpleSSOComments, true
+}
+
+// HasAutoVerifySimpleSSOComments returns a boolean if a field has been set.
+func (o *CustomConfigParameters) HasAutoVerifySimpleSSOComments() bool {
+	if o != nil && !IsNil(o.AutoVerifySimpleSSOComments) {
+		return true
+	}
+
+	return false
+}
+
+// SetAutoVerifySimpleSSOComments gets a reference to the given bool and assigns it to the AutoVerifySimpleSSOComments field.
+func (o *CustomConfigParameters) SetAutoVerifySimpleSSOComments(v bool) {
+	o.AutoVerifySimpleSSOComments = &v
+}
+
 // GetCollapseReplies returns the CollapseReplies field value if set, zero value otherwise.
 func (o *CustomConfigParameters) GetCollapseReplies() bool {
 	if o == nil || IsNil(o.CollapseReplies) {
@@ -426,6 +536,38 @@ func (o *CustomConfigParameters) SetCommentHTMLRenderingMode(v CommentHTMLRender
 	o.CommentHTMLRenderingMode = &v
 }
 
+// GetCommentsRequireApproval returns the CommentsRequireApproval field value if set, zero value otherwise.
+func (o *CustomConfigParameters) GetCommentsRequireApproval() bool {
+	if o == nil || IsNil(o.CommentsRequireApproval) {
+		var ret bool
+		return ret
+	}
+	return *o.CommentsRequireApproval
+}
+
+// GetCommentsRequireApprovalOk returns a tuple with the CommentsRequireApproval field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CustomConfigParameters) GetCommentsRequireApprovalOk() (*bool, bool) {
+	if o == nil || IsNil(o.CommentsRequireApproval) {
+		return nil, false
+	}
+	return o.CommentsRequireApproval, true
+}
+
+// HasCommentsRequireApproval returns a boolean if a field has been set.
+func (o *CustomConfigParameters) HasCommentsRequireApproval() bool {
+	if o != nil && !IsNil(o.CommentsRequireApproval) {
+		return true
+	}
+
+	return false
+}
+
+// SetCommentsRequireApproval gets a reference to the given bool and assigns it to the CommentsRequireApproval field.
+func (o *CustomConfigParameters) SetCommentsRequireApproval(v bool) {
+	o.CommentsRequireApproval = &v
+}
+
 // GetCommentThreadDeleteMode returns the CommentThreadDeleteMode field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CustomConfigParameters) GetCommentThreadDeleteMode() CommentThreadDeletionMode {
 	if o == nil || IsNil(o.CommentThreadDeleteMode.Get()) {
@@ -466,6 +608,90 @@ func (o *CustomConfigParameters) SetCommentThreadDeleteModeNil() {
 // UnsetCommentThreadDeleteMode ensures that no value is present for CommentThreadDeleteMode, not even an explicit nil
 func (o *CustomConfigParameters) UnsetCommentThreadDeleteMode() {
 	o.CommentThreadDeleteMode.Unset()
+}
+
+// GetPollCreation returns the PollCreation field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CustomConfigParameters) GetPollCreation() PollCreationMode {
+	if o == nil || IsNil(o.PollCreation.Get()) {
+		var ret PollCreationMode
+		return ret
+	}
+	return *o.PollCreation.Get()
+}
+
+// GetPollCreationOk returns a tuple with the PollCreation field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CustomConfigParameters) GetPollCreationOk() (*PollCreationMode, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PollCreation.Get(), o.PollCreation.IsSet()
+}
+
+// HasPollCreation returns a boolean if a field has been set.
+func (o *CustomConfigParameters) HasPollCreation() bool {
+	if o != nil && o.PollCreation.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPollCreation gets a reference to the given NullablePollCreationMode and assigns it to the PollCreation field.
+func (o *CustomConfigParameters) SetPollCreation(v PollCreationMode) {
+	o.PollCreation.Set(&v)
+}
+// SetPollCreationNil sets the value for PollCreation to be an explicit nil
+func (o *CustomConfigParameters) SetPollCreationNil() {
+	o.PollCreation.Set(nil)
+}
+
+// UnsetPollCreation ensures that no value is present for PollCreation, not even an explicit nil
+func (o *CustomConfigParameters) UnsetPollCreation() {
+	o.PollCreation.Unset()
+}
+
+// GetPollVoting returns the PollVoting field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CustomConfigParameters) GetPollVoting() PollVotingMode {
+	if o == nil || IsNil(o.PollVoting.Get()) {
+		var ret PollVotingMode
+		return ret
+	}
+	return *o.PollVoting.Get()
+}
+
+// GetPollVotingOk returns a tuple with the PollVoting field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CustomConfigParameters) GetPollVotingOk() (*PollVotingMode, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PollVoting.Get(), o.PollVoting.IsSet()
+}
+
+// HasPollVoting returns a boolean if a field has been set.
+func (o *CustomConfigParameters) HasPollVoting() bool {
+	if o != nil && o.PollVoting.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPollVoting gets a reference to the given NullablePollVotingMode and assigns it to the PollVoting field.
+func (o *CustomConfigParameters) SetPollVoting(v PollVotingMode) {
+	o.PollVoting.Set(&v)
+}
+// SetPollVotingNil sets the value for PollVoting to be an explicit nil
+func (o *CustomConfigParameters) SetPollVotingNil() {
+	o.PollVoting.Set(nil)
+}
+
+// UnsetPollVoting ensures that no value is present for PollVoting, not even an explicit nil
+func (o *CustomConfigParameters) UnsetPollVoting() {
+	o.PollVoting.Unset()
 }
 
 // GetCommenterNameFormat returns the CommenterNameFormat field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -3087,6 +3313,48 @@ func (o *CustomConfigParameters) SetTos(v TOSConfig) {
 	o.Tos = &v
 }
 
+// GetCommentTranslation returns the CommentTranslation field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CustomConfigParameters) GetCommentTranslation() CommentTranslationMode {
+	if o == nil || IsNil(o.CommentTranslation.Get()) {
+		var ret CommentTranslationMode
+		return ret
+	}
+	return *o.CommentTranslation.Get()
+}
+
+// GetCommentTranslationOk returns a tuple with the CommentTranslation field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CustomConfigParameters) GetCommentTranslationOk() (*CommentTranslationMode, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.CommentTranslation.Get(), o.CommentTranslation.IsSet()
+}
+
+// HasCommentTranslation returns a boolean if a field has been set.
+func (o *CustomConfigParameters) HasCommentTranslation() bool {
+	if o != nil && o.CommentTranslation.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCommentTranslation gets a reference to the given NullableCommentTranslationMode and assigns it to the CommentTranslation field.
+func (o *CustomConfigParameters) SetCommentTranslation(v CommentTranslationMode) {
+	o.CommentTranslation.Set(&v)
+}
+// SetCommentTranslationNil sets the value for CommentTranslation to be an explicit nil
+func (o *CustomConfigParameters) SetCommentTranslationNil() {
+	o.CommentTranslation.Set(nil)
+}
+
+// UnsetCommentTranslation ensures that no value is present for CommentTranslation, not even an explicit nil
+func (o *CustomConfigParameters) UnsetCommentTranslation() {
+	o.CommentTranslation.Unset()
+}
+
 func (o CustomConfigParameters) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -3115,6 +3383,15 @@ func (o CustomConfigParameters) ToMap() (map[string]interface{}, error) {
 	if o.AllowedLanguages != nil {
 		toSerialize["allowedLanguages"] = o.AllowedLanguages
 	}
+	if !IsNil(o.AllowSimpleSSOAdmins) {
+		toSerialize["allowSimpleSSOAdmins"] = o.AllowSimpleSSOAdmins
+	}
+	if !IsNil(o.AutoGenerateUsername) {
+		toSerialize["autoGenerateUsername"] = o.AutoGenerateUsername
+	}
+	if !IsNil(o.AutoVerifySimpleSSOComments) {
+		toSerialize["autoVerifySimpleSSOComments"] = o.AutoVerifySimpleSSOComments
+	}
 	if !IsNil(o.CollapseReplies) {
 		toSerialize["collapseReplies"] = o.CollapseReplies
 	}
@@ -3124,8 +3401,17 @@ func (o CustomConfigParameters) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.CommentHTMLRenderingMode) {
 		toSerialize["commentHTMLRenderingMode"] = o.CommentHTMLRenderingMode
 	}
+	if !IsNil(o.CommentsRequireApproval) {
+		toSerialize["commentsRequireApproval"] = o.CommentsRequireApproval
+	}
 	if o.CommentThreadDeleteMode.IsSet() {
 		toSerialize["commentThreadDeleteMode"] = o.CommentThreadDeleteMode.Get()
+	}
+	if o.PollCreation.IsSet() {
+		toSerialize["pollCreation"] = o.PollCreation.Get()
+	}
+	if o.PollVoting.IsSet() {
+		toSerialize["pollVoting"] = o.PollVoting.Get()
 	}
 	if o.CommenterNameFormat.IsSet() {
 		toSerialize["commenterNameFormat"] = o.CommenterNameFormat.Get()
@@ -3361,7 +3647,130 @@ func (o CustomConfigParameters) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Tos) {
 		toSerialize["tos"] = o.Tos
 	}
+	if o.CommentTranslation.IsSet() {
+		toSerialize["commentTranslation"] = o.CommentTranslation.Get()
+	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *CustomConfigParameters) UnmarshalJSON(data []byte) (err error) {
+	varCustomConfigParameters := _CustomConfigParameters{}
+
+	err = json.Unmarshal(data, &varCustomConfigParameters)
+
+	if err != nil {
+		return err
+	}
+
+	*o = CustomConfigParameters(varCustomConfigParameters)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "absoluteAndRelativeDates")
+		delete(additionalProperties, "absoluteDates")
+		delete(additionalProperties, "allowAnon")
+		delete(additionalProperties, "allowAnonFlag")
+		delete(additionalProperties, "allowAnonVotes")
+		delete(additionalProperties, "allowedLanguages")
+		delete(additionalProperties, "allowSimpleSSOAdmins")
+		delete(additionalProperties, "autoGenerateUsername")
+		delete(additionalProperties, "autoVerifySimpleSSOComments")
+		delete(additionalProperties, "collapseReplies")
+		delete(additionalProperties, "commentCountFormat")
+		delete(additionalProperties, "commentHTMLRenderingMode")
+		delete(additionalProperties, "commentsRequireApproval")
+		delete(additionalProperties, "commentThreadDeleteMode")
+		delete(additionalProperties, "pollCreation")
+		delete(additionalProperties, "pollVoting")
+		delete(additionalProperties, "commenterNameFormat")
+		delete(additionalProperties, "countAboveToggle")
+		delete(additionalProperties, "customCSS")
+		delete(additionalProperties, "defaultAvatarSrc")
+		delete(additionalProperties, "defaultSortDirection")
+		delete(additionalProperties, "defaultUsername")
+		delete(additionalProperties, "disableAutoAdminMigration")
+		delete(additionalProperties, "disableAutoHashTagCreation")
+		delete(additionalProperties, "disableBlocking")
+		delete(additionalProperties, "disableCommenterCommentDelete")
+		delete(additionalProperties, "disableCommenterCommentEdit")
+		delete(additionalProperties, "disableEmailInputs")
+		delete(additionalProperties, "disableLiveCommenting")
+		delete(additionalProperties, "disableNotificationBell")
+		delete(additionalProperties, "disableProfileComments")
+		delete(additionalProperties, "disableProfileDirectMessages")
+		delete(additionalProperties, "disableProfiles")
+		delete(additionalProperties, "disableSuccessMessage")
+		delete(additionalProperties, "disableToolbar")
+		delete(additionalProperties, "disableUnverifiedLabel")
+		delete(additionalProperties, "disableVoting")
+		delete(additionalProperties, "enableCommenterLinks")
+		delete(additionalProperties, "enableSearch")
+		delete(additionalProperties, "enableSpoilers")
+		delete(additionalProperties, "enableThirdPartyCookieBypass")
+		delete(additionalProperties, "enableViewCounts")
+		delete(additionalProperties, "enableVoteList")
+		delete(additionalProperties, "enableWYSIWYG")
+		delete(additionalProperties, "gifRating")
+		delete(additionalProperties, "hasDarkBackground")
+		delete(additionalProperties, "headerHTML")
+		delete(additionalProperties, "hideAvatars")
+		delete(additionalProperties, "hideCommentsUnderCountTextFormat")
+		delete(additionalProperties, "imageContentProfanityLevel")
+		delete(additionalProperties, "inputAfterComments")
+		delete(additionalProperties, "limitCommentsByGroups")
+		delete(additionalProperties, "locale")
+		delete(additionalProperties, "maxCommentCharacterLength")
+		delete(additionalProperties, "maxCommentCreatedCountPUPM")
+		delete(additionalProperties, "noCustomConfig")
+		delete(additionalProperties, "mentionAutoCompleteMode")
+		delete(additionalProperties, "noImageUploads")
+		delete(additionalProperties, "allowEmbeds")
+		delete(additionalProperties, "allowedEmbedDomains")
+		delete(additionalProperties, "noStyles")
+		delete(additionalProperties, "pageSize")
+		delete(additionalProperties, "readonly")
+		delete(additionalProperties, "noNewRootComments")
+		delete(additionalProperties, "requireSSO")
+		delete(additionalProperties, "enableFChat")
+		delete(additionalProperties, "enableResizeHandle")
+		delete(additionalProperties, "restrictedLinkDomains")
+		delete(additionalProperties, "showBadgesInTopBar")
+		delete(additionalProperties, "showCommentSaveSuccess")
+		delete(additionalProperties, "showLiveRightAway")
+		delete(additionalProperties, "showQuestion")
+		delete(additionalProperties, "spamRules")
+		delete(additionalProperties, "ssoSecLvl")
+		delete(additionalProperties, "translations")
+		delete(additionalProperties, "useShowCommentsToggle")
+		delete(additionalProperties, "useSingleLineCommentInput")
+		delete(additionalProperties, "voteStyle")
+		delete(additionalProperties, "widgetQuestionId")
+		delete(additionalProperties, "widgetQuestionResultsStyle")
+		delete(additionalProperties, "widgetQuestionShowBreakdown")
+		delete(additionalProperties, "widgetQuestionStyle")
+		delete(additionalProperties, "widgetQuestionWhenToSave")
+		delete(additionalProperties, "widgetQuestionsRequired")
+		delete(additionalProperties, "widgetSubQuestionVisibility")
+		delete(additionalProperties, "wrap")
+		delete(additionalProperties, "usersListLocation")
+		delete(additionalProperties, "usersListIncludeOffline")
+		delete(additionalProperties, "ticketBaseUrl")
+		delete(additionalProperties, "ticketKBSearchEndpoint")
+		delete(additionalProperties, "ticketFileUploadsEnabled")
+		delete(additionalProperties, "ticketMaxFileSize")
+		delete(additionalProperties, "ticketAutoAssignUserIds")
+		delete(additionalProperties, "tos")
+		delete(additionalProperties, "commentTranslation")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableCustomConfigParameters struct {

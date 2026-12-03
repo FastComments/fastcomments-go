@@ -22,7 +22,10 @@ type UpdateHashTagBody struct {
 	TenantId *string `json:"tenantId,omitempty"`
 	Url *string `json:"url,omitempty"`
 	Tag *string `json:"tag,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _UpdateHashTagBody UpdateHashTagBody
 
 // NewUpdateHashTagBody instantiates a new UpdateHashTagBody object
 // This constructor will assign default values to properties that have it defined,
@@ -156,7 +159,35 @@ func (o UpdateHashTagBody) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Tag) {
 		toSerialize["tag"] = o.Tag
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *UpdateHashTagBody) UnmarshalJSON(data []byte) (err error) {
+	varUpdateHashTagBody := _UpdateHashTagBody{}
+
+	err = json.Unmarshal(data, &varUpdateHashTagBody)
+
+	if err != nil {
+		return err
+	}
+
+	*o = UpdateHashTagBody(varUpdateHashTagBody)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "tenantId")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "tag")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableUpdateHashTagBody struct {

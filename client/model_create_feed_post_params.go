@@ -28,7 +28,10 @@ type CreateFeedPostParams struct {
 	Tags []string `json:"tags,omitempty"`
 	// Construct a type with a set of properties K of type T
 	Meta *map[string]string `json:"meta,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _CreateFeedPostParams CreateFeedPostParams
 
 // NewCreateFeedPostParams instantiates a new CreateFeedPostParams object
 // This constructor will assign default values to properties that have it defined,
@@ -337,7 +340,40 @@ func (o CreateFeedPostParams) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Meta) {
 		toSerialize["meta"] = o.Meta
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *CreateFeedPostParams) UnmarshalJSON(data []byte) (err error) {
+	varCreateFeedPostParams := _CreateFeedPostParams{}
+
+	err = json.Unmarshal(data, &varCreateFeedPostParams)
+
+	if err != nil {
+		return err
+	}
+
+	*o = CreateFeedPostParams(varCreateFeedPostParams)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "title")
+		delete(additionalProperties, "contentHTML")
+		delete(additionalProperties, "media")
+		delete(additionalProperties, "links")
+		delete(additionalProperties, "fromUserId")
+		delete(additionalProperties, "fromUserDisplayName")
+		delete(additionalProperties, "tags")
+		delete(additionalProperties, "meta")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableCreateFeedPostParams struct {

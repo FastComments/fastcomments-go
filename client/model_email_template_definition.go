@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -27,6 +26,7 @@ type EmailTemplateDefinition struct {
 	// Construct a type with a set of properties K of type T
 	DefaultTranslationsByLocale map[string]map[string]string `json:"defaultTranslationsByLocale"`
 	DefaultEJS string `json:"defaultEJS"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _EmailTemplateDefinition EmailTemplateDefinition
@@ -162,6 +162,11 @@ func (o EmailTemplateDefinition) ToMap() (map[string]interface{}, error) {
 	toSerialize["defaultTestData"] = o.DefaultTestData
 	toSerialize["defaultTranslationsByLocale"] = o.DefaultTranslationsByLocale
 	toSerialize["defaultEJS"] = o.DefaultEJS
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -192,15 +197,23 @@ func (o *EmailTemplateDefinition) UnmarshalJSON(data []byte) (err error) {
 
 	varEmailTemplateDefinition := _EmailTemplateDefinition{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varEmailTemplateDefinition)
+	err = json.Unmarshal(data, &varEmailTemplateDefinition)
 
 	if err != nil {
 		return err
 	}
 
 	*o = EmailTemplateDefinition(varEmailTemplateDefinition)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "emailTemplateId")
+		delete(additionalProperties, "defaultTestData")
+		delete(additionalProperties, "defaultTranslationsByLocale")
+		delete(additionalProperties, "defaultEJS")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

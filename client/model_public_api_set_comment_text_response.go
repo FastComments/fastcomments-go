@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &PublicAPISetCommentTextResponse{}
 type PublicAPISetCommentTextResponse struct {
 	Comment SetCommentTextResult `json:"comment"`
 	Status APIStatus `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _PublicAPISetCommentTextResponse PublicAPISetCommentTextResponse
@@ -106,6 +106,11 @@ func (o PublicAPISetCommentTextResponse) ToMap() (map[string]interface{}, error)
 	toSerialize := map[string]interface{}{}
 	toSerialize["comment"] = o.Comment
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *PublicAPISetCommentTextResponse) UnmarshalJSON(data []byte) (err error)
 
 	varPublicAPISetCommentTextResponse := _PublicAPISetCommentTextResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varPublicAPISetCommentTextResponse)
+	err = json.Unmarshal(data, &varPublicAPISetCommentTextResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = PublicAPISetCommentTextResponse(varPublicAPISetCommentTextResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "comment")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

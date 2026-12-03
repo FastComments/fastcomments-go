@@ -46,6 +46,8 @@ Name | Type | Description | Notes
 **HasCode** | Pointer to **bool** |  | [optional] 
 **Approved** | **bool** |  | 
 **Locale** | **NullableString** |  | 
+**DetectedLanguage** | Pointer to **NullableString** |  | [optional] 
+**Translations** | Pointer to [**map[string]CommentTranslation**](CommentTranslation.md) | Construct a type with a set of properties K of type T | [optional] 
 **IsDeleted** | Pointer to **bool** |  | [optional] 
 **IsDeletedUser** | Pointer to **bool** |  | [optional] 
 **IsBannedUser** | Pointer to **bool** |  | [optional] 
@@ -70,6 +72,7 @@ Name | Type | Description | Notes
 **AutoplayJobId** | Pointer to **string** |  | [optional] 
 **AutoplayDelayMS** | Pointer to **int64** |  | [optional] 
 **FeedbackIds** | Pointer to **[]string** |  | [optional] 
+**Poll** | Pointer to [**NullableCommentPoll**](CommentPoll.md) |  | [optional] 
 **Logs** | Pointer to [**[]CommentLogEntry**](CommentLogEntry.md) |  | [optional] 
 **GroupIds** | Pointer to **[]string** |  | [optional] 
 **ViewCount** | Pointer to **NullableInt64** |  | [optional] 
@@ -1302,6 +1305,76 @@ SetLocale sets Locale field to given value.
 `func (o *FComment) UnsetLocale()`
 
 UnsetLocale ensures that no value is present for Locale, not even an explicit nil
+### GetDetectedLanguage
+
+`func (o *FComment) GetDetectedLanguage() string`
+
+GetDetectedLanguage returns the DetectedLanguage field if non-nil, zero value otherwise.
+
+### GetDetectedLanguageOk
+
+`func (o *FComment) GetDetectedLanguageOk() (*string, bool)`
+
+GetDetectedLanguageOk returns a tuple with the DetectedLanguage field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDetectedLanguage
+
+`func (o *FComment) SetDetectedLanguage(v string)`
+
+SetDetectedLanguage sets DetectedLanguage field to given value.
+
+### HasDetectedLanguage
+
+`func (o *FComment) HasDetectedLanguage() bool`
+
+HasDetectedLanguage returns a boolean if a field has been set.
+
+### SetDetectedLanguageNil
+
+`func (o *FComment) SetDetectedLanguageNil(b bool)`
+
+ SetDetectedLanguageNil sets the value for DetectedLanguage to be an explicit nil
+
+### UnsetDetectedLanguage
+`func (o *FComment) UnsetDetectedLanguage()`
+
+UnsetDetectedLanguage ensures that no value is present for DetectedLanguage, not even an explicit nil
+### GetTranslations
+
+`func (o *FComment) GetTranslations() map[string]CommentTranslation`
+
+GetTranslations returns the Translations field if non-nil, zero value otherwise.
+
+### GetTranslationsOk
+
+`func (o *FComment) GetTranslationsOk() (*map[string]CommentTranslation, bool)`
+
+GetTranslationsOk returns a tuple with the Translations field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTranslations
+
+`func (o *FComment) SetTranslations(v map[string]CommentTranslation)`
+
+SetTranslations sets Translations field to given value.
+
+### HasTranslations
+
+`func (o *FComment) HasTranslations() bool`
+
+HasTranslations returns a boolean if a field has been set.
+
+### SetTranslationsNil
+
+`func (o *FComment) SetTranslationsNil(b bool)`
+
+ SetTranslationsNil sets the value for Translations to be an explicit nil
+
+### UnsetTranslations
+`func (o *FComment) UnsetTranslations()`
+
+UnsetTranslations ensures that no value is present for Translations, not even an explicit nil
 ### GetIsDeleted
 
 `func (o *FComment) GetIsDeleted() bool`
@@ -1992,6 +2065,41 @@ SetFeedbackIds sets FeedbackIds field to given value.
 
 HasFeedbackIds returns a boolean if a field has been set.
 
+### GetPoll
+
+`func (o *FComment) GetPoll() CommentPoll`
+
+GetPoll returns the Poll field if non-nil, zero value otherwise.
+
+### GetPollOk
+
+`func (o *FComment) GetPollOk() (*CommentPoll, bool)`
+
+GetPollOk returns a tuple with the Poll field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPoll
+
+`func (o *FComment) SetPoll(v CommentPoll)`
+
+SetPoll sets Poll field to given value.
+
+### HasPoll
+
+`func (o *FComment) HasPoll() bool`
+
+HasPoll returns a boolean if a field has been set.
+
+### SetPollNil
+
+`func (o *FComment) SetPollNil(b bool)`
+
+ SetPollNil sets the value for Poll to be an explicit nil
+
+### UnsetPoll
+`func (o *FComment) UnsetPoll()`
+
+UnsetPoll ensures that no value is present for Poll, not even an explicit nil
 ### GetLogs
 
 `func (o *FComment) GetLogs() []CommentLogEntry`

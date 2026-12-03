@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type DeleteSSOUserAPIResponse struct {
 	Code *string `json:"code,omitempty"`
 	User *APISSOUser `json:"user,omitempty"`
 	Status string `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _DeleteSSOUserAPIResponse DeleteSSOUserAPIResponse
@@ -187,6 +187,11 @@ func (o DeleteSSOUserAPIResponse) ToMap() (map[string]interface{}, error) {
 		toSerialize["user"] = o.User
 	}
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -214,15 +219,23 @@ func (o *DeleteSSOUserAPIResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varDeleteSSOUserAPIResponse := _DeleteSSOUserAPIResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varDeleteSSOUserAPIResponse)
+	err = json.Unmarshal(data, &varDeleteSSOUserAPIResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = DeleteSSOUserAPIResponse(varDeleteSSOUserAPIResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "reason")
+		delete(additionalProperties, "code")
+		delete(additionalProperties, "user")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -26,6 +25,7 @@ type PublicPage struct {
 	Title string `json:"title"`
 	Url string `json:"url"`
 	UrlId string `json:"urlId"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _PublicPage PublicPage
@@ -187,6 +187,11 @@ func (o PublicPage) ToMap() (map[string]interface{}, error) {
 	toSerialize["title"] = o.Title
 	toSerialize["url"] = o.Url
 	toSerialize["urlId"] = o.UrlId
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -218,15 +223,24 @@ func (o *PublicPage) UnmarshalJSON(data []byte) (err error) {
 
 	varPublicPage := _PublicPage{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varPublicPage)
+	err = json.Unmarshal(data, &varPublicPage)
 
 	if err != nil {
 		return err
 	}
 
 	*o = PublicPage(varPublicPage)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "updatedAt")
+		delete(additionalProperties, "commentCount")
+		delete(additionalProperties, "title")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "urlId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

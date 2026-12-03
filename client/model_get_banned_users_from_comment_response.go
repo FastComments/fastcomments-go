@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type GetBannedUsersFromCommentResponse struct {
 	BannedUsers []APIBannedUserWithMultiMatchInfo `json:"bannedUsers"`
 	Code *string `json:"code,omitempty"`
 	Status APIStatus `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetBannedUsersFromCommentResponse GetBannedUsersFromCommentResponse
@@ -142,6 +142,11 @@ func (o GetBannedUsersFromCommentResponse) ToMap() (map[string]interface{}, erro
 		toSerialize["code"] = o.Code
 	}
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -170,15 +175,22 @@ func (o *GetBannedUsersFromCommentResponse) UnmarshalJSON(data []byte) (err erro
 
 	varGetBannedUsersFromCommentResponse := _GetBannedUsersFromCommentResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetBannedUsersFromCommentResponse)
+	err = json.Unmarshal(data, &varGetBannedUsersFromCommentResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetBannedUsersFromCommentResponse(varGetBannedUsersFromCommentResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "bannedUsers")
+		delete(additionalProperties, "code")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -28,6 +27,7 @@ type BulkAggregateQuestionItem struct {
 	UrlId *string `json:"urlId,omitempty"`
 	TimeBucket *AggregateTimeBucket `json:"timeBucket,omitempty"`
 	StartDate *time.Time `json:"startDate,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BulkAggregateQuestionItem BulkAggregateQuestionItem
@@ -260,6 +260,11 @@ func (o BulkAggregateQuestionItem) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.StartDate) {
 		toSerialize["startDate"] = o.StartDate
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -287,15 +292,25 @@ func (o *BulkAggregateQuestionItem) UnmarshalJSON(data []byte) (err error) {
 
 	varBulkAggregateQuestionItem := _BulkAggregateQuestionItem{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBulkAggregateQuestionItem)
+	err = json.Unmarshal(data, &varBulkAggregateQuestionItem)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BulkAggregateQuestionItem(varBulkAggregateQuestionItem)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "aggId")
+		delete(additionalProperties, "questionId")
+		delete(additionalProperties, "questionIds")
+		delete(additionalProperties, "urlId")
+		delete(additionalProperties, "timeBucket")
+		delete(additionalProperties, "startDate")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

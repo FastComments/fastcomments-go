@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -22,6 +21,7 @@ var _ MappedNullable = &ChangeTicketStateBody{}
 // ChangeTicketStateBody struct for ChangeTicketStateBody
 type ChangeTicketStateBody struct {
 	State int32 `json:"state"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ChangeTicketStateBody ChangeTicketStateBody
@@ -79,6 +79,11 @@ func (o ChangeTicketStateBody) MarshalJSON() ([]byte, error) {
 func (o ChangeTicketStateBody) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["state"] = o.State
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *ChangeTicketStateBody) UnmarshalJSON(data []byte) (err error) {
 
 	varChangeTicketStateBody := _ChangeTicketStateBody{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varChangeTicketStateBody)
+	err = json.Unmarshal(data, &varChangeTicketStateBody)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ChangeTicketStateBody(varChangeTicketStateBody)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "state")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

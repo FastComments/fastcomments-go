@@ -21,7 +21,10 @@ var _ MappedNullable = &FeedPostStats{}
 type FeedPostStats struct {
 	Reacts *map[string]int32 `json:"reacts,omitempty"`
 	CommentCount *int32 `json:"commentCount,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _FeedPostStats FeedPostStats
 
 // NewFeedPostStats instantiates a new FeedPostStats object
 // This constructor will assign default values to properties that have it defined,
@@ -120,7 +123,34 @@ func (o FeedPostStats) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.CommentCount) {
 		toSerialize["commentCount"] = o.CommentCount
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *FeedPostStats) UnmarshalJSON(data []byte) (err error) {
+	varFeedPostStats := _FeedPostStats{}
+
+	err = json.Unmarshal(data, &varFeedPostStats)
+
+	if err != nil {
+		return err
+	}
+
+	*o = FeedPostStats(varFeedPostStats)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "reacts")
+		delete(additionalProperties, "commentCount")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableFeedPostStats struct {

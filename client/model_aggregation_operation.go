@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -27,6 +26,7 @@ type AggregationOperation struct {
 	// Optional alias for the output; if not provided, a default alias is computed
 	Alias *string `json:"alias,omitempty"`
 	ExpandArray *bool `json:"expandArray,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AggregationOperation AggregationOperation
@@ -180,6 +180,11 @@ func (o AggregationOperation) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ExpandArray) {
 		toSerialize["expandArray"] = o.ExpandArray
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -208,15 +213,23 @@ func (o *AggregationOperation) UnmarshalJSON(data []byte) (err error) {
 
 	varAggregationOperation := _AggregationOperation{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAggregationOperation)
+	err = json.Unmarshal(data, &varAggregationOperation)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AggregationOperation(varAggregationOperation)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "field")
+		delete(additionalProperties, "op")
+		delete(additionalProperties, "alias")
+		delete(additionalProperties, "expandArray")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

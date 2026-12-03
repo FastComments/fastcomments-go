@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &BulkCreateHashTagsBodyTagsInner{}
 type BulkCreateHashTagsBodyTagsInner struct {
 	Url *string `json:"url,omitempty"`
 	Tag string `json:"tag"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BulkCreateHashTagsBodyTagsInner BulkCreateHashTagsBodyTagsInner
@@ -115,6 +115,11 @@ func (o BulkCreateHashTagsBodyTagsInner) ToMap() (map[string]interface{}, error)
 		toSerialize["url"] = o.Url
 	}
 	toSerialize["tag"] = o.Tag
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -142,15 +147,21 @@ func (o *BulkCreateHashTagsBodyTagsInner) UnmarshalJSON(data []byte) (err error)
 
 	varBulkCreateHashTagsBodyTagsInner := _BulkCreateHashTagsBodyTagsInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBulkCreateHashTagsBodyTagsInner)
+	err = json.Unmarshal(data, &varBulkCreateHashTagsBodyTagsInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BulkCreateHashTagsBodyTagsInner(varBulkCreateHashTagsBodyTagsInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "tag")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

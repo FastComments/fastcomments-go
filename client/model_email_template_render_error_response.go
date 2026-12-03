@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -29,6 +28,7 @@ type EmailTemplateRenderErrorResponse struct {
 	Count float64 `json:"count"`
 	CreatedAt time.Time `json:"createdAt"`
 	LastOccurredAt time.Time `json:"lastOccurredAt"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _EmailTemplateRenderErrorResponse EmailTemplateRenderErrorResponse
@@ -242,6 +242,11 @@ func (o EmailTemplateRenderErrorResponse) ToMap() (map[string]interface{}, error
 	toSerialize["count"] = o.Count
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["lastOccurredAt"] = o.LastOccurredAt
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -275,15 +280,26 @@ func (o *EmailTemplateRenderErrorResponse) UnmarshalJSON(data []byte) (err error
 
 	varEmailTemplateRenderErrorResponse := _EmailTemplateRenderErrorResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varEmailTemplateRenderErrorResponse)
+	err = json.Unmarshal(data, &varEmailTemplateRenderErrorResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = EmailTemplateRenderErrorResponse(varEmailTemplateRenderErrorResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "tenantId")
+		delete(additionalProperties, "customTemplateId")
+		delete(additionalProperties, "error")
+		delete(additionalProperties, "count")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "lastOccurredAt")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

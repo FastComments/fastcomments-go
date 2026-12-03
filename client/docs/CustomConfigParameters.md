@@ -10,10 +10,16 @@ Name | Type | Description | Notes
 **AllowAnonFlag** | Pointer to **bool** |  | [optional] 
 **AllowAnonVotes** | Pointer to **bool** |  | [optional] 
 **AllowedLanguages** | Pointer to **[]string** |  | [optional] 
+**AllowSimpleSSOAdmins** | Pointer to **bool** | Simple SSO users on this page or domain can be admins and moderators: they keep those flags and pick them up from a matching email. | [optional] 
+**AutoGenerateUsername** | Pointer to **bool** | Serve each new visitor a unique generated username as the prefilled defaultUsername. | [optional] 
+**AutoVerifySimpleSSOComments** | Pointer to **bool** | Comments from Simple SSO users on this page or domain are verified right away, instead of through an emailed link. | [optional] 
 **CollapseReplies** | Pointer to **bool** |  | [optional] 
 **CommentCountFormat** | Pointer to **NullableString** |  | [optional] 
 **CommentHTMLRenderingMode** | Pointer to [**CommentHTMLRenderingMode**](CommentHTMLRenderingMode.md) |  | [optional] 
+**CommentsRequireApproval** | Pointer to **bool** | Hold every new or edited comment on this page or domain for moderation, like the tenant-wide setting but scoped. | [optional] 
 **CommentThreadDeleteMode** | Pointer to [**NullableCommentThreadDeletionMode**](CommentThreadDeletionMode.md) |  | [optional] 
+**PollCreation** | Pointer to [**NullablePollCreationMode**](PollCreationMode.md) |  | [optional] 
+**PollVoting** | Pointer to [**NullablePollVotingMode**](PollVotingMode.md) |  | [optional] 
 **CommenterNameFormat** | Pointer to [**NullableCommenterNameFormats**](CommenterNameFormats.md) |  | [optional] 
 **CountAboveToggle** | Pointer to **int32** |  | [optional] 
 **CustomCSS** | Pointer to **NullableString** |  | [optional] 
@@ -92,6 +98,7 @@ Name | Type | Description | Notes
 **TicketMaxFileSize** | Pointer to **int32** |  | [optional] 
 **TicketAutoAssignUserIds** | Pointer to **[]string** |  | [optional] 
 **Tos** | Pointer to [**TOSConfig**](TOSConfig.md) |  | [optional] 
+**CommentTranslation** | Pointer to [**NullableCommentTranslationMode**](CommentTranslationMode.md) |  | [optional] 
 
 ## Methods
 
@@ -272,6 +279,81 @@ HasAllowedLanguages returns a boolean if a field has been set.
 `func (o *CustomConfigParameters) UnsetAllowedLanguages()`
 
 UnsetAllowedLanguages ensures that no value is present for AllowedLanguages, not even an explicit nil
+### GetAllowSimpleSSOAdmins
+
+`func (o *CustomConfigParameters) GetAllowSimpleSSOAdmins() bool`
+
+GetAllowSimpleSSOAdmins returns the AllowSimpleSSOAdmins field if non-nil, zero value otherwise.
+
+### GetAllowSimpleSSOAdminsOk
+
+`func (o *CustomConfigParameters) GetAllowSimpleSSOAdminsOk() (*bool, bool)`
+
+GetAllowSimpleSSOAdminsOk returns a tuple with the AllowSimpleSSOAdmins field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAllowSimpleSSOAdmins
+
+`func (o *CustomConfigParameters) SetAllowSimpleSSOAdmins(v bool)`
+
+SetAllowSimpleSSOAdmins sets AllowSimpleSSOAdmins field to given value.
+
+### HasAllowSimpleSSOAdmins
+
+`func (o *CustomConfigParameters) HasAllowSimpleSSOAdmins() bool`
+
+HasAllowSimpleSSOAdmins returns a boolean if a field has been set.
+
+### GetAutoGenerateUsername
+
+`func (o *CustomConfigParameters) GetAutoGenerateUsername() bool`
+
+GetAutoGenerateUsername returns the AutoGenerateUsername field if non-nil, zero value otherwise.
+
+### GetAutoGenerateUsernameOk
+
+`func (o *CustomConfigParameters) GetAutoGenerateUsernameOk() (*bool, bool)`
+
+GetAutoGenerateUsernameOk returns a tuple with the AutoGenerateUsername field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAutoGenerateUsername
+
+`func (o *CustomConfigParameters) SetAutoGenerateUsername(v bool)`
+
+SetAutoGenerateUsername sets AutoGenerateUsername field to given value.
+
+### HasAutoGenerateUsername
+
+`func (o *CustomConfigParameters) HasAutoGenerateUsername() bool`
+
+HasAutoGenerateUsername returns a boolean if a field has been set.
+
+### GetAutoVerifySimpleSSOComments
+
+`func (o *CustomConfigParameters) GetAutoVerifySimpleSSOComments() bool`
+
+GetAutoVerifySimpleSSOComments returns the AutoVerifySimpleSSOComments field if non-nil, zero value otherwise.
+
+### GetAutoVerifySimpleSSOCommentsOk
+
+`func (o *CustomConfigParameters) GetAutoVerifySimpleSSOCommentsOk() (*bool, bool)`
+
+GetAutoVerifySimpleSSOCommentsOk returns a tuple with the AutoVerifySimpleSSOComments field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAutoVerifySimpleSSOComments
+
+`func (o *CustomConfigParameters) SetAutoVerifySimpleSSOComments(v bool)`
+
+SetAutoVerifySimpleSSOComments sets AutoVerifySimpleSSOComments field to given value.
+
+### HasAutoVerifySimpleSSOComments
+
+`func (o *CustomConfigParameters) HasAutoVerifySimpleSSOComments() bool`
+
+HasAutoVerifySimpleSSOComments returns a boolean if a field has been set.
+
 ### GetCollapseReplies
 
 `func (o *CustomConfigParameters) GetCollapseReplies() bool`
@@ -357,6 +439,31 @@ SetCommentHTMLRenderingMode sets CommentHTMLRenderingMode field to given value.
 
 HasCommentHTMLRenderingMode returns a boolean if a field has been set.
 
+### GetCommentsRequireApproval
+
+`func (o *CustomConfigParameters) GetCommentsRequireApproval() bool`
+
+GetCommentsRequireApproval returns the CommentsRequireApproval field if non-nil, zero value otherwise.
+
+### GetCommentsRequireApprovalOk
+
+`func (o *CustomConfigParameters) GetCommentsRequireApprovalOk() (*bool, bool)`
+
+GetCommentsRequireApprovalOk returns a tuple with the CommentsRequireApproval field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCommentsRequireApproval
+
+`func (o *CustomConfigParameters) SetCommentsRequireApproval(v bool)`
+
+SetCommentsRequireApproval sets CommentsRequireApproval field to given value.
+
+### HasCommentsRequireApproval
+
+`func (o *CustomConfigParameters) HasCommentsRequireApproval() bool`
+
+HasCommentsRequireApproval returns a boolean if a field has been set.
+
 ### GetCommentThreadDeleteMode
 
 `func (o *CustomConfigParameters) GetCommentThreadDeleteMode() CommentThreadDeletionMode`
@@ -392,6 +499,76 @@ HasCommentThreadDeleteMode returns a boolean if a field has been set.
 `func (o *CustomConfigParameters) UnsetCommentThreadDeleteMode()`
 
 UnsetCommentThreadDeleteMode ensures that no value is present for CommentThreadDeleteMode, not even an explicit nil
+### GetPollCreation
+
+`func (o *CustomConfigParameters) GetPollCreation() PollCreationMode`
+
+GetPollCreation returns the PollCreation field if non-nil, zero value otherwise.
+
+### GetPollCreationOk
+
+`func (o *CustomConfigParameters) GetPollCreationOk() (*PollCreationMode, bool)`
+
+GetPollCreationOk returns a tuple with the PollCreation field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPollCreation
+
+`func (o *CustomConfigParameters) SetPollCreation(v PollCreationMode)`
+
+SetPollCreation sets PollCreation field to given value.
+
+### HasPollCreation
+
+`func (o *CustomConfigParameters) HasPollCreation() bool`
+
+HasPollCreation returns a boolean if a field has been set.
+
+### SetPollCreationNil
+
+`func (o *CustomConfigParameters) SetPollCreationNil(b bool)`
+
+ SetPollCreationNil sets the value for PollCreation to be an explicit nil
+
+### UnsetPollCreation
+`func (o *CustomConfigParameters) UnsetPollCreation()`
+
+UnsetPollCreation ensures that no value is present for PollCreation, not even an explicit nil
+### GetPollVoting
+
+`func (o *CustomConfigParameters) GetPollVoting() PollVotingMode`
+
+GetPollVoting returns the PollVoting field if non-nil, zero value otherwise.
+
+### GetPollVotingOk
+
+`func (o *CustomConfigParameters) GetPollVotingOk() (*PollVotingMode, bool)`
+
+GetPollVotingOk returns a tuple with the PollVoting field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPollVoting
+
+`func (o *CustomConfigParameters) SetPollVoting(v PollVotingMode)`
+
+SetPollVoting sets PollVoting field to given value.
+
+### HasPollVoting
+
+`func (o *CustomConfigParameters) HasPollVoting() bool`
+
+HasPollVoting returns a boolean if a field has been set.
+
+### SetPollVotingNil
+
+`func (o *CustomConfigParameters) SetPollVotingNil(b bool)`
+
+ SetPollVotingNil sets the value for PollVoting to be an explicit nil
+
+### UnsetPollVoting
+`func (o *CustomConfigParameters) UnsetPollVoting()`
+
+UnsetPollVoting ensures that no value is present for PollVoting, not even an explicit nil
 ### GetCommenterNameFormat
 
 `func (o *CustomConfigParameters) GetCommenterNameFormat() CommenterNameFormats`
@@ -2492,6 +2669,41 @@ SetTos sets Tos field to given value.
 
 HasTos returns a boolean if a field has been set.
 
+### GetCommentTranslation
+
+`func (o *CustomConfigParameters) GetCommentTranslation() CommentTranslationMode`
+
+GetCommentTranslation returns the CommentTranslation field if non-nil, zero value otherwise.
+
+### GetCommentTranslationOk
+
+`func (o *CustomConfigParameters) GetCommentTranslationOk() (*CommentTranslationMode, bool)`
+
+GetCommentTranslationOk returns a tuple with the CommentTranslation field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCommentTranslation
+
+`func (o *CustomConfigParameters) SetCommentTranslation(v CommentTranslationMode)`
+
+SetCommentTranslation sets CommentTranslation field to given value.
+
+### HasCommentTranslation
+
+`func (o *CustomConfigParameters) HasCommentTranslation() bool`
+
+HasCommentTranslation returns a boolean if a field has been set.
+
+### SetCommentTranslationNil
+
+`func (o *CustomConfigParameters) SetCommentTranslationNil(b bool)`
+
+ SetCommentTranslationNil sets the value for CommentTranslation to be an explicit nil
+
+### UnsetCommentTranslation
+`func (o *CustomConfigParameters) UnsetCommentTranslation()`
+
+UnsetCommentTranslation ensures that no value is present for CommentTranslation, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

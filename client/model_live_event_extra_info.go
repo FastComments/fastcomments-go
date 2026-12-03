@@ -21,7 +21,10 @@ var _ MappedNullable = &LiveEventExtraInfo{}
 type LiveEventExtraInfo struct {
 	// Construct a type with a set of properties K of type T
 	CommentPositions *map[string]RecordStringBeforeStringOrNullAfterStringOrNullValue `json:"commentPositions,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _LiveEventExtraInfo LiveEventExtraInfo
 
 // NewLiveEventExtraInfo instantiates a new LiveEventExtraInfo object
 // This constructor will assign default values to properties that have it defined,
@@ -85,7 +88,33 @@ func (o LiveEventExtraInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.CommentPositions) {
 		toSerialize["commentPositions"] = o.CommentPositions
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *LiveEventExtraInfo) UnmarshalJSON(data []byte) (err error) {
+	varLiveEventExtraInfo := _LiveEventExtraInfo{}
+
+	err = json.Unmarshal(data, &varLiveEventExtraInfo)
+
+	if err != nil {
+		return err
+	}
+
+	*o = LiveEventExtraInfo(varLiveEventExtraInfo)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "commentPositions")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableLiveEventExtraInfo struct {

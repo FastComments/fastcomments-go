@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -30,6 +29,7 @@ type PubSubVote struct {
 	Direction int32 `json:"direction"`
 	CreatedAt int64 `json:"createdAt"`
 	VerificationId NullableString `json:"verificationId"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _PubSubVote PubSubVote
@@ -316,6 +316,11 @@ func (o PubSubVote) ToMap() (map[string]interface{}, error) {
 	toSerialize["direction"] = o.Direction
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["verificationId"] = o.VerificationId.Get()
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -350,15 +355,28 @@ func (o *PubSubVote) UnmarshalJSON(data []byte) (err error) {
 
 	varPubSubVote := _PubSubVote{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varPubSubVote)
+	err = json.Unmarshal(data, &varPubSubVote)
 
 	if err != nil {
 		return err
 	}
 
 	*o = PubSubVote(varPubSubVote)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "_id")
+		delete(additionalProperties, "tenantId")
+		delete(additionalProperties, "urlId")
+		delete(additionalProperties, "urlIdRaw")
+		delete(additionalProperties, "commentId")
+		delete(additionalProperties, "userId")
+		delete(additionalProperties, "direction")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "verificationId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

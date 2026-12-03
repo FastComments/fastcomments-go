@@ -59,7 +59,10 @@ type UpdatableCommentParams struct {
 	Meta NullableAPICommentBaseMeta `json:"meta,omitempty"`
 	ModerationGroupIds []string `json:"moderationGroupIds,omitempty"`
 	FeedbackIds []string `json:"feedbackIds,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _UpdatableCommentParams UpdatableCommentParams
 
 // NewUpdatableCommentParams instantiates a new UpdatableCommentParams object
 // This constructor will assign default values to properties that have it defined,
@@ -1654,7 +1657,71 @@ func (o UpdatableCommentParams) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.FeedbackIds) {
 		toSerialize["feedbackIds"] = o.FeedbackIds
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *UpdatableCommentParams) UnmarshalJSON(data []byte) (err error) {
+	varUpdatableCommentParams := _UpdatableCommentParams{}
+
+	err = json.Unmarshal(data, &varUpdatableCommentParams)
+
+	if err != nil {
+		return err
+	}
+
+	*o = UpdatableCommentParams(varUpdatableCommentParams)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "urlId")
+		delete(additionalProperties, "urlIdRaw")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "pageTitle")
+		delete(additionalProperties, "userId")
+		delete(additionalProperties, "commenterEmail")
+		delete(additionalProperties, "commenterName")
+		delete(additionalProperties, "commenterLink")
+		delete(additionalProperties, "comment")
+		delete(additionalProperties, "commentHTML")
+		delete(additionalProperties, "parentId")
+		delete(additionalProperties, "date")
+		delete(additionalProperties, "localDateString")
+		delete(additionalProperties, "localDateHours")
+		delete(additionalProperties, "votes")
+		delete(additionalProperties, "votesUp")
+		delete(additionalProperties, "votesDown")
+		delete(additionalProperties, "expireAt")
+		delete(additionalProperties, "verified")
+		delete(additionalProperties, "verifiedDate")
+		delete(additionalProperties, "notificationSentForParent")
+		delete(additionalProperties, "notificationSentForParentTenant")
+		delete(additionalProperties, "reviewed")
+		delete(additionalProperties, "externalId")
+		delete(additionalProperties, "externalParentId")
+		delete(additionalProperties, "avatarSrc")
+		delete(additionalProperties, "isSpam")
+		delete(additionalProperties, "approved")
+		delete(additionalProperties, "isDeleted")
+		delete(additionalProperties, "isDeletedUser")
+		delete(additionalProperties, "isByAdmin")
+		delete(additionalProperties, "isByModerator")
+		delete(additionalProperties, "isPinned")
+		delete(additionalProperties, "isLocked")
+		delete(additionalProperties, "flagCount")
+		delete(additionalProperties, "displayLabel")
+		delete(additionalProperties, "meta")
+		delete(additionalProperties, "moderationGroupIds")
+		delete(additionalProperties, "feedbackIds")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableUpdatableCommentParams struct {

@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -48,10 +47,13 @@ type PublicComment struct {
 	IsSpam *bool `json:"isSpam,omitempty"`
 	AnonUserId NullableString `json:"anonUserId,omitempty"`
 	FeedbackIds []string `json:"feedbackIds,omitempty"`
+	Poll NullableCommentPoll `json:"poll,omitempty"`
 	RequiresVerification *bool `json:"requiresVerification,omitempty"`
 	EditKey *string `json:"editKey,omitempty"`
 	Approved *bool `json:"approved,omitempty"`
 	IsUnread *bool `json:"isUnread,omitempty"`
+	// Ids of the options the current viewer voted for on this comment's poll. Only set when polls are enabled and they have voted.
+	MyPollVotes []string `json:"myPollVotes,omitempty"`
 	MyVoteId *string `json:"myVoteId,omitempty"`
 	IsVotedDown *bool `json:"isVotedDown,omitempty"`
 	IsVotedUp *bool `json:"isVotedUp,omitempty"`
@@ -64,6 +66,7 @@ type PublicComment struct {
 	Children []PublicComment `json:"children,omitempty"`
 	IsFlagged *bool `json:"isFlagged,omitempty"`
 	IsBlocked *bool `json:"isBlocked,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _PublicComment PublicComment
@@ -1015,6 +1018,48 @@ func (o *PublicComment) SetFeedbackIds(v []string) {
 	o.FeedbackIds = v
 }
 
+// GetPoll returns the Poll field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PublicComment) GetPoll() CommentPoll {
+	if o == nil || IsNil(o.Poll.Get()) {
+		var ret CommentPoll
+		return ret
+	}
+	return *o.Poll.Get()
+}
+
+// GetPollOk returns a tuple with the Poll field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PublicComment) GetPollOk() (*CommentPoll, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Poll.Get(), o.Poll.IsSet()
+}
+
+// HasPoll returns a boolean if a field has been set.
+func (o *PublicComment) HasPoll() bool {
+	if o != nil && o.Poll.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPoll gets a reference to the given NullableCommentPoll and assigns it to the Poll field.
+func (o *PublicComment) SetPoll(v CommentPoll) {
+	o.Poll.Set(&v)
+}
+// SetPollNil sets the value for Poll to be an explicit nil
+func (o *PublicComment) SetPollNil() {
+	o.Poll.Set(nil)
+}
+
+// UnsetPoll ensures that no value is present for Poll, not even an explicit nil
+func (o *PublicComment) UnsetPoll() {
+	o.Poll.Unset()
+}
+
 // GetRequiresVerification returns the RequiresVerification field value if set, zero value otherwise.
 func (o *PublicComment) GetRequiresVerification() bool {
 	if o == nil || IsNil(o.RequiresVerification) {
@@ -1141,6 +1186,38 @@ func (o *PublicComment) HasIsUnread() bool {
 // SetIsUnread gets a reference to the given bool and assigns it to the IsUnread field.
 func (o *PublicComment) SetIsUnread(v bool) {
 	o.IsUnread = &v
+}
+
+// GetMyPollVotes returns the MyPollVotes field value if set, zero value otherwise.
+func (o *PublicComment) GetMyPollVotes() []string {
+	if o == nil || IsNil(o.MyPollVotes) {
+		var ret []string
+		return ret
+	}
+	return o.MyPollVotes
+}
+
+// GetMyPollVotesOk returns a tuple with the MyPollVotes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PublicComment) GetMyPollVotesOk() ([]string, bool) {
+	if o == nil || IsNil(o.MyPollVotes) {
+		return nil, false
+	}
+	return o.MyPollVotes, true
+}
+
+// HasMyPollVotes returns a boolean if a field has been set.
+func (o *PublicComment) HasMyPollVotes() bool {
+	if o != nil && !IsNil(o.MyPollVotes) {
+		return true
+	}
+
+	return false
+}
+
+// SetMyPollVotes gets a reference to the given []string and assigns it to the MyPollVotes field.
+func (o *PublicComment) SetMyPollVotes(v []string) {
+	o.MyPollVotes = v
 }
 
 // GetMyVoteId returns the MyVoteId field value if set, zero value otherwise.
@@ -1509,6 +1586,9 @@ func (o PublicComment) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.FeedbackIds) {
 		toSerialize["feedbackIds"] = o.FeedbackIds
 	}
+	if o.Poll.IsSet() {
+		toSerialize["poll"] = o.Poll.Get()
+	}
 	if !IsNil(o.RequiresVerification) {
 		toSerialize["requiresVerification"] = o.RequiresVerification
 	}
@@ -1520,6 +1600,9 @@ func (o PublicComment) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.IsUnread) {
 		toSerialize["isUnread"] = o.IsUnread
+	}
+	if !IsNil(o.MyPollVotes) {
+		toSerialize["myPollVotes"] = o.MyPollVotes
 	}
 	if !IsNil(o.MyVoteId) {
 		toSerialize["myVoteId"] = o.MyVoteId
@@ -1548,6 +1631,11 @@ func (o PublicComment) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.IsBlocked) {
 		toSerialize["isBlocked"] = o.IsBlocked
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -1579,15 +1667,60 @@ func (o *PublicComment) UnmarshalJSON(data []byte) (err error) {
 
 	varPublicComment := _PublicComment{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varPublicComment)
+	err = json.Unmarshal(data, &varPublicComment)
 
 	if err != nil {
 		return err
 	}
 
 	*o = PublicComment(varPublicComment)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "_id")
+		delete(additionalProperties, "userId")
+		delete(additionalProperties, "commenterName")
+		delete(additionalProperties, "commenterLink")
+		delete(additionalProperties, "commentHTML")
+		delete(additionalProperties, "parentId")
+		delete(additionalProperties, "date")
+		delete(additionalProperties, "votes")
+		delete(additionalProperties, "votesUp")
+		delete(additionalProperties, "votesDown")
+		delete(additionalProperties, "verified")
+		delete(additionalProperties, "avatarSrc")
+		delete(additionalProperties, "hasImages")
+		delete(additionalProperties, "isByAdmin")
+		delete(additionalProperties, "isByModerator")
+		delete(additionalProperties, "isPinned")
+		delete(additionalProperties, "isLocked")
+		delete(additionalProperties, "displayLabel")
+		delete(additionalProperties, "rating")
+		delete(additionalProperties, "badges")
+		delete(additionalProperties, "viewCount")
+		delete(additionalProperties, "isDeleted")
+		delete(additionalProperties, "isDeletedUser")
+		delete(additionalProperties, "isSpam")
+		delete(additionalProperties, "anonUserId")
+		delete(additionalProperties, "feedbackIds")
+		delete(additionalProperties, "poll")
+		delete(additionalProperties, "requiresVerification")
+		delete(additionalProperties, "editKey")
+		delete(additionalProperties, "approved")
+		delete(additionalProperties, "isUnread")
+		delete(additionalProperties, "myPollVotes")
+		delete(additionalProperties, "myVoteId")
+		delete(additionalProperties, "isVotedDown")
+		delete(additionalProperties, "isVotedUp")
+		delete(additionalProperties, "hasChildren")
+		delete(additionalProperties, "nestedChildrenCount")
+		delete(additionalProperties, "childCount")
+		delete(additionalProperties, "children")
+		delete(additionalProperties, "isFlagged")
+		delete(additionalProperties, "isBlocked")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

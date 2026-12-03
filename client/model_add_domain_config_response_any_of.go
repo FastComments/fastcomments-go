@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &AddDomainConfigResponseAnyOf{}
 type AddDomainConfigResponseAnyOf struct {
 	Configuration interface{} `json:"configuration"`
 	Status interface{} `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AddDomainConfigResponseAnyOf AddDomainConfigResponseAnyOf
@@ -114,6 +114,11 @@ func (o AddDomainConfigResponseAnyOf) ToMap() (map[string]interface{}, error) {
 	if o.Status != nil {
 		toSerialize["status"] = o.Status
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -142,15 +147,21 @@ func (o *AddDomainConfigResponseAnyOf) UnmarshalJSON(data []byte) (err error) {
 
 	varAddDomainConfigResponseAnyOf := _AddDomainConfigResponseAnyOf{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAddDomainConfigResponseAnyOf)
+	err = json.Unmarshal(data, &varAddDomainConfigResponseAnyOf)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AddDomainConfigResponseAnyOf(varAddDomainConfigResponseAnyOf)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "configuration")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

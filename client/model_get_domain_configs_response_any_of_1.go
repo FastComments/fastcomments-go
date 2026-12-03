@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type GetDomainConfigsResponseAnyOf1 struct {
 	Reason string `json:"reason"`
 	Code string `json:"code"`
 	Status interface{} `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetDomainConfigsResponseAnyOf1 GetDomainConfigsResponseAnyOf1
@@ -137,6 +137,11 @@ func (o GetDomainConfigsResponseAnyOf1) ToMap() (map[string]interface{}, error) 
 	if o.Status != nil {
 		toSerialize["status"] = o.Status
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -166,15 +171,22 @@ func (o *GetDomainConfigsResponseAnyOf1) UnmarshalJSON(data []byte) (err error) 
 
 	varGetDomainConfigsResponseAnyOf1 := _GetDomainConfigsResponseAnyOf1{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetDomainConfigsResponseAnyOf1)
+	err = json.Unmarshal(data, &varGetDomainConfigsResponseAnyOf1)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetDomainConfigsResponseAnyOf1(varGetDomainConfigsResponseAnyOf1)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "reason")
+		delete(additionalProperties, "code")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

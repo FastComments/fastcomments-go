@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type GetCommentBanStatusResponse struct {
 	Status string `json:"status"`
 	EmailDomain NullableString `json:"emailDomain"`
 	CanIPBan NullableBool `json:"canIPBan"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetCommentBanStatusResponse GetCommentBanStatusResponse
@@ -137,6 +137,11 @@ func (o GetCommentBanStatusResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize["status"] = o.Status
 	toSerialize["emailDomain"] = o.EmailDomain.Get()
 	toSerialize["canIPBan"] = o.CanIPBan.Get()
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -166,15 +171,22 @@ func (o *GetCommentBanStatusResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGetCommentBanStatusResponse := _GetCommentBanStatusResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetCommentBanStatusResponse)
+	err = json.Unmarshal(data, &varGetCommentBanStatusResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetCommentBanStatusResponse(varGetCommentBanStatusResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "emailDomain")
+		delete(additionalProperties, "canIPBan")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

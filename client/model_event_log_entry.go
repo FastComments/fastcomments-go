@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -28,6 +27,8 @@ type EventLogEntry struct {
 	UrlId string `json:"urlId"`
 	BroadcastId string `json:"broadcastId"`
 	Data string `json:"data"`
+	Domain NullableString `json:"domain,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _EventLogEntry EventLogEntry
@@ -199,6 +200,48 @@ func (o *EventLogEntry) SetData(v string) {
 	o.Data = v
 }
 
+// GetDomain returns the Domain field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *EventLogEntry) GetDomain() string {
+	if o == nil || IsNil(o.Domain.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Domain.Get()
+}
+
+// GetDomainOk returns a tuple with the Domain field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *EventLogEntry) GetDomainOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Domain.Get(), o.Domain.IsSet()
+}
+
+// HasDomain returns a boolean if a field has been set.
+func (o *EventLogEntry) HasDomain() bool {
+	if o != nil && o.Domain.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDomain gets a reference to the given NullableString and assigns it to the Domain field.
+func (o *EventLogEntry) SetDomain(v string) {
+	o.Domain.Set(&v)
+}
+// SetDomainNil sets the value for Domain to be an explicit nil
+func (o *EventLogEntry) SetDomainNil() {
+	o.Domain.Set(nil)
+}
+
+// UnsetDomain ensures that no value is present for Domain, not even an explicit nil
+func (o *EventLogEntry) UnsetDomain() {
+	o.Domain.Unset()
+}
+
 func (o EventLogEntry) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -215,6 +258,14 @@ func (o EventLogEntry) ToMap() (map[string]interface{}, error) {
 	toSerialize["urlId"] = o.UrlId
 	toSerialize["broadcastId"] = o.BroadcastId
 	toSerialize["data"] = o.Data
+	if o.Domain.IsSet() {
+		toSerialize["domain"] = o.Domain.Get()
+	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -247,15 +298,26 @@ func (o *EventLogEntry) UnmarshalJSON(data []byte) (err error) {
 
 	varEventLogEntry := _EventLogEntry{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varEventLogEntry)
+	err = json.Unmarshal(data, &varEventLogEntry)
 
 	if err != nil {
 		return err
 	}
 
 	*o = EventLogEntry(varEventLogEntry)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "_id")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "tenantId")
+		delete(additionalProperties, "urlId")
+		delete(additionalProperties, "broadcastId")
+		delete(additionalProperties, "data")
+		delete(additionalProperties, "domain")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

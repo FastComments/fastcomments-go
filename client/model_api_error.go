@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -29,6 +28,7 @@ type APIError struct {
 	MaxCharacterLength *int32 `json:"maxCharacterLength,omitempty"`
 	TranslatedError *string `json:"translatedError,omitempty"`
 	CustomConfig *CustomConfigParameters `json:"customConfig,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _APIError APIError
@@ -313,6 +313,11 @@ func (o APIError) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.CustomConfig) {
 		toSerialize["customConfig"] = o.CustomConfig
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -342,15 +347,27 @@ func (o *APIError) UnmarshalJSON(data []byte) (err error) {
 
 	varAPIError := _APIError{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAPIError)
+	err = json.Unmarshal(data, &varAPIError)
 
 	if err != nil {
 		return err
 	}
 
 	*o = APIError(varAPIError)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "reason")
+		delete(additionalProperties, "code")
+		delete(additionalProperties, "secondaryCode")
+		delete(additionalProperties, "bannedUntil")
+		delete(additionalProperties, "maxCharacterLength")
+		delete(additionalProperties, "translatedError")
+		delete(additionalProperties, "customConfig")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

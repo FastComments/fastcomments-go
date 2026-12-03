@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type CheckBlockedCommentsResponse struct {
 	// Construct a type with a set of properties K of type T
 	CommentStatuses map[string]bool `json:"commentStatuses"`
 	Status APIStatus `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CheckBlockedCommentsResponse CheckBlockedCommentsResponse
@@ -107,6 +107,11 @@ func (o CheckBlockedCommentsResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["commentStatuses"] = o.CommentStatuses
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *CheckBlockedCommentsResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varCheckBlockedCommentsResponse := _CheckBlockedCommentsResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCheckBlockedCommentsResponse)
+	err = json.Unmarshal(data, &varCheckBlockedCommentsResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CheckBlockedCommentsResponse(varCheckBlockedCommentsResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "commentStatuses")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

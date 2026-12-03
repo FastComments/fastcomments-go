@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ var _ MappedNullable = &FindCommentsByRangeResponse{}
 type FindCommentsByRangeResponse struct {
 	Results []FindCommentsByRangeItem `json:"results"`
 	CreatedAt time.Time `json:"createdAt"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _FindCommentsByRangeResponse FindCommentsByRangeResponse
@@ -107,6 +107,11 @@ func (o FindCommentsByRangeResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["results"] = o.Results
 	toSerialize["createdAt"] = o.CreatedAt
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *FindCommentsByRangeResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varFindCommentsByRangeResponse := _FindCommentsByRangeResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varFindCommentsByRangeResponse)
+	err = json.Unmarshal(data, &varFindCommentsByRangeResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = FindCommentsByRangeResponse(varFindCommentsByRangeResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "results")
+		delete(additionalProperties, "createdAt")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -30,6 +29,7 @@ type APICommentCommonBannedUser struct {
 	BannedUntil NullableTime `json:"bannedUntil"`
 	HasEmailWildcard bool `json:"hasEmailWildcard"`
 	BanReason *string `json:"banReason,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _APICommentCommonBannedUser APICommentCommonBannedUser
@@ -337,6 +337,11 @@ func (o APICommentCommonBannedUser) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.BanReason) {
 		toSerialize["banReason"] = o.BanReason
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -367,15 +372,27 @@ func (o *APICommentCommonBannedUser) UnmarshalJSON(data []byte) (err error) {
 
 	varAPICommentCommonBannedUser := _APICommentCommonBannedUser{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAPICommentCommonBannedUser)
+	err = json.Unmarshal(data, &varAPICommentCommonBannedUser)
 
 	if err != nil {
 		return err
 	}
 
 	*o = APICommentCommonBannedUser(varAPICommentCommonBannedUser)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "_id")
+		delete(additionalProperties, "userId")
+		delete(additionalProperties, "banType")
+		delete(additionalProperties, "email")
+		delete(additionalProperties, "ipHash")
+		delete(additionalProperties, "bannedUntil")
+		delete(additionalProperties, "hasEmailWildcard")
+		delete(additionalProperties, "banReason")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

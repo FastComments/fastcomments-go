@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -28,6 +27,7 @@ type PublicVote struct {
 	UserId string `json:"userId"`
 	Direction string `json:"direction"`
 	CreatedAt time.Time `json:"createdAt"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _PublicVote PublicVote
@@ -215,6 +215,11 @@ func (o PublicVote) ToMap() (map[string]interface{}, error) {
 	toSerialize["userId"] = o.UserId
 	toSerialize["direction"] = o.Direction
 	toSerialize["createdAt"] = o.CreatedAt
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -247,15 +252,25 @@ func (o *PublicVote) UnmarshalJSON(data []byte) (err error) {
 
 	varPublicVote := _PublicVote{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varPublicVote)
+	err = json.Unmarshal(data, &varPublicVote)
 
 	if err != nil {
 		return err
 	}
 
 	*o = PublicVote(varPublicVote)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "urlId")
+		delete(additionalProperties, "commentId")
+		delete(additionalProperties, "userId")
+		delete(additionalProperties, "direction")
+		delete(additionalProperties, "createdAt")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

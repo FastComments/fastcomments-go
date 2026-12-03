@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ModerationSiteSearchProjected{}
 type ModerationSiteSearchProjected struct {
 	Domain string `json:"domain"`
 	LogoSrc100px NullableString `json:"logoSrc100px,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ModerationSiteSearchProjected ModerationSiteSearchProjected
@@ -125,6 +125,11 @@ func (o ModerationSiteSearchProjected) ToMap() (map[string]interface{}, error) {
 	if o.LogoSrc100px.IsSet() {
 		toSerialize["logoSrc100px"] = o.LogoSrc100px.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -152,15 +157,21 @@ func (o *ModerationSiteSearchProjected) UnmarshalJSON(data []byte) (err error) {
 
 	varModerationSiteSearchProjected := _ModerationSiteSearchProjected{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varModerationSiteSearchProjected)
+	err = json.Unmarshal(data, &varModerationSiteSearchProjected)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ModerationSiteSearchProjected(varModerationSiteSearchProjected)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "domain")
+		delete(additionalProperties, "logoSrc100px")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -30,6 +29,7 @@ type CommentUserBadgeInfo struct {
 	BorderColor NullableString `json:"borderColor,omitempty"`
 	TextColor NullableString `json:"textColor,omitempty"`
 	CssClass NullableString `json:"cssClass,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CommentUserBadgeInfo CommentUserBadgeInfo
@@ -409,6 +409,11 @@ func (o CommentUserBadgeInfo) ToMap() (map[string]interface{}, error) {
 	if o.CssClass.IsSet() {
 		toSerialize["cssClass"] = o.CssClass.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -438,15 +443,28 @@ func (o *CommentUserBadgeInfo) UnmarshalJSON(data []byte) (err error) {
 
 	varCommentUserBadgeInfo := _CommentUserBadgeInfo{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCommentUserBadgeInfo)
+	err = json.Unmarshal(data, &varCommentUserBadgeInfo)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CommentUserBadgeInfo(varCommentUserBadgeInfo)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "displayLabel")
+		delete(additionalProperties, "displaySrc")
+		delete(additionalProperties, "backgroundColor")
+		delete(additionalProperties, "borderColor")
+		delete(additionalProperties, "textColor")
+		delete(additionalProperties, "cssClass")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

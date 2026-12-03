@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -27,6 +26,7 @@ type PageUsersOnlineResponse struct {
 	AnonCount float64 `json:"anonCount"`
 	Users []PageUserEntry `json:"users"`
 	Status APIStatus `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _PageUsersOnlineResponse PageUsersOnlineResponse
@@ -218,6 +218,11 @@ func (o PageUsersOnlineResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize["anonCount"] = o.AnonCount
 	toSerialize["users"] = o.Users
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -250,15 +255,25 @@ func (o *PageUsersOnlineResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varPageUsersOnlineResponse := _PageUsersOnlineResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varPageUsersOnlineResponse)
+	err = json.Unmarshal(data, &varPageUsersOnlineResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = PageUsersOnlineResponse(varPageUsersOnlineResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "nextAfterUserId")
+		delete(additionalProperties, "nextAfterName")
+		delete(additionalProperties, "totalCount")
+		delete(additionalProperties, "anonCount")
+		delete(additionalProperties, "users")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

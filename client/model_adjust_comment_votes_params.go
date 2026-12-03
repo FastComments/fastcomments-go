@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -22,6 +21,7 @@ var _ MappedNullable = &AdjustCommentVotesParams{}
 // AdjustCommentVotesParams struct for AdjustCommentVotesParams
 type AdjustCommentVotesParams struct {
 	AdjustVoteAmount float64 `json:"adjustVoteAmount"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AdjustCommentVotesParams AdjustCommentVotesParams
@@ -79,6 +79,11 @@ func (o AdjustCommentVotesParams) MarshalJSON() ([]byte, error) {
 func (o AdjustCommentVotesParams) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["adjustVoteAmount"] = o.AdjustVoteAmount
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *AdjustCommentVotesParams) UnmarshalJSON(data []byte) (err error) {
 
 	varAdjustCommentVotesParams := _AdjustCommentVotesParams{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAdjustCommentVotesParams)
+	err = json.Unmarshal(data, &varAdjustCommentVotesParams)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AdjustCommentVotesParams(varAdjustCommentVotesParams)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "adjustVoteAmount")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

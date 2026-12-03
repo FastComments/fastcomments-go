@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type AggregationAPIError struct {
 	Reason string `json:"reason"`
 	Code string `json:"code"`
 	ValidResourceNames []string `json:"validResourceNames,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AggregationAPIError AggregationAPIError
@@ -169,6 +169,11 @@ func (o AggregationAPIError) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ValidResourceNames) {
 		toSerialize["validResourceNames"] = o.ValidResourceNames
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -198,15 +203,23 @@ func (o *AggregationAPIError) UnmarshalJSON(data []byte) (err error) {
 
 	varAggregationAPIError := _AggregationAPIError{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAggregationAPIError)
+	err = json.Unmarshal(data, &varAggregationAPIError)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AggregationAPIError(varAggregationAPIError)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "reason")
+		delete(additionalProperties, "code")
+		delete(additionalProperties, "validResourceNames")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

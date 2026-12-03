@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -45,6 +44,7 @@ type CreateTenantUserBody struct {
 	ModeratorIds []string `json:"moderatorIds,omitempty"`
 	DigestEmailFrequency *float64 `json:"digestEmailFrequency,omitempty"`
 	DisplayLabel *string `json:"displayLabel,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateTenantUserBody CreateTenantUserBody
@@ -898,6 +898,11 @@ func (o CreateTenantUserBody) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DisplayLabel) {
 		toSerialize["displayLabel"] = o.DisplayLabel
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -926,15 +931,43 @@ func (o *CreateTenantUserBody) UnmarshalJSON(data []byte) (err error) {
 
 	varCreateTenantUserBody := _CreateTenantUserBody{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateTenantUserBody)
+	err = json.Unmarshal(data, &varCreateTenantUserBody)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateTenantUserBody(varCreateTenantUserBody)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "username")
+		delete(additionalProperties, "email")
+		delete(additionalProperties, "displayName")
+		delete(additionalProperties, "websiteUrl")
+		delete(additionalProperties, "signUpDate")
+		delete(additionalProperties, "locale")
+		delete(additionalProperties, "verified")
+		delete(additionalProperties, "loginCount")
+		delete(additionalProperties, "optedInNotifications")
+		delete(additionalProperties, "optedInTenantNotifications")
+		delete(additionalProperties, "hideAccountCode")
+		delete(additionalProperties, "avatarSrc")
+		delete(additionalProperties, "isHelpRequestAdmin")
+		delete(additionalProperties, "isAccountOwner")
+		delete(additionalProperties, "isAdminAdmin")
+		delete(additionalProperties, "isBillingAdmin")
+		delete(additionalProperties, "isAnalyticsAdmin")
+		delete(additionalProperties, "isCustomizationAdmin")
+		delete(additionalProperties, "isManageDataAdmin")
+		delete(additionalProperties, "isCommentModeratorAdmin")
+		delete(additionalProperties, "isAPIAdmin")
+		delete(additionalProperties, "moderatorIds")
+		delete(additionalProperties, "digestEmailFrequency")
+		delete(additionalProperties, "displayLabel")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -20,7 +20,10 @@ var _ MappedNullable = &BlockFromCommentParams{}
 // BlockFromCommentParams struct for BlockFromCommentParams
 type BlockFromCommentParams struct {
 	CommentIdsToCheck []string `json:"commentIdsToCheck,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _BlockFromCommentParams BlockFromCommentParams
 
 // NewBlockFromCommentParams instantiates a new BlockFromCommentParams object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o BlockFromCommentParams) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.CommentIdsToCheck) {
 		toSerialize["commentIdsToCheck"] = o.CommentIdsToCheck
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *BlockFromCommentParams) UnmarshalJSON(data []byte) (err error) {
+	varBlockFromCommentParams := _BlockFromCommentParams{}
+
+	err = json.Unmarshal(data, &varBlockFromCommentParams)
+
+	if err != nil {
+		return err
+	}
+
+	*o = BlockFromCommentParams(varBlockFromCommentParams)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "commentIdsToCheck")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableBlockFromCommentParams struct {

@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -52,6 +51,7 @@ type ReplaceTenantPackageBody struct {
 	FlexDomainCostCents *float64 `json:"flexDomainCostCents,omitempty"`
 	FlexDomainUnit *float64 `json:"flexDomainUnit,omitempty"`
 	FlexMinimumCostCents *float64 `json:"flexMinimumCostCents,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ReplaceTenantPackageBody ReplaceTenantPackageBody
@@ -1033,6 +1033,11 @@ func (o ReplaceTenantPackageBody) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.FlexMinimumCostCents) {
 		toSerialize["flexMinimumCostCents"] = o.FlexMinimumCostCents
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -1074,15 +1079,50 @@ func (o *ReplaceTenantPackageBody) UnmarshalJSON(data []byte) (err error) {
 
 	varReplaceTenantPackageBody := _ReplaceTenantPackageBody{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varReplaceTenantPackageBody)
+	err = json.Unmarshal(data, &varReplaceTenantPackageBody)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ReplaceTenantPackageBody(varReplaceTenantPackageBody)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "monthlyCostUSD")
+		delete(additionalProperties, "yearlyCostUSD")
+		delete(additionalProperties, "maxMonthlyPageLoads")
+		delete(additionalProperties, "maxMonthlyAPICredits")
+		delete(additionalProperties, "maxMonthlyComments")
+		delete(additionalProperties, "maxConcurrentUsers")
+		delete(additionalProperties, "maxTenantUsers")
+		delete(additionalProperties, "maxSSOUsers")
+		delete(additionalProperties, "maxModerators")
+		delete(additionalProperties, "maxDomains")
+		delete(additionalProperties, "maxCustomCollectionSize")
+		delete(additionalProperties, "hasDebranding")
+		delete(additionalProperties, "forWhoText")
+		delete(additionalProperties, "featureTaglines")
+		delete(additionalProperties, "hasFlexPricing")
+		delete(additionalProperties, "flexPageLoadCostCents")
+		delete(additionalProperties, "flexPageLoadUnit")
+		delete(additionalProperties, "flexCommentCostCents")
+		delete(additionalProperties, "flexCommentUnit")
+		delete(additionalProperties, "flexSSOUserCostCents")
+		delete(additionalProperties, "flexSSOUserUnit")
+		delete(additionalProperties, "flexAPICreditCostCents")
+		delete(additionalProperties, "flexAPICreditUnit")
+		delete(additionalProperties, "flexModeratorCostCents")
+		delete(additionalProperties, "flexModeratorUnit")
+		delete(additionalProperties, "flexAdminCostCents")
+		delete(additionalProperties, "flexAdminUnit")
+		delete(additionalProperties, "flexDomainCostCents")
+		delete(additionalProperties, "flexDomainUnit")
+		delete(additionalProperties, "flexMinimumCostCents")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -43,6 +43,7 @@ const (
 	LIVEEVENTTYPE_DELETED_TICKET LiveEventType = "deleted-ticket"
 	LIVEEVENTTYPE_PAGE_REACT LiveEventType = "page-react"
 	LIVEEVENTTYPE_QUESTION_RESULT LiveEventType = "question-result"
+	LIVEEVENTTYPE_POLL_UPDATE LiveEventType = "poll-update"
 )
 
 // All allowed values of LiveEventType enum
@@ -70,6 +71,7 @@ var AllowedLiveEventTypeEnumValues = []LiveEventType{
 	"deleted-ticket",
 	"page-react",
 	"question-result",
+	"poll-update",
 }
 
 func (v *LiveEventType) UnmarshalJSON(src []byte) error {

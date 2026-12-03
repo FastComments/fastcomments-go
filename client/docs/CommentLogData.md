@@ -32,6 +32,7 @@ Name | Type | Description | Notes
 **VotesDownAfter** | Pointer to **NullableFloat64** |  | [optional] 
 **RepeatAction** | Pointer to [**RepeatCommentHandlingAction**](RepeatCommentHandlingAction.md) |  | [optional] 
 **Reason** | Pointer to [**RepeatCommentCheckIgnoredReason**](RepeatCommentCheckIgnoredReason.md) |  | [optional] 
+**SkipReason** | Pointer to **string** |  | [optional] 
 **OtherData** | Pointer to **interface{}** |  | [optional] 
 **SpamBefore** | Pointer to **bool** |  | [optional] 
 **SpamAfter** | Pointer to **bool** |  | [optional] 
@@ -51,6 +52,9 @@ Name | Type | Description | Notes
 **InvalidLocale** | Pointer to **string** |  | [optional] 
 **DetectedLocale** | Pointer to **string** |  | [optional] 
 **DetectedLanguage** | Pointer to **string** |  | [optional] 
+**RecipientUserId** | Pointer to **string** |  | [optional] 
+**NotifySkipReason** | Pointer to [**NotificationSkipReason**](NotificationSkipReason.md) |  | [optional] 
+**EmailQueued** | Pointer to **bool** |  | [optional] 
 
 ## Methods
 
@@ -831,6 +835,31 @@ SetReason sets Reason field to given value.
 
 HasReason returns a boolean if a field has been set.
 
+### GetSkipReason
+
+`func (o *CommentLogData) GetSkipReason() string`
+
+GetSkipReason returns the SkipReason field if non-nil, zero value otherwise.
+
+### GetSkipReasonOk
+
+`func (o *CommentLogData) GetSkipReasonOk() (*string, bool)`
+
+GetSkipReasonOk returns a tuple with the SkipReason field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSkipReason
+
+`func (o *CommentLogData) SetSkipReason(v string)`
+
+SetSkipReason sets SkipReason field to given value.
+
+### HasSkipReason
+
+`func (o *CommentLogData) HasSkipReason() bool`
+
+HasSkipReason returns a boolean if a field has been set.
+
 ### GetOtherData
 
 `func (o *CommentLogData) GetOtherData() interface{}`
@@ -1345,6 +1374,81 @@ SetDetectedLanguage sets DetectedLanguage field to given value.
 `func (o *CommentLogData) HasDetectedLanguage() bool`
 
 HasDetectedLanguage returns a boolean if a field has been set.
+
+### GetRecipientUserId
+
+`func (o *CommentLogData) GetRecipientUserId() string`
+
+GetRecipientUserId returns the RecipientUserId field if non-nil, zero value otherwise.
+
+### GetRecipientUserIdOk
+
+`func (o *CommentLogData) GetRecipientUserIdOk() (*string, bool)`
+
+GetRecipientUserIdOk returns a tuple with the RecipientUserId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRecipientUserId
+
+`func (o *CommentLogData) SetRecipientUserId(v string)`
+
+SetRecipientUserId sets RecipientUserId field to given value.
+
+### HasRecipientUserId
+
+`func (o *CommentLogData) HasRecipientUserId() bool`
+
+HasRecipientUserId returns a boolean if a field has been set.
+
+### GetNotifySkipReason
+
+`func (o *CommentLogData) GetNotifySkipReason() NotificationSkipReason`
+
+GetNotifySkipReason returns the NotifySkipReason field if non-nil, zero value otherwise.
+
+### GetNotifySkipReasonOk
+
+`func (o *CommentLogData) GetNotifySkipReasonOk() (*NotificationSkipReason, bool)`
+
+GetNotifySkipReasonOk returns a tuple with the NotifySkipReason field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNotifySkipReason
+
+`func (o *CommentLogData) SetNotifySkipReason(v NotificationSkipReason)`
+
+SetNotifySkipReason sets NotifySkipReason field to given value.
+
+### HasNotifySkipReason
+
+`func (o *CommentLogData) HasNotifySkipReason() bool`
+
+HasNotifySkipReason returns a boolean if a field has been set.
+
+### GetEmailQueued
+
+`func (o *CommentLogData) GetEmailQueued() bool`
+
+GetEmailQueued returns the EmailQueued field if non-nil, zero value otherwise.
+
+### GetEmailQueuedOk
+
+`func (o *CommentLogData) GetEmailQueuedOk() (*bool, bool)`
+
+GetEmailQueuedOk returns a tuple with the EmailQueued field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEmailQueued
+
+`func (o *CommentLogData) SetEmailQueued(v bool)`
+
+SetEmailQueued sets EmailQueued field to given value.
+
+### HasEmailQueued
+
+`func (o *CommentLogData) HasEmailQueued() bool`
+
+HasEmailQueued returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

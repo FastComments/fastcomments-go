@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type GetVotesForUserResponse struct {
 	AppliedAuthorizedVotes []PublicVote `json:"appliedAuthorizedVotes"`
 	AppliedAnonymousVotes []PublicVote `json:"appliedAnonymousVotes"`
 	PendingVotes []PublicVote `json:"pendingVotes"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetVotesForUserResponse GetVotesForUserResponse
@@ -160,6 +160,11 @@ func (o GetVotesForUserResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize["appliedAuthorizedVotes"] = o.AppliedAuthorizedVotes
 	toSerialize["appliedAnonymousVotes"] = o.AppliedAnonymousVotes
 	toSerialize["pendingVotes"] = o.PendingVotes
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -190,15 +195,23 @@ func (o *GetVotesForUserResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGetVotesForUserResponse := _GetVotesForUserResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetVotesForUserResponse)
+	err = json.Unmarshal(data, &varGetVotesForUserResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetVotesForUserResponse(varGetVotesForUserResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "appliedAuthorizedVotes")
+		delete(additionalProperties, "appliedAnonymousVotes")
+		delete(additionalProperties, "pendingVotes")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

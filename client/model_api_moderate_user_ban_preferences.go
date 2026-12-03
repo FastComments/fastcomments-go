@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type APIModerateUserBanPreferences struct {
 	ShouldBanByIP bool `json:"shouldBanByIP"`
 	LastBanType string `json:"lastBanType"`
 	LastBanDuration string `json:"lastBanDuration"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _APIModerateUserBanPreferences APIModerateUserBanPreferences
@@ -160,6 +160,11 @@ func (o APIModerateUserBanPreferences) ToMap() (map[string]interface{}, error) {
 	toSerialize["shouldBanByIP"] = o.ShouldBanByIP
 	toSerialize["lastBanType"] = o.LastBanType
 	toSerialize["lastBanDuration"] = o.LastBanDuration
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -190,15 +195,23 @@ func (o *APIModerateUserBanPreferences) UnmarshalJSON(data []byte) (err error) {
 
 	varAPIModerateUserBanPreferences := _APIModerateUserBanPreferences{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAPIModerateUserBanPreferences)
+	err = json.Unmarshal(data, &varAPIModerateUserBanPreferences)
 
 	if err != nil {
 		return err
 	}
 
 	*o = APIModerateUserBanPreferences(varAPIModerateUserBanPreferences)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "shouldBanEmail")
+		delete(additionalProperties, "shouldBanByIP")
+		delete(additionalProperties, "lastBanType")
+		delete(additionalProperties, "lastBanDuration")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

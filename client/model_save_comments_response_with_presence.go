@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -27,6 +26,7 @@ type SaveCommentsResponseWithPresence struct {
 	// Construct a type with a set of properties K of type T
 	ModuleData map[string]map[string]interface{} `json:"moduleData,omitempty"`
 	UserIdWS *string `json:"userIdWS,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SaveCommentsResponseWithPresence SaveCommentsResponseWithPresence
@@ -208,6 +208,11 @@ func (o SaveCommentsResponseWithPresence) ToMap() (map[string]interface{}, error
 	if !IsNil(o.UserIdWS) {
 		toSerialize["userIdWS"] = o.UserIdWS
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -237,15 +242,24 @@ func (o *SaveCommentsResponseWithPresence) UnmarshalJSON(data []byte) (err error
 
 	varSaveCommentsResponseWithPresence := _SaveCommentsResponseWithPresence{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSaveCommentsResponseWithPresence)
+	err = json.Unmarshal(data, &varSaveCommentsResponseWithPresence)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SaveCommentsResponseWithPresence(varSaveCommentsResponseWithPresence)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "comment")
+		delete(additionalProperties, "user")
+		delete(additionalProperties, "moduleData")
+		delete(additionalProperties, "userIdWS")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

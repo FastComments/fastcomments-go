@@ -33,7 +33,10 @@ type UserSessionInfo struct {
 	SessionId NullableString `json:"sessionId,omitempty"`
 	Username *string `json:"username,omitempty"`
 	WebsiteUrl *string `json:"websiteUrl,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _UserSessionInfo UserSessionInfo
 
 // NewUserSessionInfo instantiates a new UserSessionInfo object
 // This constructor will assign default values to properties that have it defined,
@@ -582,7 +585,46 @@ func (o UserSessionInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.WebsiteUrl) {
 		toSerialize["websiteUrl"] = o.WebsiteUrl
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *UserSessionInfo) UnmarshalJSON(data []byte) (err error) {
+	varUserSessionInfo := _UserSessionInfo{}
+
+	err = json.Unmarshal(data, &varUserSessionInfo)
+
+	if err != nil {
+		return err
+	}
+
+	*o = UserSessionInfo(varUserSessionInfo)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "authorized")
+		delete(additionalProperties, "avatarSrc")
+		delete(additionalProperties, "badges")
+		delete(additionalProperties, "displayLabel")
+		delete(additionalProperties, "displayName")
+		delete(additionalProperties, "email")
+		delete(additionalProperties, "groupIds")
+		delete(additionalProperties, "hasBlockedUsers")
+		delete(additionalProperties, "isAnonSession")
+		delete(additionalProperties, "needsTOS")
+		delete(additionalProperties, "sessionId")
+		delete(additionalProperties, "username")
+		delete(additionalProperties, "websiteUrl")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableUserSessionInfo struct {

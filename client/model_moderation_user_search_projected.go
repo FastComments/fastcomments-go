@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type ModerationUserSearchProjected struct {
 	Username string `json:"username"`
 	DisplayName NullableString `json:"displayName,omitempty"`
 	AvatarSrc NullableString `json:"avatarSrc,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ModerationUserSearchProjected ModerationUserSearchProjected
@@ -198,6 +198,11 @@ func (o ModerationUserSearchProjected) ToMap() (map[string]interface{}, error) {
 	if o.AvatarSrc.IsSet() {
 		toSerialize["avatarSrc"] = o.AvatarSrc.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -226,15 +231,23 @@ func (o *ModerationUserSearchProjected) UnmarshalJSON(data []byte) (err error) {
 
 	varModerationUserSearchProjected := _ModerationUserSearchProjected{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varModerationUserSearchProjected)
+	err = json.Unmarshal(data, &varModerationUserSearchProjected)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ModerationUserSearchProjected(varModerationUserSearchProjected)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "_id")
+		delete(additionalProperties, "username")
+		delete(additionalProperties, "displayName")
+		delete(additionalProperties, "avatarSrc")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

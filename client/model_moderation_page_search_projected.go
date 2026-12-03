@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type ModerationPageSearchProjected struct {
 	Url string `json:"url"`
 	Title string `json:"title"`
 	CommentCount float64 `json:"commentCount"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ModerationPageSearchProjected ModerationPageSearchProjected
@@ -160,6 +160,11 @@ func (o ModerationPageSearchProjected) ToMap() (map[string]interface{}, error) {
 	toSerialize["url"] = o.Url
 	toSerialize["title"] = o.Title
 	toSerialize["commentCount"] = o.CommentCount
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -190,15 +195,23 @@ func (o *ModerationPageSearchProjected) UnmarshalJSON(data []byte) (err error) {
 
 	varModerationPageSearchProjected := _ModerationPageSearchProjected{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varModerationPageSearchProjected)
+	err = json.Unmarshal(data, &varModerationPageSearchProjected)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ModerationPageSearchProjected(varModerationPageSearchProjected)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "urlId")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "title")
+		delete(additionalProperties, "commentCount")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

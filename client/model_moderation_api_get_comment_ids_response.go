@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type ModerationAPIGetCommentIdsResponse struct {
 	Ids []string `json:"ids"`
 	HasMore bool `json:"hasMore"`
 	Status APIStatus `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ModerationAPIGetCommentIdsResponse ModerationAPIGetCommentIdsResponse
@@ -133,6 +133,11 @@ func (o ModerationAPIGetCommentIdsResponse) ToMap() (map[string]interface{}, err
 	toSerialize["ids"] = o.Ids
 	toSerialize["hasMore"] = o.HasMore
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -162,15 +167,22 @@ func (o *ModerationAPIGetCommentIdsResponse) UnmarshalJSON(data []byte) (err err
 
 	varModerationAPIGetCommentIdsResponse := _ModerationAPIGetCommentIdsResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varModerationAPIGetCommentIdsResponse)
+	err = json.Unmarshal(data, &varModerationAPIGetCommentIdsResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ModerationAPIGetCommentIdsResponse(varModerationAPIGetCommentIdsResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "ids")
+		delete(additionalProperties, "hasMore")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

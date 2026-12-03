@@ -12,7 +12,6 @@ Name | Type | Description | Notes
 **PaymentFrequency** | Pointer to **float64** |  | [optional] 
 **BillingInfoValid** | Pointer to **bool** |  | [optional] 
 **BillingHandledExternally** | Pointer to **bool** |  | [optional] 
-**CreatedBy** | Pointer to **string** |  | [optional] 
 **IsSetup** | Pointer to **bool** |  | [optional] 
 **BillingInfo** | Pointer to [**BillingInfo**](BillingInfo.md) |  | [optional] 
 **StripeCustomerId** | Pointer to **string** |  | [optional] 
@@ -236,31 +235,6 @@ SetBillingHandledExternally sets BillingHandledExternally field to given value.
 `func (o *CreateTenantBody) HasBillingHandledExternally() bool`
 
 HasBillingHandledExternally returns a boolean if a field has been set.
-
-### GetCreatedBy
-
-`func (o *CreateTenantBody) GetCreatedBy() string`
-
-GetCreatedBy returns the CreatedBy field if non-nil, zero value otherwise.
-
-### GetCreatedByOk
-
-`func (o *CreateTenantBody) GetCreatedByOk() (*string, bool)`
-
-GetCreatedByOk returns a tuple with the CreatedBy field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetCreatedBy
-
-`func (o *CreateTenantBody) SetCreatedBy(v string)`
-
-SetCreatedBy sets CreatedBy field to given value.
-
-### HasCreatedBy
-
-`func (o *CreateTenantBody) HasCreatedBy() bool`
-
-HasCreatedBy returns a boolean if a field has been set.
 
 ### GetIsSetup
 

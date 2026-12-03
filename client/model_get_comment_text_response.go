@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &GetCommentTextResponse{}
 type GetCommentTextResponse struct {
 	Comment NullableString `json:"comment,omitempty"`
 	Status APIStatus `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetCommentTextResponse GetCommentTextResponse
@@ -125,6 +125,11 @@ func (o GetCommentTextResponse) ToMap() (map[string]interface{}, error) {
 		toSerialize["comment"] = o.Comment.Get()
 	}
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -152,15 +157,21 @@ func (o *GetCommentTextResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGetCommentTextResponse := _GetCommentTextResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetCommentTextResponse)
+	err = json.Unmarshal(data, &varGetCommentTextResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetCommentTextResponse(varGetCommentTextResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "comment")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

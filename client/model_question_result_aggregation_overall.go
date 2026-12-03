@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -30,6 +29,7 @@ type QuestionResultAggregationOverall struct {
 	Total int64 `json:"total"`
 	Average *float64 `json:"average,omitempty"`
 	CreatedAt time.Time `json:"createdAt"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _QuestionResultAggregationOverall QuestionResultAggregationOverall
@@ -253,6 +253,11 @@ func (o QuestionResultAggregationOverall) ToMap() (map[string]interface{}, error
 		toSerialize["average"] = o.Average
 	}
 	toSerialize["createdAt"] = o.CreatedAt
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -281,15 +286,25 @@ func (o *QuestionResultAggregationOverall) UnmarshalJSON(data []byte) (err error
 
 	varQuestionResultAggregationOverall := _QuestionResultAggregationOverall{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varQuestionResultAggregationOverall)
+	err = json.Unmarshal(data, &varQuestionResultAggregationOverall)
 
 	if err != nil {
 		return err
 	}
 
 	*o = QuestionResultAggregationOverall(varQuestionResultAggregationOverall)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "dataByDateBucket")
+		delete(additionalProperties, "dataByUrlId")
+		delete(additionalProperties, "countsByValue")
+		delete(additionalProperties, "total")
+		delete(additionalProperties, "average")
+		delete(additionalProperties, "createdAt")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

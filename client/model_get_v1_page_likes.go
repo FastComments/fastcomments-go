@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -21,11 +20,14 @@ var _ MappedNullable = &GetV1PageLikes{}
 
 // GetV1PageLikes struct for GetV1PageLikes
 type GetV1PageLikes struct {
+	// Most recent first. Present when includeUserInfo is passed. Capped at 100 reacts.
+	Users []PageReactUser `json:"users,omitempty"`
 	UrlIdWS string `json:"urlIdWS"`
 	DidLike bool `json:"didLike"`
 	CommentCount int32 `json:"commentCount"`
 	LikeCount int32 `json:"likeCount"`
 	Status APIStatus `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetV1PageLikes GetV1PageLikes
@@ -50,6 +52,38 @@ func NewGetV1PageLikes(urlIdWS string, didLike bool, commentCount int32, likeCou
 func NewGetV1PageLikesWithDefaults() *GetV1PageLikes {
 	this := GetV1PageLikes{}
 	return &this
+}
+
+// GetUsers returns the Users field value if set, zero value otherwise.
+func (o *GetV1PageLikes) GetUsers() []PageReactUser {
+	if o == nil || IsNil(o.Users) {
+		var ret []PageReactUser
+		return ret
+	}
+	return o.Users
+}
+
+// GetUsersOk returns a tuple with the Users field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetV1PageLikes) GetUsersOk() ([]PageReactUser, bool) {
+	if o == nil || IsNil(o.Users) {
+		return nil, false
+	}
+	return o.Users, true
+}
+
+// HasUsers returns a boolean if a field has been set.
+func (o *GetV1PageLikes) HasUsers() bool {
+	if o != nil && !IsNil(o.Users) {
+		return true
+	}
+
+	return false
+}
+
+// SetUsers gets a reference to the given []PageReactUser and assigns it to the Users field.
+func (o *GetV1PageLikes) SetUsers(v []PageReactUser) {
+	o.Users = v
 }
 
 // GetUrlIdWS returns the UrlIdWS field value
@@ -182,11 +216,19 @@ func (o GetV1PageLikes) MarshalJSON() ([]byte, error) {
 
 func (o GetV1PageLikes) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Users) {
+		toSerialize["users"] = o.Users
+	}
 	toSerialize["urlIdWS"] = o.UrlIdWS
 	toSerialize["didLike"] = o.DidLike
 	toSerialize["commentCount"] = o.CommentCount
 	toSerialize["likeCount"] = o.LikeCount
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -218,15 +260,25 @@ func (o *GetV1PageLikes) UnmarshalJSON(data []byte) (err error) {
 
 	varGetV1PageLikes := _GetV1PageLikes{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetV1PageLikes)
+	err = json.Unmarshal(data, &varGetV1PageLikes)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetV1PageLikes(varGetV1PageLikes)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "users")
+		delete(additionalProperties, "urlIdWS")
+		delete(additionalProperties, "didLike")
+		delete(additionalProperties, "commentCount")
+		delete(additionalProperties, "likeCount")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

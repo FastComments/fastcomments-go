@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &GetEmailTemplateRenderErrorsResponse{}
 type GetEmailTemplateRenderErrorsResponse struct {
 	Status APIStatus `json:"status"`
 	RenderErrors []EmailTemplateRenderErrorResponse `json:"renderErrors"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetEmailTemplateRenderErrorsResponse GetEmailTemplateRenderErrorsResponse
@@ -106,6 +106,11 @@ func (o GetEmailTemplateRenderErrorsResponse) ToMap() (map[string]interface{}, e
 	toSerialize := map[string]interface{}{}
 	toSerialize["status"] = o.Status
 	toSerialize["renderErrors"] = o.RenderErrors
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *GetEmailTemplateRenderErrorsResponse) UnmarshalJSON(data []byte) (err e
 
 	varGetEmailTemplateRenderErrorsResponse := _GetEmailTemplateRenderErrorsResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetEmailTemplateRenderErrorsResponse)
+	err = json.Unmarshal(data, &varGetEmailTemplateRenderErrorsResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetEmailTemplateRenderErrorsResponse(varGetEmailTemplateRenderErrorsResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "renderErrors")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

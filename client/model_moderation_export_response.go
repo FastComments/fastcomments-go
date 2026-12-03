@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ModerationExportResponse{}
 type ModerationExportResponse struct {
 	Status string `json:"status"`
 	BatchJobId string `json:"batchJobId"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ModerationExportResponse ModerationExportResponse
@@ -106,6 +106,11 @@ func (o ModerationExportResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["status"] = o.Status
 	toSerialize["batchJobId"] = o.BatchJobId
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *ModerationExportResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varModerationExportResponse := _ModerationExportResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varModerationExportResponse)
+	err = json.Unmarshal(data, &varModerationExportResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ModerationExportResponse(varModerationExportResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "batchJobId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

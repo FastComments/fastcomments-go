@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -22,6 +21,7 @@ var _ MappedNullable = &APIEmptyResponse{}
 // APIEmptyResponse struct for APIEmptyResponse
 type APIEmptyResponse struct {
 	Status APIStatus `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _APIEmptyResponse APIEmptyResponse
@@ -79,6 +79,11 @@ func (o APIEmptyResponse) MarshalJSON() ([]byte, error) {
 func (o APIEmptyResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *APIEmptyResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varAPIEmptyResponse := _APIEmptyResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAPIEmptyResponse)
+	err = json.Unmarshal(data, &varAPIEmptyResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = APIEmptyResponse(varAPIEmptyResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

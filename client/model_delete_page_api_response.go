@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type DeletePageAPIResponse struct {
 	Reason *string `json:"reason,omitempty"`
 	Code *string `json:"code,omitempty"`
 	Status string `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _DeletePageAPIResponse DeletePageAPIResponse
@@ -151,6 +151,11 @@ func (o DeletePageAPIResponse) ToMap() (map[string]interface{}, error) {
 		toSerialize["code"] = o.Code
 	}
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -178,15 +183,22 @@ func (o *DeletePageAPIResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varDeletePageAPIResponse := _DeletePageAPIResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varDeletePageAPIResponse)
+	err = json.Unmarshal(data, &varDeletePageAPIResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = DeletePageAPIResponse(varDeletePageAPIResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "reason")
+		delete(additionalProperties, "code")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

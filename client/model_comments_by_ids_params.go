@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -22,6 +21,7 @@ var _ MappedNullable = &CommentsByIdsParams{}
 // CommentsByIdsParams struct for CommentsByIdsParams
 type CommentsByIdsParams struct {
 	Ids []string `json:"ids"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CommentsByIdsParams CommentsByIdsParams
@@ -79,6 +79,11 @@ func (o CommentsByIdsParams) MarshalJSON() ([]byte, error) {
 func (o CommentsByIdsParams) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["ids"] = o.Ids
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *CommentsByIdsParams) UnmarshalJSON(data []byte) (err error) {
 
 	varCommentsByIdsParams := _CommentsByIdsParams{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCommentsByIdsParams)
+	err = json.Unmarshal(data, &varCommentsByIdsParams)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CommentsByIdsParams(varCommentsByIdsParams)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "ids")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

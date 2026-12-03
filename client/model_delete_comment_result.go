@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &DeleteCommentResult{}
 type DeleteCommentResult struct {
 	Action DeleteCommentAction `json:"action"`
 	Status APIStatus `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _DeleteCommentResult DeleteCommentResult
@@ -106,6 +106,11 @@ func (o DeleteCommentResult) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["action"] = o.Action
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *DeleteCommentResult) UnmarshalJSON(data []byte) (err error) {
 
 	varDeleteCommentResult := _DeleteCommentResult{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varDeleteCommentResult)
+	err = json.Unmarshal(data, &varDeleteCommentResult)
 
 	if err != nil {
 		return err
 	}
 
 	*o = DeleteCommentResult(varDeleteCommentResult)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "action")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

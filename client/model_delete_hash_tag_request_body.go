@@ -20,7 +20,10 @@ var _ MappedNullable = &DeleteHashTagRequestBody{}
 // DeleteHashTagRequestBody struct for DeleteHashTagRequestBody
 type DeleteHashTagRequestBody struct {
 	TenantId *string `json:"tenantId,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _DeleteHashTagRequestBody DeleteHashTagRequestBody
 
 // NewDeleteHashTagRequestBody instantiates a new DeleteHashTagRequestBody object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o DeleteHashTagRequestBody) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.TenantId) {
 		toSerialize["tenantId"] = o.TenantId
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *DeleteHashTagRequestBody) UnmarshalJSON(data []byte) (err error) {
+	varDeleteHashTagRequestBody := _DeleteHashTagRequestBody{}
+
+	err = json.Unmarshal(data, &varDeleteHashTagRequestBody)
+
+	if err != nil {
+		return err
+	}
+
+	*o = DeleteHashTagRequestBody(varDeleteHashTagRequestBody)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "tenantId")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableDeleteHashTagRequestBody struct {

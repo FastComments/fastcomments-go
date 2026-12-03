@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type GetPagesAPIResponse struct {
 	Code *string `json:"code,omitempty"`
 	Pages []APIPage `json:"pages,omitempty"`
 	Status string `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetPagesAPIResponse GetPagesAPIResponse
@@ -187,6 +187,11 @@ func (o GetPagesAPIResponse) ToMap() (map[string]interface{}, error) {
 		toSerialize["pages"] = o.Pages
 	}
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -214,15 +219,23 @@ func (o *GetPagesAPIResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGetPagesAPIResponse := _GetPagesAPIResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetPagesAPIResponse)
+	err = json.Unmarshal(data, &varGetPagesAPIResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetPagesAPIResponse(varGetPagesAPIResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "reason")
+		delete(additionalProperties, "code")
+		delete(additionalProperties, "pages")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

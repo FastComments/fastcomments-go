@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -41,6 +40,7 @@ type CreateAPISSOUserData struct {
 	WebsiteUrl *string `json:"websiteUrl,omitempty"`
 	Username string `json:"username"`
 	Id string `json:"id"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateAPISSOUserData CreateAPISSOUserData
@@ -745,6 +745,11 @@ func (o CreateAPISSOUserData) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["username"] = o.Username
 	toSerialize["id"] = o.Id
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -774,15 +779,39 @@ func (o *CreateAPISSOUserData) UnmarshalJSON(data []byte) (err error) {
 
 	varCreateAPISSOUserData := _CreateAPISSOUserData{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateAPISSOUserData)
+	err = json.Unmarshal(data, &varCreateAPISSOUserData)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateAPISSOUserData(varCreateAPISSOUserData)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "groupIds")
+		delete(additionalProperties, "hasBlockedUsers")
+		delete(additionalProperties, "isProfileDMDisabled")
+		delete(additionalProperties, "isProfileCommentsPrivate")
+		delete(additionalProperties, "isProfileActivityPrivate")
+		delete(additionalProperties, "isCommentModeratorAdmin")
+		delete(additionalProperties, "isAdminAdmin")
+		delete(additionalProperties, "isAccountOwner")
+		delete(additionalProperties, "displayName")
+		delete(additionalProperties, "displayLabel")
+		delete(additionalProperties, "optedInSubscriptionNotifications")
+		delete(additionalProperties, "optedInNotifications")
+		delete(additionalProperties, "avatarSrc")
+		delete(additionalProperties, "loginCount")
+		delete(additionalProperties, "createdFromUrlId")
+		delete(additionalProperties, "signUpDate")
+		delete(additionalProperties, "email")
+		delete(additionalProperties, "websiteUrl")
+		delete(additionalProperties, "username")
+		delete(additionalProperties, "id")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

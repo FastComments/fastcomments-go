@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -51,6 +50,7 @@ type PubSubComment struct {
 	IsSpam *bool `json:"isSpam,omitempty"`
 	AnonUserId NullableString `json:"anonUserId,omitempty"`
 	FeedbackIds []string `json:"feedbackIds,omitempty"`
+	Poll NullableCommentPoll `json:"poll,omitempty"`
 	FlagCount NullableInt32 `json:"flagCount,omitempty"`
 	Domain NullableString `json:"domain,omitempty"`
 	Url string `json:"url"`
@@ -65,6 +65,7 @@ type PubSubComment struct {
 	IsLive *bool `json:"isLive,omitempty"`
 	Hidden *bool `json:"hidden,omitempty"`
 	Date string `json:"date"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _PubSubComment PubSubComment
@@ -1100,6 +1101,48 @@ func (o *PubSubComment) SetFeedbackIds(v []string) {
 	o.FeedbackIds = v
 }
 
+// GetPoll returns the Poll field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PubSubComment) GetPoll() CommentPoll {
+	if o == nil || IsNil(o.Poll.Get()) {
+		var ret CommentPoll
+		return ret
+	}
+	return *o.Poll.Get()
+}
+
+// GetPollOk returns a tuple with the Poll field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PubSubComment) GetPollOk() (*CommentPoll, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Poll.Get(), o.Poll.IsSet()
+}
+
+// HasPoll returns a boolean if a field has been set.
+func (o *PubSubComment) HasPoll() bool {
+	if o != nil && o.Poll.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPoll gets a reference to the given NullableCommentPoll and assigns it to the Poll field.
+func (o *PubSubComment) SetPoll(v CommentPoll) {
+	o.Poll.Set(&v)
+}
+// SetPollNil sets the value for Poll to be an explicit nil
+func (o *PubSubComment) SetPollNil() {
+	o.Poll.Set(nil)
+}
+
+// UnsetPoll ensures that no value is present for Poll, not even an explicit nil
+func (o *PubSubComment) UnsetPoll() {
+	o.Poll.Unset()
+}
+
 // GetFlagCount returns the FlagCount field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *PubSubComment) GetFlagCount() int32 {
 	if o == nil || IsNil(o.FlagCount.Get()) {
@@ -1642,6 +1685,9 @@ func (o PubSubComment) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.FeedbackIds) {
 		toSerialize["feedbackIds"] = o.FeedbackIds
 	}
+	if o.Poll.IsSet() {
+		toSerialize["poll"] = o.Poll.Get()
+	}
 	if o.FlagCount.IsSet() {
 		toSerialize["flagCount"] = o.FlagCount.Get()
 	}
@@ -1676,6 +1722,11 @@ func (o PubSubComment) ToMap() (map[string]interface{}, error) {
 		toSerialize["hidden"] = o.Hidden
 	}
 	toSerialize["date"] = o.Date
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -1713,15 +1764,63 @@ func (o *PubSubComment) UnmarshalJSON(data []byte) (err error) {
 
 	varPubSubComment := _PubSubComment{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varPubSubComment)
+	err = json.Unmarshal(data, &varPubSubComment)
 
 	if err != nil {
 		return err
 	}
 
 	*o = PubSubComment(varPubSubComment)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "_id")
+		delete(additionalProperties, "tenantId")
+		delete(additionalProperties, "userId")
+		delete(additionalProperties, "urlId")
+		delete(additionalProperties, "commenterName")
+		delete(additionalProperties, "commenterLink")
+		delete(additionalProperties, "commentHTML")
+		delete(additionalProperties, "comment")
+		delete(additionalProperties, "parentId")
+		delete(additionalProperties, "votes")
+		delete(additionalProperties, "votesUp")
+		delete(additionalProperties, "votesDown")
+		delete(additionalProperties, "verified")
+		delete(additionalProperties, "avatarSrc")
+		delete(additionalProperties, "hasImages")
+		delete(additionalProperties, "hasLinks")
+		delete(additionalProperties, "isByAdmin")
+		delete(additionalProperties, "isByModerator")
+		delete(additionalProperties, "isPinned")
+		delete(additionalProperties, "isLocked")
+		delete(additionalProperties, "displayLabel")
+		delete(additionalProperties, "rating")
+		delete(additionalProperties, "badges")
+		delete(additionalProperties, "viewCount")
+		delete(additionalProperties, "isDeleted")
+		delete(additionalProperties, "isDeletedUser")
+		delete(additionalProperties, "isSpam")
+		delete(additionalProperties, "anonUserId")
+		delete(additionalProperties, "feedbackIds")
+		delete(additionalProperties, "poll")
+		delete(additionalProperties, "flagCount")
+		delete(additionalProperties, "domain")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "pageTitle")
+		delete(additionalProperties, "expireAt")
+		delete(additionalProperties, "reviewed")
+		delete(additionalProperties, "hasCode")
+		delete(additionalProperties, "approved")
+		delete(additionalProperties, "locale")
+		delete(additionalProperties, "isBannedUser")
+		delete(additionalProperties, "groupIds")
+		delete(additionalProperties, "isLive")
+		delete(additionalProperties, "hidden")
+		delete(additionalProperties, "date")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

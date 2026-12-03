@@ -13,9 +13,13 @@ Name | Type | Description | Notes
 **Url** | Pointer to **NullableString** |  | [optional] 
 **Ip** | Pointer to **NullableString** |  | [optional] 
 **When** | Pointer to **time.Time** |  | [optional] 
-**Description** | Pointer to **string** |  | [optional] 
+**Description** | Pointer to **NullableString** |  | [optional] 
 **ServerStartDate** | Pointer to **time.Time** |  | [optional] 
 **ObjectDetails** | Pointer to **map[string]interface{}** | Construct a type with a set of properties K of type T | [optional] 
+**TargetId** | Pointer to **string** |  | [optional] 
+**TargetLabel** | Pointer to **string** |  | [optional] 
+**Ua** | Pointer to **string** |  | [optional] 
+**SIdHashed** | Pointer to **string** |  | [optional] 
 
 ## Methods
 
@@ -291,6 +295,16 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### SetDescriptionNil
+
+`func (o *APIAuditLog) SetDescriptionNil(b bool)`
+
+ SetDescriptionNil sets the value for Description to be an explicit nil
+
+### UnsetDescription
+`func (o *APIAuditLog) UnsetDescription()`
+
+UnsetDescription ensures that no value is present for Description, not even an explicit nil
 ### GetServerStartDate
 
 `func (o *APIAuditLog) GetServerStartDate() time.Time`
@@ -351,6 +365,106 @@ HasObjectDetails returns a boolean if a field has been set.
 `func (o *APIAuditLog) UnsetObjectDetails()`
 
 UnsetObjectDetails ensures that no value is present for ObjectDetails, not even an explicit nil
+### GetTargetId
+
+`func (o *APIAuditLog) GetTargetId() string`
+
+GetTargetId returns the TargetId field if non-nil, zero value otherwise.
+
+### GetTargetIdOk
+
+`func (o *APIAuditLog) GetTargetIdOk() (*string, bool)`
+
+GetTargetIdOk returns a tuple with the TargetId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTargetId
+
+`func (o *APIAuditLog) SetTargetId(v string)`
+
+SetTargetId sets TargetId field to given value.
+
+### HasTargetId
+
+`func (o *APIAuditLog) HasTargetId() bool`
+
+HasTargetId returns a boolean if a field has been set.
+
+### GetTargetLabel
+
+`func (o *APIAuditLog) GetTargetLabel() string`
+
+GetTargetLabel returns the TargetLabel field if non-nil, zero value otherwise.
+
+### GetTargetLabelOk
+
+`func (o *APIAuditLog) GetTargetLabelOk() (*string, bool)`
+
+GetTargetLabelOk returns a tuple with the TargetLabel field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTargetLabel
+
+`func (o *APIAuditLog) SetTargetLabel(v string)`
+
+SetTargetLabel sets TargetLabel field to given value.
+
+### HasTargetLabel
+
+`func (o *APIAuditLog) HasTargetLabel() bool`
+
+HasTargetLabel returns a boolean if a field has been set.
+
+### GetUa
+
+`func (o *APIAuditLog) GetUa() string`
+
+GetUa returns the Ua field if non-nil, zero value otherwise.
+
+### GetUaOk
+
+`func (o *APIAuditLog) GetUaOk() (*string, bool)`
+
+GetUaOk returns a tuple with the Ua field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUa
+
+`func (o *APIAuditLog) SetUa(v string)`
+
+SetUa sets Ua field to given value.
+
+### HasUa
+
+`func (o *APIAuditLog) HasUa() bool`
+
+HasUa returns a boolean if a field has been set.
+
+### GetSIdHashed
+
+`func (o *APIAuditLog) GetSIdHashed() string`
+
+GetSIdHashed returns the SIdHashed field if non-nil, zero value otherwise.
+
+### GetSIdHashedOk
+
+`func (o *APIAuditLog) GetSIdHashedOk() (*string, bool)`
+
+GetSIdHashedOk returns a tuple with the SIdHashed field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSIdHashed
+
+`func (o *APIAuditLog) SetSIdHashed(v string)`
+
+SetSIdHashed sets SIdHashed field to given value.
+
+### HasSIdHashed
+
+`func (o *APIAuditLog) HasSIdHashed() bool`
+
+HasSIdHashed returns a boolean if a field has been set.
+
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

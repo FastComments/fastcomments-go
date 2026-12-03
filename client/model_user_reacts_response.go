@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &UserReactsResponse{}
 type UserReactsResponse struct {
 	Status APIStatus `json:"status"`
 	Reacts map[string]map[string]bool `json:"reacts"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UserReactsResponse UserReactsResponse
@@ -106,6 +106,11 @@ func (o UserReactsResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["status"] = o.Status
 	toSerialize["reacts"] = o.Reacts
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *UserReactsResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varUserReactsResponse := _UserReactsResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUserReactsResponse)
+	err = json.Unmarshal(data, &varUserReactsResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UserReactsResponse(varUserReactsResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "reacts")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

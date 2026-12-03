@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &CreateV1PageReact{}
 type CreateV1PageReact struct {
 	Code *string `json:"code,omitempty"`
 	Status APIStatus `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateV1PageReact CreateV1PageReact
@@ -115,6 +115,11 @@ func (o CreateV1PageReact) ToMap() (map[string]interface{}, error) {
 		toSerialize["code"] = o.Code
 	}
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -142,15 +147,21 @@ func (o *CreateV1PageReact) UnmarshalJSON(data []byte) (err error) {
 
 	varCreateV1PageReact := _CreateV1PageReact{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateV1PageReact)
+	err = json.Unmarshal(data, &varCreateV1PageReact)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateV1PageReact(varCreateV1PageReact)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "code")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

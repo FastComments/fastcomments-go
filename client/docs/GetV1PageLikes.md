@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Users** | Pointer to [**[]PageReactUser**](PageReactUser.md) | Most recent first. Present when includeUserInfo is passed. Capped at 100 reacts. | [optional] 
 **UrlIdWS** | **string** |  | 
 **DidLike** | **bool** |  | 
 **CommentCount** | **int32** |  | 
@@ -28,6 +29,31 @@ will change when the set of required properties is changed
 NewGetV1PageLikesWithDefaults instantiates a new GetV1PageLikes object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetUsers
+
+`func (o *GetV1PageLikes) GetUsers() []PageReactUser`
+
+GetUsers returns the Users field if non-nil, zero value otherwise.
+
+### GetUsersOk
+
+`func (o *GetV1PageLikes) GetUsersOk() (*[]PageReactUser, bool)`
+
+GetUsersOk returns a tuple with the Users field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUsers
+
+`func (o *GetV1PageLikes) SetUsers(v []PageReactUser)`
+
+SetUsers sets Users field to given value.
+
+### HasUsers
+
+`func (o *GetV1PageLikes) HasUsers() bool`
+
+HasUsers returns a boolean if a field has been set.
 
 ### GetUrlIdWS
 

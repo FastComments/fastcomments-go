@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -28,11 +27,15 @@ type QuestionResult struct {
 	AnonUserId string `json:"anonUserId"`
 	UserId string `json:"userId"`
 	CreatedAt time.Time `json:"createdAt"`
+	// The answer. For multi-choice questions this is the number of selected options and the options are in values.
 	Value int32 `json:"value"`
+	// Selected option indexes, multi-choice questions only.
+	Values []float64 `json:"values,omitempty"`
 	CommentId NullableString `json:"commentId,omitempty"`
 	QuestionId string `json:"questionId"`
 	Meta []MetaItem `json:"meta,omitempty"`
 	IpHash string `json:"ipHash"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _QuestionResult QuestionResult
@@ -231,6 +234,38 @@ func (o *QuestionResult) SetValue(v int32) {
 	o.Value = v
 }
 
+// GetValues returns the Values field value if set, zero value otherwise.
+func (o *QuestionResult) GetValues() []float64 {
+	if o == nil || IsNil(o.Values) {
+		var ret []float64
+		return ret
+	}
+	return o.Values
+}
+
+// GetValuesOk returns a tuple with the Values field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *QuestionResult) GetValuesOk() ([]float64, bool) {
+	if o == nil || IsNil(o.Values) {
+		return nil, false
+	}
+	return o.Values, true
+}
+
+// HasValues returns a boolean if a field has been set.
+func (o *QuestionResult) HasValues() bool {
+	if o != nil && !IsNil(o.Values) {
+		return true
+	}
+
+	return false
+}
+
+// SetValues gets a reference to the given []float64 and assigns it to the Values field.
+func (o *QuestionResult) SetValues(v []float64) {
+	o.Values = v
+}
+
 // GetCommentId returns the CommentId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *QuestionResult) GetCommentId() string {
 	if o == nil || IsNil(o.CommentId.Get()) {
@@ -371,6 +406,9 @@ func (o QuestionResult) ToMap() (map[string]interface{}, error) {
 	toSerialize["userId"] = o.UserId
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["value"] = o.Value
+	if !IsNil(o.Values) {
+		toSerialize["values"] = o.Values
+	}
 	if o.CommentId.IsSet() {
 		toSerialize["commentId"] = o.CommentId.Get()
 	}
@@ -379,6 +417,11 @@ func (o QuestionResult) ToMap() (map[string]interface{}, error) {
 		toSerialize["meta"] = o.Meta
 	}
 	toSerialize["ipHash"] = o.IpHash
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -414,15 +457,31 @@ func (o *QuestionResult) UnmarshalJSON(data []byte) (err error) {
 
 	varQuestionResult := _QuestionResult{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varQuestionResult)
+	err = json.Unmarshal(data, &varQuestionResult)
 
 	if err != nil {
 		return err
 	}
 
 	*o = QuestionResult(varQuestionResult)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "_id")
+		delete(additionalProperties, "tenantId")
+		delete(additionalProperties, "urlId")
+		delete(additionalProperties, "anonUserId")
+		delete(additionalProperties, "userId")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "value")
+		delete(additionalProperties, "values")
+		delete(additionalProperties, "commentId")
+		delete(additionalProperties, "questionId")
+		delete(additionalProperties, "meta")
+		delete(additionalProperties, "ipHash")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

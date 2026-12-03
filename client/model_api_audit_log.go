@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -31,10 +30,15 @@ type APIAuditLog struct {
 	Url NullableString `json:"url,omitempty"`
 	Ip NullableString `json:"ip,omitempty"`
 	When *time.Time `json:"when,omitempty"`
-	Description *string `json:"description,omitempty"`
+	Description NullableString `json:"description,omitempty"`
 	ServerStartDate *time.Time `json:"serverStartDate,omitempty"`
 	// Construct a type with a set of properties K of type T
 	ObjectDetails map[string]interface{} `json:"objectDetails,omitempty"`
+	TargetId *string `json:"targetId,omitempty"`
+	TargetLabel *string `json:"targetLabel,omitempty"`
+	Ua *string `json:"ua,omitempty"`
+	SIdHashed *string `json:"sIdHashed,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _APIAuditLog APIAuditLog
@@ -343,36 +347,46 @@ func (o *APIAuditLog) SetWhen(v time.Time) {
 	o.When = &v
 }
 
-// GetDescription returns the Description field value if set, zero value otherwise.
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *APIAuditLog) GetDescription() string {
-	if o == nil || IsNil(o.Description) {
+	if o == nil || IsNil(o.Description.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Description
+	return *o.Description.Get()
 }
 
 // GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *APIAuditLog) GetDescriptionOk() (*string, bool) {
-	if o == nil || IsNil(o.Description) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Description, true
+	return o.Description.Get(), o.Description.IsSet()
 }
 
 // HasDescription returns a boolean if a field has been set.
 func (o *APIAuditLog) HasDescription() bool {
-	if o != nil && !IsNil(o.Description) {
+	if o != nil && o.Description.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetDescription gets a reference to the given string and assigns it to the Description field.
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
 func (o *APIAuditLog) SetDescription(v string) {
-	o.Description = &v
+	o.Description.Set(&v)
+}
+// SetDescriptionNil sets the value for Description to be an explicit nil
+func (o *APIAuditLog) SetDescriptionNil() {
+	o.Description.Set(nil)
+}
+
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil
+func (o *APIAuditLog) UnsetDescription() {
+	o.Description.Unset()
 }
 
 // GetServerStartDate returns the ServerStartDate field value if set, zero value otherwise.
@@ -440,6 +454,134 @@ func (o *APIAuditLog) SetObjectDetails(v map[string]interface{}) {
 	o.ObjectDetails = v
 }
 
+// GetTargetId returns the TargetId field value if set, zero value otherwise.
+func (o *APIAuditLog) GetTargetId() string {
+	if o == nil || IsNil(o.TargetId) {
+		var ret string
+		return ret
+	}
+	return *o.TargetId
+}
+
+// GetTargetIdOk returns a tuple with the TargetId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *APIAuditLog) GetTargetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.TargetId) {
+		return nil, false
+	}
+	return o.TargetId, true
+}
+
+// HasTargetId returns a boolean if a field has been set.
+func (o *APIAuditLog) HasTargetId() bool {
+	if o != nil && !IsNil(o.TargetId) {
+		return true
+	}
+
+	return false
+}
+
+// SetTargetId gets a reference to the given string and assigns it to the TargetId field.
+func (o *APIAuditLog) SetTargetId(v string) {
+	o.TargetId = &v
+}
+
+// GetTargetLabel returns the TargetLabel field value if set, zero value otherwise.
+func (o *APIAuditLog) GetTargetLabel() string {
+	if o == nil || IsNil(o.TargetLabel) {
+		var ret string
+		return ret
+	}
+	return *o.TargetLabel
+}
+
+// GetTargetLabelOk returns a tuple with the TargetLabel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *APIAuditLog) GetTargetLabelOk() (*string, bool) {
+	if o == nil || IsNil(o.TargetLabel) {
+		return nil, false
+	}
+	return o.TargetLabel, true
+}
+
+// HasTargetLabel returns a boolean if a field has been set.
+func (o *APIAuditLog) HasTargetLabel() bool {
+	if o != nil && !IsNil(o.TargetLabel) {
+		return true
+	}
+
+	return false
+}
+
+// SetTargetLabel gets a reference to the given string and assigns it to the TargetLabel field.
+func (o *APIAuditLog) SetTargetLabel(v string) {
+	o.TargetLabel = &v
+}
+
+// GetUa returns the Ua field value if set, zero value otherwise.
+func (o *APIAuditLog) GetUa() string {
+	if o == nil || IsNil(o.Ua) {
+		var ret string
+		return ret
+	}
+	return *o.Ua
+}
+
+// GetUaOk returns a tuple with the Ua field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *APIAuditLog) GetUaOk() (*string, bool) {
+	if o == nil || IsNil(o.Ua) {
+		return nil, false
+	}
+	return o.Ua, true
+}
+
+// HasUa returns a boolean if a field has been set.
+func (o *APIAuditLog) HasUa() bool {
+	if o != nil && !IsNil(o.Ua) {
+		return true
+	}
+
+	return false
+}
+
+// SetUa gets a reference to the given string and assigns it to the Ua field.
+func (o *APIAuditLog) SetUa(v string) {
+	o.Ua = &v
+}
+
+// GetSIdHashed returns the SIdHashed field value if set, zero value otherwise.
+func (o *APIAuditLog) GetSIdHashed() string {
+	if o == nil || IsNil(o.SIdHashed) {
+		var ret string
+		return ret
+	}
+	return *o.SIdHashed
+}
+
+// GetSIdHashedOk returns a tuple with the SIdHashed field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *APIAuditLog) GetSIdHashedOk() (*string, bool) {
+	if o == nil || IsNil(o.SIdHashed) {
+		return nil, false
+	}
+	return o.SIdHashed, true
+}
+
+// HasSIdHashed returns a boolean if a field has been set.
+func (o *APIAuditLog) HasSIdHashed() bool {
+	if o != nil && !IsNil(o.SIdHashed) {
+		return true
+	}
+
+	return false
+}
+
+// SetSIdHashed gets a reference to the given string and assigns it to the SIdHashed field.
+func (o *APIAuditLog) SetSIdHashed(v string) {
+	o.SIdHashed = &v
+}
+
 func (o APIAuditLog) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -471,8 +613,8 @@ func (o APIAuditLog) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.When) {
 		toSerialize["when"] = o.When
 	}
-	if !IsNil(o.Description) {
-		toSerialize["description"] = o.Description
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
 	}
 	if !IsNil(o.ServerStartDate) {
 		toSerialize["serverStartDate"] = o.ServerStartDate
@@ -480,6 +622,23 @@ func (o APIAuditLog) ToMap() (map[string]interface{}, error) {
 	if o.ObjectDetails != nil {
 		toSerialize["objectDetails"] = o.ObjectDetails
 	}
+	if !IsNil(o.TargetId) {
+		toSerialize["targetId"] = o.TargetId
+	}
+	if !IsNil(o.TargetLabel) {
+		toSerialize["targetLabel"] = o.TargetLabel
+	}
+	if !IsNil(o.Ua) {
+		toSerialize["ua"] = o.Ua
+	}
+	if !IsNil(o.SIdHashed) {
+		toSerialize["sIdHashed"] = o.SIdHashed
+	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -509,15 +668,35 @@ func (o *APIAuditLog) UnmarshalJSON(data []byte) (err error) {
 
 	varAPIAuditLog := _APIAuditLog{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAPIAuditLog)
+	err = json.Unmarshal(data, &varAPIAuditLog)
 
 	if err != nil {
 		return err
 	}
 
 	*o = APIAuditLog(varAPIAuditLog)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "_id")
+		delete(additionalProperties, "userId")
+		delete(additionalProperties, "username")
+		delete(additionalProperties, "resourceName")
+		delete(additionalProperties, "crudType")
+		delete(additionalProperties, "from")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "ip")
+		delete(additionalProperties, "when")
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "serverStartDate")
+		delete(additionalProperties, "objectDetails")
+		delete(additionalProperties, "targetId")
+		delete(additionalProperties, "targetLabel")
+		delete(additionalProperties, "ua")
+		delete(additionalProperties, "sIdHashed")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

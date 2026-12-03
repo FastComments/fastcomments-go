@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &GetBannedUsersCountResponse{}
 type GetBannedUsersCountResponse struct {
 	TotalCount float64 `json:"totalCount"`
 	Status string `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetBannedUsersCountResponse GetBannedUsersCountResponse
@@ -106,6 +106,11 @@ func (o GetBannedUsersCountResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["totalCount"] = o.TotalCount
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *GetBannedUsersCountResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGetBannedUsersCountResponse := _GetBannedUsersCountResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetBannedUsersCountResponse)
+	err = json.Unmarshal(data, &varGetBannedUsersCountResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetBannedUsersCountResponse(varGetBannedUsersCountResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "totalCount")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

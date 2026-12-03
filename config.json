@@ -1,7 +1,9 @@
 {
   "packageName": "client",
-  "packageVersion": "1.4.1",
+  "packageVersion": "1.5.0",
   "isGoSubmodule": true,
+  "withGoMod": false,
+  "disallowAdditionalPropertiesIfNotPresent": false,
   "enumClassPrefix": true,
   "gitUserId": "fastcomments",
   "gitRepoId": "fastcomments-go"

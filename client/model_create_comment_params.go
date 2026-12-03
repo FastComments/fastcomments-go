@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -45,7 +44,8 @@ type CreateCommentParams struct {
 	AutoplayDelayMS *int64 `json:"autoplayDelayMS,omitempty"`
 	FeedbackIds []string `json:"feedbackIds,omitempty"`
 	// Construct a type with a set of properties K of type T
-	QuestionValues map[string]GifSearchResponseImagesInnerInner `json:"questionValues,omitempty"`
+	QuestionValues map[string]RecordStringStringOrNumberOrNumberArrayValue `json:"questionValues,omitempty"`
+	Poll *CommentPollInput `json:"poll,omitempty"`
 	Tos *bool `json:"tos,omitempty"`
 	BotId *string `json:"botId,omitempty"`
 	Approved *bool `json:"approved,omitempty"`
@@ -59,6 +59,7 @@ type CreateCommentParams struct {
 	Votes *int32 `json:"votes,omitempty"`
 	VotesDown *int32 `json:"votesDown,omitempty"`
 	VotesUp *int32 `json:"votesUp,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateCommentParams CreateCommentParams
@@ -840,9 +841,9 @@ func (o *CreateCommentParams) SetFeedbackIds(v []string) {
 }
 
 // GetQuestionValues returns the QuestionValues field value if set, zero value otherwise.
-func (o *CreateCommentParams) GetQuestionValues() map[string]GifSearchResponseImagesInnerInner {
+func (o *CreateCommentParams) GetQuestionValues() map[string]RecordStringStringOrNumberOrNumberArrayValue {
 	if o == nil || IsNil(o.QuestionValues) {
-		var ret map[string]GifSearchResponseImagesInnerInner
+		var ret map[string]RecordStringStringOrNumberOrNumberArrayValue
 		return ret
 	}
 	return o.QuestionValues
@@ -850,9 +851,9 @@ func (o *CreateCommentParams) GetQuestionValues() map[string]GifSearchResponseIm
 
 // GetQuestionValuesOk returns a tuple with the QuestionValues field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CreateCommentParams) GetQuestionValuesOk() (map[string]GifSearchResponseImagesInnerInner, bool) {
+func (o *CreateCommentParams) GetQuestionValuesOk() (map[string]RecordStringStringOrNumberOrNumberArrayValue, bool) {
 	if o == nil || IsNil(o.QuestionValues) {
-		return map[string]GifSearchResponseImagesInnerInner{}, false
+		return map[string]RecordStringStringOrNumberOrNumberArrayValue{}, false
 	}
 	return o.QuestionValues, true
 }
@@ -866,9 +867,41 @@ func (o *CreateCommentParams) HasQuestionValues() bool {
 	return false
 }
 
-// SetQuestionValues gets a reference to the given map[string]GifSearchResponseImagesInnerInner and assigns it to the QuestionValues field.
-func (o *CreateCommentParams) SetQuestionValues(v map[string]GifSearchResponseImagesInnerInner) {
+// SetQuestionValues gets a reference to the given map[string]RecordStringStringOrNumberOrNumberArrayValue and assigns it to the QuestionValues field.
+func (o *CreateCommentParams) SetQuestionValues(v map[string]RecordStringStringOrNumberOrNumberArrayValue) {
 	o.QuestionValues = v
+}
+
+// GetPoll returns the Poll field value if set, zero value otherwise.
+func (o *CreateCommentParams) GetPoll() CommentPollInput {
+	if o == nil || IsNil(o.Poll) {
+		var ret CommentPollInput
+		return ret
+	}
+	return *o.Poll
+}
+
+// GetPollOk returns a tuple with the Poll field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateCommentParams) GetPollOk() (*CommentPollInput, bool) {
+	if o == nil || IsNil(o.Poll) {
+		return nil, false
+	}
+	return o.Poll, true
+}
+
+// HasPoll returns a boolean if a field has been set.
+func (o *CreateCommentParams) HasPoll() bool {
+	if o != nil && !IsNil(o.Poll) {
+		return true
+	}
+
+	return false
+}
+
+// SetPoll gets a reference to the given CommentPollInput and assigns it to the Poll field.
+func (o *CreateCommentParams) SetPoll(v CommentPollInput) {
+	o.Poll = &v
 }
 
 // GetTos returns the Tos field value if set, zero value otherwise.
@@ -1321,6 +1354,9 @@ func (o CreateCommentParams) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.QuestionValues) {
 		toSerialize["questionValues"] = o.QuestionValues
 	}
+	if !IsNil(o.Poll) {
+		toSerialize["poll"] = o.Poll
+	}
 	if !IsNil(o.Tos) {
 		toSerialize["tos"] = o.Tos
 	}
@@ -1355,6 +1391,11 @@ func (o CreateCommentParams) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.VotesUp) {
 		toSerialize["votesUp"] = o.VotesUp
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -1386,15 +1427,56 @@ func (o *CreateCommentParams) UnmarshalJSON(data []byte) (err error) {
 
 	varCreateCommentParams := _CreateCommentParams{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateCommentParams)
+	err = json.Unmarshal(data, &varCreateCommentParams)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateCommentParams(varCreateCommentParams)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "date")
+		delete(additionalProperties, "localDateString")
+		delete(additionalProperties, "localDateHours")
+		delete(additionalProperties, "commenterName")
+		delete(additionalProperties, "commenterEmail")
+		delete(additionalProperties, "commenterLink")
+		delete(additionalProperties, "comment")
+		delete(additionalProperties, "productId")
+		delete(additionalProperties, "userId")
+		delete(additionalProperties, "avatarSrc")
+		delete(additionalProperties, "parentId")
+		delete(additionalProperties, "mentions")
+		delete(additionalProperties, "hashTags")
+		delete(additionalProperties, "pageTitle")
+		delete(additionalProperties, "isFromMyAccountPage")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "urlId")
+		delete(additionalProperties, "meta")
+		delete(additionalProperties, "moderationGroupIds")
+		delete(additionalProperties, "rating")
+		delete(additionalProperties, "fromOfflineRestore")
+		delete(additionalProperties, "autoplayDelayMS")
+		delete(additionalProperties, "feedbackIds")
+		delete(additionalProperties, "questionValues")
+		delete(additionalProperties, "poll")
+		delete(additionalProperties, "tos")
+		delete(additionalProperties, "botId")
+		delete(additionalProperties, "approved")
+		delete(additionalProperties, "domain")
+		delete(additionalProperties, "ip")
+		delete(additionalProperties, "isPinned")
+		delete(additionalProperties, "locale")
+		delete(additionalProperties, "reviewed")
+		delete(additionalProperties, "verified")
+		delete(additionalProperties, "votes")
+		delete(additionalProperties, "votesDown")
+		delete(additionalProperties, "votesUp")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

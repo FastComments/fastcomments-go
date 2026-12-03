@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -43,6 +42,7 @@ type TenantBadge struct {
 	IsAwaitingReprocess bool `json:"isAwaitingReprocess"`
 	IsAwaitingDeletion bool `json:"isAwaitingDeletion"`
 	ReplacesBadgeId NullableString `json:"replacesBadgeId,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _TenantBadge TenantBadge
@@ -704,6 +704,11 @@ func (o TenantBadge) ToMap() (map[string]interface{}, error) {
 	if o.ReplacesBadgeId.IsSet() {
 		toSerialize["replacesBadgeId"] = o.ReplacesBadgeId.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -747,15 +752,40 @@ func (o *TenantBadge) UnmarshalJSON(data []byte) (err error) {
 
 	varTenantBadge := _TenantBadge{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varTenantBadge)
+	err = json.Unmarshal(data, &varTenantBadge)
 
 	if err != nil {
 		return err
 	}
 
 	*o = TenantBadge(varTenantBadge)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "_id")
+		delete(additionalProperties, "tenantId")
+		delete(additionalProperties, "createdByUserId")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "enabled")
+		delete(additionalProperties, "urlId")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "threshold")
+		delete(additionalProperties, "uses")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "displayLabel")
+		delete(additionalProperties, "displaySrc")
+		delete(additionalProperties, "backgroundColor")
+		delete(additionalProperties, "borderColor")
+		delete(additionalProperties, "textColor")
+		delete(additionalProperties, "cssClass")
+		delete(additionalProperties, "veteranUserThresholdMillis")
+		delete(additionalProperties, "isAwaitingReprocess")
+		delete(additionalProperties, "isAwaitingDeletion")
+		delete(additionalProperties, "replacesBadgeId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

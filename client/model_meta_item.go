@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &MetaItem{}
 type MetaItem struct {
 	Name string `json:"name"`
 	Values []string `json:"values"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _MetaItem MetaItem
@@ -106,6 +106,11 @@ func (o MetaItem) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["name"] = o.Name
 	toSerialize["values"] = o.Values
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *MetaItem) UnmarshalJSON(data []byte) (err error) {
 
 	varMetaItem := _MetaItem{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varMetaItem)
+	err = json.Unmarshal(data, &varMetaItem)
 
 	if err != nil {
 		return err
 	}
 
 	*o = MetaItem(varMetaItem)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "values")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type ModerationExportStatusResponse struct {
 	JobStatus string `json:"jobStatus"`
 	RecordCount int32 `json:"recordCount"`
 	DownloadUrl *string `json:"downloadUrl,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ModerationExportStatusResponse ModerationExportStatusResponse
@@ -169,6 +169,11 @@ func (o ModerationExportStatusResponse) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.DownloadUrl) {
 		toSerialize["downloadUrl"] = o.DownloadUrl
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -198,15 +203,23 @@ func (o *ModerationExportStatusResponse) UnmarshalJSON(data []byte) (err error) 
 
 	varModerationExportStatusResponse := _ModerationExportStatusResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varModerationExportStatusResponse)
+	err = json.Unmarshal(data, &varModerationExportStatusResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ModerationExportStatusResponse(varModerationExportStatusResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "jobStatus")
+		delete(additionalProperties, "recordCount")
+		delete(additionalProperties, "downloadUrl")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

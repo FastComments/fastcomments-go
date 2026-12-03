@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &SetCommentApprovedResponse{}
 type SetCommentApprovedResponse struct {
 	DidResetFlaggedCount *bool `json:"didResetFlaggedCount,omitempty"`
 	Status APIStatus `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SetCommentApprovedResponse SetCommentApprovedResponse
@@ -115,6 +115,11 @@ func (o SetCommentApprovedResponse) ToMap() (map[string]interface{}, error) {
 		toSerialize["didResetFlaggedCount"] = o.DidResetFlaggedCount
 	}
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -142,15 +147,21 @@ func (o *SetCommentApprovedResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varSetCommentApprovedResponse := _SetCommentApprovedResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSetCommentApprovedResponse)
+	err = json.Unmarshal(data, &varSetCommentApprovedResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SetCommentApprovedResponse(varSetCommentApprovedResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "didResetFlaggedCount")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -29,6 +29,7 @@ Name | Type | Description | Notes
 **SendProfaneToSpam** | Pointer to **bool** |  | [optional] 
 **HasFlexPricing** | Pointer to **bool** |  | [optional] 
 **HasAuditing** | Pointer to **bool** |  | [optional] 
+**HasDebranding** | Pointer to **bool** |  | [optional] 
 **FlexLastBilledAmount** | Pointer to **float64** |  | [optional] 
 **DeAnonIpAddr** | Pointer to **float64** |  | [optional] 
 **Meta** | Pointer to **map[string]string** | Construct a type with a set of properties K of type T | [optional] 
@@ -631,6 +632,31 @@ SetHasAuditing sets HasAuditing field to given value.
 `func (o *APITenant) HasHasAuditing() bool`
 
 HasHasAuditing returns a boolean if a field has been set.
+
+### GetHasDebranding
+
+`func (o *APITenant) GetHasDebranding() bool`
+
+GetHasDebranding returns the HasDebranding field if non-nil, zero value otherwise.
+
+### GetHasDebrandingOk
+
+`func (o *APITenant) GetHasDebrandingOk() (*bool, bool)`
+
+GetHasDebrandingOk returns a tuple with the HasDebranding field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHasDebranding
+
+`func (o *APITenant) SetHasDebranding(v bool)`
+
+SetHasDebranding sets HasDebranding field to given value.
+
+### HasHasDebranding
+
+`func (o *APITenant) HasHasDebranding() bool`
+
+HasHasDebranding returns a boolean if a field has been set.
 
 ### GetFlexLastBilledAmount
 

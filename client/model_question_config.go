@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -32,6 +31,7 @@ type QuestionConfig struct {
 	CreatedBy string `json:"createdBy"`
 	UsedCount float64 `json:"usedCount"`
 	LastUsed time.Time `json:"lastUsed"`
+	// One of nps, slider, star, thumbs, choice, multi, emoji, scale. Answers: nps 0-10, slider min-max, star 1-numStars, thumbs 1 (up) or 0 (down), choice = option index, multi = option indexes (values), emoji/scale = option index + 1.
 	Type string `json:"type"`
 	NumStars float64 `json:"numStars"`
 	Min float64 `json:"min"`
@@ -39,10 +39,17 @@ type QuestionConfig struct {
 	DefaultValue float64 `json:"defaultValue"`
 	LabelNegative string `json:"labelNegative"`
 	LabelPositive string `json:"labelPositive"`
+	// Option labels for choice, multi, emoji and scale questions.
 	CustomOptions []QuestionConfigCustomOptionsInner `json:"customOptions"`
 	SubQuestionIds []string `json:"subQuestionIds"`
 	AlwaysShowSubQuestions bool `json:"alwaysShowSubQuestions"`
+	// Sub-questions listed here only show when this question's answer matches. Others always show.
+	SubQuestionConditions []SubQuestionCondition `json:"subQuestionConditions,omitempty"`
+	CommentBoxCondition *QuestionCondition `json:"commentBoxCondition,omitempty"`
+	// Placeholder for the comment box when commentBoxCondition reveals it.
+	CommentBoxPrompt *string `json:"commentBoxPrompt,omitempty"`
 	ReportingOrder float64 `json:"reportingOrder"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _QuestionConfig QuestionConfig
@@ -572,6 +579,102 @@ func (o *QuestionConfig) SetAlwaysShowSubQuestions(v bool) {
 	o.AlwaysShowSubQuestions = v
 }
 
+// GetSubQuestionConditions returns the SubQuestionConditions field value if set, zero value otherwise.
+func (o *QuestionConfig) GetSubQuestionConditions() []SubQuestionCondition {
+	if o == nil || IsNil(o.SubQuestionConditions) {
+		var ret []SubQuestionCondition
+		return ret
+	}
+	return o.SubQuestionConditions
+}
+
+// GetSubQuestionConditionsOk returns a tuple with the SubQuestionConditions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *QuestionConfig) GetSubQuestionConditionsOk() ([]SubQuestionCondition, bool) {
+	if o == nil || IsNil(o.SubQuestionConditions) {
+		return nil, false
+	}
+	return o.SubQuestionConditions, true
+}
+
+// HasSubQuestionConditions returns a boolean if a field has been set.
+func (o *QuestionConfig) HasSubQuestionConditions() bool {
+	if o != nil && !IsNil(o.SubQuestionConditions) {
+		return true
+	}
+
+	return false
+}
+
+// SetSubQuestionConditions gets a reference to the given []SubQuestionCondition and assigns it to the SubQuestionConditions field.
+func (o *QuestionConfig) SetSubQuestionConditions(v []SubQuestionCondition) {
+	o.SubQuestionConditions = v
+}
+
+// GetCommentBoxCondition returns the CommentBoxCondition field value if set, zero value otherwise.
+func (o *QuestionConfig) GetCommentBoxCondition() QuestionCondition {
+	if o == nil || IsNil(o.CommentBoxCondition) {
+		var ret QuestionCondition
+		return ret
+	}
+	return *o.CommentBoxCondition
+}
+
+// GetCommentBoxConditionOk returns a tuple with the CommentBoxCondition field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *QuestionConfig) GetCommentBoxConditionOk() (*QuestionCondition, bool) {
+	if o == nil || IsNil(o.CommentBoxCondition) {
+		return nil, false
+	}
+	return o.CommentBoxCondition, true
+}
+
+// HasCommentBoxCondition returns a boolean if a field has been set.
+func (o *QuestionConfig) HasCommentBoxCondition() bool {
+	if o != nil && !IsNil(o.CommentBoxCondition) {
+		return true
+	}
+
+	return false
+}
+
+// SetCommentBoxCondition gets a reference to the given QuestionCondition and assigns it to the CommentBoxCondition field.
+func (o *QuestionConfig) SetCommentBoxCondition(v QuestionCondition) {
+	o.CommentBoxCondition = &v
+}
+
+// GetCommentBoxPrompt returns the CommentBoxPrompt field value if set, zero value otherwise.
+func (o *QuestionConfig) GetCommentBoxPrompt() string {
+	if o == nil || IsNil(o.CommentBoxPrompt) {
+		var ret string
+		return ret
+	}
+	return *o.CommentBoxPrompt
+}
+
+// GetCommentBoxPromptOk returns a tuple with the CommentBoxPrompt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *QuestionConfig) GetCommentBoxPromptOk() (*string, bool) {
+	if o == nil || IsNil(o.CommentBoxPrompt) {
+		return nil, false
+	}
+	return o.CommentBoxPrompt, true
+}
+
+// HasCommentBoxPrompt returns a boolean if a field has been set.
+func (o *QuestionConfig) HasCommentBoxPrompt() bool {
+	if o != nil && !IsNil(o.CommentBoxPrompt) {
+		return true
+	}
+
+	return false
+}
+
+// SetCommentBoxPrompt gets a reference to the given string and assigns it to the CommentBoxPrompt field.
+func (o *QuestionConfig) SetCommentBoxPrompt(v string) {
+	o.CommentBoxPrompt = &v
+}
+
 // GetReportingOrder returns the ReportingOrder field value
 func (o *QuestionConfig) GetReportingOrder() float64 {
 	if o == nil {
@@ -628,7 +731,21 @@ func (o QuestionConfig) ToMap() (map[string]interface{}, error) {
 	toSerialize["customOptions"] = o.CustomOptions
 	toSerialize["subQuestionIds"] = o.SubQuestionIds
 	toSerialize["alwaysShowSubQuestions"] = o.AlwaysShowSubQuestions
+	if !IsNil(o.SubQuestionConditions) {
+		toSerialize["subQuestionConditions"] = o.SubQuestionConditions
+	}
+	if !IsNil(o.CommentBoxCondition) {
+		toSerialize["commentBoxCondition"] = o.CommentBoxCondition
+	}
+	if !IsNil(o.CommentBoxPrompt) {
+		toSerialize["commentBoxPrompt"] = o.CommentBoxPrompt
+	}
 	toSerialize["reportingOrder"] = o.ReportingOrder
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -675,15 +792,43 @@ func (o *QuestionConfig) UnmarshalJSON(data []byte) (err error) {
 
 	varQuestionConfig := _QuestionConfig{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varQuestionConfig)
+	err = json.Unmarshal(data, &varQuestionConfig)
 
 	if err != nil {
 		return err
 	}
 
 	*o = QuestionConfig(varQuestionConfig)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "_id")
+		delete(additionalProperties, "tenantId")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "question")
+		delete(additionalProperties, "summaryLabel")
+		delete(additionalProperties, "helpText")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "createdBy")
+		delete(additionalProperties, "usedCount")
+		delete(additionalProperties, "lastUsed")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "numStars")
+		delete(additionalProperties, "min")
+		delete(additionalProperties, "max")
+		delete(additionalProperties, "defaultValue")
+		delete(additionalProperties, "labelNegative")
+		delete(additionalProperties, "labelPositive")
+		delete(additionalProperties, "customOptions")
+		delete(additionalProperties, "subQuestionIds")
+		delete(additionalProperties, "alwaysShowSubQuestions")
+		delete(additionalProperties, "subQuestionConditions")
+		delete(additionalProperties, "commentBoxCondition")
+		delete(additionalProperties, "commentBoxPrompt")
+		delete(additionalProperties, "reportingOrder")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

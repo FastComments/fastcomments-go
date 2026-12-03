@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -26,6 +25,7 @@ type APISaveCommentResponse struct {
 	User NullableUserSessionInfo `json:"user"`
 	// Construct a type with a set of properties K of type T
 	ModuleData map[string]interface{} `json:"moduleData,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _APISaveCommentResponse APISaveCommentResponse
@@ -172,6 +172,11 @@ func (o APISaveCommentResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ModuleData) {
 		toSerialize["moduleData"] = o.ModuleData
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -201,15 +206,23 @@ func (o *APISaveCommentResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varAPISaveCommentResponse := _APISaveCommentResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAPISaveCommentResponse)
+	err = json.Unmarshal(data, &varAPISaveCommentResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = APISaveCommentResponse(varAPISaveCommentResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "comment")
+		delete(additionalProperties, "user")
+		delete(additionalProperties, "moduleData")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -64,6 +63,9 @@ type FComment struct {
 	HasCode *bool `json:"hasCode,omitempty"`
 	Approved bool `json:"approved"`
 	Locale NullableString `json:"locale"`
+	DetectedLanguage NullableString `json:"detectedLanguage,omitempty"`
+	// Construct a type with a set of properties K of type T
+	Translations map[string]CommentTranslation `json:"translations,omitempty"`
 	IsDeleted *bool `json:"isDeleted,omitempty"`
 	IsDeletedUser *bool `json:"isDeletedUser,omitempty"`
 	IsBannedUser *bool `json:"isBannedUser,omitempty"`
@@ -88,6 +90,7 @@ type FComment struct {
 	AutoplayJobId *string `json:"autoplayJobId,omitempty"`
 	AutoplayDelayMS *int64 `json:"autoplayDelayMS,omitempty"`
 	FeedbackIds []string `json:"feedbackIds,omitempty"`
+	Poll NullableCommentPoll `json:"poll,omitempty"`
 	Logs []CommentLogEntry `json:"logs,omitempty"`
 	GroupIds []string `json:"groupIds,omitempty"`
 	ViewCount NullableInt64 `json:"viewCount,omitempty"`
@@ -95,6 +98,7 @@ type FComment struct {
 	EditKey *string `json:"editKey,omitempty"`
 	TosAcceptedAt *time.Time `json:"tosAcceptedAt,omitempty"`
 	BotId *string `json:"botId,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _FComment FComment
@@ -1577,6 +1581,81 @@ func (o *FComment) SetLocale(v string) {
 	o.Locale.Set(&v)
 }
 
+// GetDetectedLanguage returns the DetectedLanguage field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *FComment) GetDetectedLanguage() string {
+	if o == nil || IsNil(o.DetectedLanguage.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.DetectedLanguage.Get()
+}
+
+// GetDetectedLanguageOk returns a tuple with the DetectedLanguage field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *FComment) GetDetectedLanguageOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DetectedLanguage.Get(), o.DetectedLanguage.IsSet()
+}
+
+// HasDetectedLanguage returns a boolean if a field has been set.
+func (o *FComment) HasDetectedLanguage() bool {
+	if o != nil && o.DetectedLanguage.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDetectedLanguage gets a reference to the given NullableString and assigns it to the DetectedLanguage field.
+func (o *FComment) SetDetectedLanguage(v string) {
+	o.DetectedLanguage.Set(&v)
+}
+// SetDetectedLanguageNil sets the value for DetectedLanguage to be an explicit nil
+func (o *FComment) SetDetectedLanguageNil() {
+	o.DetectedLanguage.Set(nil)
+}
+
+// UnsetDetectedLanguage ensures that no value is present for DetectedLanguage, not even an explicit nil
+func (o *FComment) UnsetDetectedLanguage() {
+	o.DetectedLanguage.Unset()
+}
+
+// GetTranslations returns the Translations field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *FComment) GetTranslations() map[string]CommentTranslation {
+	if o == nil {
+		var ret map[string]CommentTranslation
+		return ret
+	}
+	return o.Translations
+}
+
+// GetTranslationsOk returns a tuple with the Translations field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *FComment) GetTranslationsOk() (*map[string]CommentTranslation, bool) {
+	if o == nil || IsNil(o.Translations) {
+		return nil, false
+	}
+	return &o.Translations, true
+}
+
+// HasTranslations returns a boolean if a field has been set.
+func (o *FComment) HasTranslations() bool {
+	if o != nil && !IsNil(o.Translations) {
+		return true
+	}
+
+	return false
+}
+
+// SetTranslations gets a reference to the given map[string]CommentTranslation and assigns it to the Translations field.
+func (o *FComment) SetTranslations(v map[string]CommentTranslation) {
+	o.Translations = v
+}
+
 // GetIsDeleted returns the IsDeleted field value if set, zero value otherwise.
 func (o *FComment) GetIsDeleted() bool {
 	if o == nil || IsNil(o.IsDeleted) {
@@ -2417,6 +2496,48 @@ func (o *FComment) SetFeedbackIds(v []string) {
 	o.FeedbackIds = v
 }
 
+// GetPoll returns the Poll field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *FComment) GetPoll() CommentPoll {
+	if o == nil || IsNil(o.Poll.Get()) {
+		var ret CommentPoll
+		return ret
+	}
+	return *o.Poll.Get()
+}
+
+// GetPollOk returns a tuple with the Poll field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *FComment) GetPollOk() (*CommentPoll, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Poll.Get(), o.Poll.IsSet()
+}
+
+// HasPoll returns a boolean if a field has been set.
+func (o *FComment) HasPoll() bool {
+	if o != nil && o.Poll.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPoll gets a reference to the given NullableCommentPoll and assigns it to the Poll field.
+func (o *FComment) SetPoll(v CommentPoll) {
+	o.Poll.Set(&v)
+}
+// SetPollNil sets the value for Poll to be an explicit nil
+func (o *FComment) SetPollNil() {
+	o.Poll.Set(nil)
+}
+
+// UnsetPoll ensures that no value is present for Poll, not even an explicit nil
+func (o *FComment) UnsetPoll() {
+	o.Poll.Unset()
+}
+
 // GetLogs returns the Logs field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *FComment) GetLogs() []CommentLogEntry {
 	if o == nil {
@@ -2767,6 +2888,12 @@ func (o FComment) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["approved"] = o.Approved
 	toSerialize["locale"] = o.Locale.Get()
+	if o.DetectedLanguage.IsSet() {
+		toSerialize["detectedLanguage"] = o.DetectedLanguage.Get()
+	}
+	if o.Translations != nil {
+		toSerialize["translations"] = o.Translations
+	}
 	if !IsNil(o.IsDeleted) {
 		toSerialize["isDeleted"] = o.IsDeleted
 	}
@@ -2839,6 +2966,9 @@ func (o FComment) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.FeedbackIds) {
 		toSerialize["feedbackIds"] = o.FeedbackIds
 	}
+	if o.Poll.IsSet() {
+		toSerialize["poll"] = o.Poll.Get()
+	}
 	if o.Logs != nil {
 		toSerialize["logs"] = o.Logs
 	}
@@ -2860,6 +2990,11 @@ func (o FComment) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.BotId) {
 		toSerialize["botId"] = o.BotId
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -2897,15 +3032,95 @@ func (o *FComment) UnmarshalJSON(data []byte) (err error) {
 
 	varFComment := _FComment{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varFComment)
+	err = json.Unmarshal(data, &varFComment)
 
 	if err != nil {
 		return err
 	}
 
 	*o = FComment(varFComment)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "_id")
+		delete(additionalProperties, "tenantId")
+		delete(additionalProperties, "urlId")
+		delete(additionalProperties, "urlIdRaw")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "pageTitle")
+		delete(additionalProperties, "userId")
+		delete(additionalProperties, "anonUserId")
+		delete(additionalProperties, "commenterEmail")
+		delete(additionalProperties, "commenterName")
+		delete(additionalProperties, "commenterLink")
+		delete(additionalProperties, "comment")
+		delete(additionalProperties, "commentHTML")
+		delete(additionalProperties, "parentId")
+		delete(additionalProperties, "date")
+		delete(additionalProperties, "localDateString")
+		delete(additionalProperties, "localDateHours")
+		delete(additionalProperties, "votes")
+		delete(additionalProperties, "votesUp")
+		delete(additionalProperties, "votesDown")
+		delete(additionalProperties, "expireAt")
+		delete(additionalProperties, "verified")
+		delete(additionalProperties, "verifiedDate")
+		delete(additionalProperties, "verificationId")
+		delete(additionalProperties, "notificationSentForParent")
+		delete(additionalProperties, "notificationSentForParentTenant")
+		delete(additionalProperties, "reviewed")
+		delete(additionalProperties, "imported")
+		delete(additionalProperties, "externalId")
+		delete(additionalProperties, "externalParentId")
+		delete(additionalProperties, "avatarSrc")
+		delete(additionalProperties, "isSpam")
+		delete(additionalProperties, "permNotSpam")
+		delete(additionalProperties, "aiDeterminedSpam")
+		delete(additionalProperties, "hasImages")
+		delete(additionalProperties, "pageNumber")
+		delete(additionalProperties, "pageNumberOF")
+		delete(additionalProperties, "pageNumberNF")
+		delete(additionalProperties, "hasLinks")
+		delete(additionalProperties, "hasCode")
+		delete(additionalProperties, "approved")
+		delete(additionalProperties, "locale")
+		delete(additionalProperties, "detectedLanguage")
+		delete(additionalProperties, "translations")
+		delete(additionalProperties, "isDeleted")
+		delete(additionalProperties, "isDeletedUser")
+		delete(additionalProperties, "isBannedUser")
+		delete(additionalProperties, "isByAdmin")
+		delete(additionalProperties, "isByModerator")
+		delete(additionalProperties, "isPinned")
+		delete(additionalProperties, "isLocked")
+		delete(additionalProperties, "flagCount")
+		delete(additionalProperties, "rating")
+		delete(additionalProperties, "displayLabel")
+		delete(additionalProperties, "fromProductId")
+		delete(additionalProperties, "meta")
+		delete(additionalProperties, "ipHash")
+		delete(additionalProperties, "mentions")
+		delete(additionalProperties, "hashTags")
+		delete(additionalProperties, "badges")
+		delete(additionalProperties, "domain")
+		delete(additionalProperties, "veteranBadgeProcessed")
+		delete(additionalProperties, "moderationGroupIds")
+		delete(additionalProperties, "didProcessBadges")
+		delete(additionalProperties, "fromOfflineRestore")
+		delete(additionalProperties, "autoplayJobId")
+		delete(additionalProperties, "autoplayDelayMS")
+		delete(additionalProperties, "feedbackIds")
+		delete(additionalProperties, "poll")
+		delete(additionalProperties, "logs")
+		delete(additionalProperties, "groupIds")
+		delete(additionalProperties, "viewCount")
+		delete(additionalProperties, "requiresVerification")
+		delete(additionalProperties, "editKey")
+		delete(additionalProperties, "tosAcceptedAt")
+		delete(additionalProperties, "botId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -41,6 +40,7 @@ type UserBadge struct {
 	ReceivedAt time.Time `json:"receivedAt"`
 	Order *int32 `json:"order,omitempty"`
 	UrlId NullableString `json:"urlId,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UserBadge UserBadge
@@ -689,6 +689,11 @@ func (o UserBadge) ToMap() (map[string]interface{}, error) {
 	if o.UrlId.IsSet() {
 		toSerialize["urlId"] = o.UrlId.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -727,15 +732,38 @@ func (o *UserBadge) UnmarshalJSON(data []byte) (err error) {
 
 	varUserBadge := _UserBadge{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUserBadge)
+	err = json.Unmarshal(data, &varUserBadge)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UserBadge(varUserBadge)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "_id")
+		delete(additionalProperties, "userId")
+		delete(additionalProperties, "badgeId")
+		delete(additionalProperties, "fromTenantId")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "threshold")
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "displayLabel")
+		delete(additionalProperties, "displaySrc")
+		delete(additionalProperties, "backgroundColor")
+		delete(additionalProperties, "borderColor")
+		delete(additionalProperties, "textColor")
+		delete(additionalProperties, "cssClass")
+		delete(additionalProperties, "veteranUserThresholdMillis")
+		delete(additionalProperties, "displayedOnComments")
+		delete(additionalProperties, "receivedAt")
+		delete(additionalProperties, "order")
+		delete(additionalProperties, "urlId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &GetUserManualBadgesResponse{}
 type GetUserManualBadgesResponse struct {
 	Badges []UserBadge `json:"badges"`
 	Status APIStatus `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetUserManualBadgesResponse GetUserManualBadgesResponse
@@ -106,6 +106,11 @@ func (o GetUserManualBadgesResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["badges"] = o.Badges
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *GetUserManualBadgesResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGetUserManualBadgesResponse := _GetUserManualBadgesResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetUserManualBadgesResponse)
+	err = json.Unmarshal(data, &varGetUserManualBadgesResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetUserManualBadgesResponse(varGetUserManualBadgesResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "badges")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

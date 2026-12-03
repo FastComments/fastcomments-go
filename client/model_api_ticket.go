@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -30,6 +29,7 @@ type APITicket struct {
 	CreatedAt string `json:"createdAt"`
 	State int32 `json:"state"`
 	FileCount int32 `json:"fileCount"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _APITicket APITicket
@@ -295,6 +295,11 @@ func (o APITicket) ToMap() (map[string]interface{}, error) {
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["state"] = o.State
 	toSerialize["fileCount"] = o.FileCount
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -330,15 +335,28 @@ func (o *APITicket) UnmarshalJSON(data []byte) (err error) {
 
 	varAPITicket := _APITicket{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAPITicket)
+	err = json.Unmarshal(data, &varAPITicket)
 
 	if err != nil {
 		return err
 	}
 
 	*o = APITicket(varAPITicket)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "_id")
+		delete(additionalProperties, "urlId")
+		delete(additionalProperties, "userId")
+		delete(additionalProperties, "managedByTenantId")
+		delete(additionalProperties, "assignedUserIds")
+		delete(additionalProperties, "subject")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "state")
+		delete(additionalProperties, "fileCount")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

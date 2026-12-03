@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type GetPublicPagesResponse struct {
 	NextCursor NullableString `json:"nextCursor"`
 	Pages []PublicPage `json:"pages"`
 	Status APIStatus `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetPublicPagesResponse GetPublicPagesResponse
@@ -135,6 +135,11 @@ func (o GetPublicPagesResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize["nextCursor"] = o.NextCursor.Get()
 	toSerialize["pages"] = o.Pages
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -164,15 +169,22 @@ func (o *GetPublicPagesResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGetPublicPagesResponse := _GetPublicPagesResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetPublicPagesResponse)
+	err = json.Unmarshal(data, &varGetPublicPagesResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetPublicPagesResponse(varGetPublicPagesResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "nextCursor")
+		delete(additionalProperties, "pages")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -31,6 +30,7 @@ type APIBannedUserWithMultiMatchInfo struct {
 	HasEmailWildcard bool `json:"hasEmailWildcard"`
 	BanReason *string `json:"banReason,omitempty"`
 	Matches []BannedUserMatch `json:"matches"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _APIBannedUserWithMultiMatchInfo APIBannedUserWithMultiMatchInfo
@@ -364,6 +364,11 @@ func (o APIBannedUserWithMultiMatchInfo) ToMap() (map[string]interface{}, error)
 		toSerialize["banReason"] = o.BanReason
 	}
 	toSerialize["matches"] = o.Matches
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -395,15 +400,28 @@ func (o *APIBannedUserWithMultiMatchInfo) UnmarshalJSON(data []byte) (err error)
 
 	varAPIBannedUserWithMultiMatchInfo := _APIBannedUserWithMultiMatchInfo{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAPIBannedUserWithMultiMatchInfo)
+	err = json.Unmarshal(data, &varAPIBannedUserWithMultiMatchInfo)
 
 	if err != nil {
 		return err
 	}
 
 	*o = APIBannedUserWithMultiMatchInfo(varAPIBannedUserWithMultiMatchInfo)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "_id")
+		delete(additionalProperties, "userId")
+		delete(additionalProperties, "banType")
+		delete(additionalProperties, "email")
+		delete(additionalProperties, "ipHash")
+		delete(additionalProperties, "bannedUntil")
+		delete(additionalProperties, "hasEmailWildcard")
+		delete(additionalProperties, "banReason")
+		delete(additionalProperties, "matches")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

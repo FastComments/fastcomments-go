@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ModerationAPIGetLogsResponse{}
 type ModerationAPIGetLogsResponse struct {
 	Logs []ModerationAPICommentLog `json:"logs"`
 	Status APIStatus `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ModerationAPIGetLogsResponse ModerationAPIGetLogsResponse
@@ -106,6 +106,11 @@ func (o ModerationAPIGetLogsResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["logs"] = o.Logs
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *ModerationAPIGetLogsResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varModerationAPIGetLogsResponse := _ModerationAPIGetLogsResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varModerationAPIGetLogsResponse)
+	err = json.Unmarshal(data, &varModerationAPIGetLogsResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ModerationAPIGetLogsResponse(varModerationAPIGetLogsResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "logs")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

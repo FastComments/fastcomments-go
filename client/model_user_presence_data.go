@@ -22,7 +22,10 @@ type UserPresenceData struct {
 	UrlIdWS *string `json:"urlIdWS,omitempty"`
 	UserIdWS *string `json:"userIdWS,omitempty"`
 	TenantIdWS *string `json:"tenantIdWS,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _UserPresenceData UserPresenceData
 
 // NewUserPresenceData instantiates a new UserPresenceData object
 // This constructor will assign default values to properties that have it defined,
@@ -156,7 +159,35 @@ func (o UserPresenceData) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.TenantIdWS) {
 		toSerialize["tenantIdWS"] = o.TenantIdWS
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *UserPresenceData) UnmarshalJSON(data []byte) (err error) {
+	varUserPresenceData := _UserPresenceData{}
+
+	err = json.Unmarshal(data, &varUserPresenceData)
+
+	if err != nil {
+		return err
+	}
+
+	*o = UserPresenceData(varUserPresenceData)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "urlIdWS")
+		delete(additionalProperties, "userIdWS")
+		delete(additionalProperties, "tenantIdWS")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableUserPresenceData struct {

@@ -14,6 +14,8 @@ Name | Type | Description | Notes
 **Vote** | Pointer to [**PubSubVote**](PubSubVote.md) |  | [optional] 
 **Comment** | Pointer to [**PubSubComment**](PubSubComment.md) |  | [optional] 
 **FeedPost** | Pointer to [**FeedPost**](FeedPost.md) |  | [optional] 
+**CommentId** | Pointer to **string** |  | [optional] 
+**Poll** | Pointer to [**PickCommentPollOptionsOrTotalVotesOrClosesAt**](PickCommentPollOptionsOrTotalVotesOrClosesAt.md) |  | [optional] 
 **ExtraInfo** | Pointer to [**LiveEventExtraInfo**](LiveEventExtraInfo.md) |  | [optional] 
 **Config** | Pointer to **map[string]interface{}** |  | [optional] 
 **IsClosed** | Pointer to **bool** |  | [optional] 
@@ -285,6 +287,56 @@ SetFeedPost sets FeedPost field to given value.
 `func (o *LiveEvent) HasFeedPost() bool`
 
 HasFeedPost returns a boolean if a field has been set.
+
+### GetCommentId
+
+`func (o *LiveEvent) GetCommentId() string`
+
+GetCommentId returns the CommentId field if non-nil, zero value otherwise.
+
+### GetCommentIdOk
+
+`func (o *LiveEvent) GetCommentIdOk() (*string, bool)`
+
+GetCommentIdOk returns a tuple with the CommentId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCommentId
+
+`func (o *LiveEvent) SetCommentId(v string)`
+
+SetCommentId sets CommentId field to given value.
+
+### HasCommentId
+
+`func (o *LiveEvent) HasCommentId() bool`
+
+HasCommentId returns a boolean if a field has been set.
+
+### GetPoll
+
+`func (o *LiveEvent) GetPoll() PickCommentPollOptionsOrTotalVotesOrClosesAt`
+
+GetPoll returns the Poll field if non-nil, zero value otherwise.
+
+### GetPollOk
+
+`func (o *LiveEvent) GetPollOk() (*PickCommentPollOptionsOrTotalVotesOrClosesAt, bool)`
+
+GetPollOk returns a tuple with the Poll field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPoll
+
+`func (o *LiveEvent) SetPoll(v PickCommentPollOptionsOrTotalVotesOrClosesAt)`
+
+SetPoll sets Poll field to given value.
+
+### HasPoll
+
+`func (o *LiveEvent) HasPoll() bool`
+
+HasPoll returns a boolean if a field has been set.
 
 ### GetExtraInfo
 

@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type GetTicketResponse struct {
 	Status APIStatus `json:"status"`
 	Ticket APITicketDetail `json:"ticket"`
 	AvailableStates []float64 `json:"availableStates"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetTicketResponse GetTicketResponse
@@ -133,6 +133,11 @@ func (o GetTicketResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize["status"] = o.Status
 	toSerialize["ticket"] = o.Ticket
 	toSerialize["availableStates"] = o.AvailableStates
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -162,15 +167,22 @@ func (o *GetTicketResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGetTicketResponse := _GetTicketResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetTicketResponse)
+	err = json.Unmarshal(data, &varGetTicketResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetTicketResponse(varGetTicketResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "ticket")
+		delete(additionalProperties, "availableStates")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

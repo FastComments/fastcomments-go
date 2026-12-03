@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -22,6 +21,7 @@ var _ MappedNullable = &BulkPreBanParams{}
 // BulkPreBanParams struct for BulkPreBanParams
 type BulkPreBanParams struct {
 	CommentIds []string `json:"commentIds"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BulkPreBanParams BulkPreBanParams
@@ -79,6 +79,11 @@ func (o BulkPreBanParams) MarshalJSON() ([]byte, error) {
 func (o BulkPreBanParams) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["commentIds"] = o.CommentIds
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *BulkPreBanParams) UnmarshalJSON(data []byte) (err error) {
 
 	varBulkPreBanParams := _BulkPreBanParams{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBulkPreBanParams)
+	err = json.Unmarshal(data, &varBulkPreBanParams)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BulkPreBanParams(varBulkPreBanParams)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "commentIds")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

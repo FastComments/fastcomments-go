@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -31,6 +30,7 @@ type APIPage struct {
 	Url *string `json:"url,omitempty"`
 	UrlId string `json:"urlId"`
 	Id string `json:"id"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _APIPage APIPage
@@ -323,6 +323,11 @@ func (o APIPage) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["urlId"] = o.UrlId
 	toSerialize["id"] = o.Id
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -355,15 +360,28 @@ func (o *APIPage) UnmarshalJSON(data []byte) (err error) {
 
 	varAPIPage := _APIPage{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAPIPage)
+	err = json.Unmarshal(data, &varAPIPage)
 
 	if err != nil {
 		return err
 	}
 
 	*o = APIPage(varAPIPage)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "isClosed")
+		delete(additionalProperties, "accessibleByGroupIds")
+		delete(additionalProperties, "rootCommentCount")
+		delete(additionalProperties, "commentCount")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "title")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "urlId")
+		delete(additionalProperties, "id")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

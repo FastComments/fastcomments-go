@@ -24,7 +24,10 @@ type UpdateAPIPageData struct {
 	Title *string `json:"title,omitempty"`
 	Url *string `json:"url,omitempty"`
 	UrlId *string `json:"urlId,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _UpdateAPIPageData UpdateAPIPageData
 
 // NewUpdateAPIPageData instantiates a new UpdateAPIPageData object
 // This constructor will assign default values to properties that have it defined,
@@ -228,7 +231,37 @@ func (o UpdateAPIPageData) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.UrlId) {
 		toSerialize["urlId"] = o.UrlId
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *UpdateAPIPageData) UnmarshalJSON(data []byte) (err error) {
+	varUpdateAPIPageData := _UpdateAPIPageData{}
+
+	err = json.Unmarshal(data, &varUpdateAPIPageData)
+
+	if err != nil {
+		return err
+	}
+
+	*o = UpdateAPIPageData(varUpdateAPIPageData)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "isClosed")
+		delete(additionalProperties, "accessibleByGroupIds")
+		delete(additionalProperties, "title")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "urlId")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableUpdateAPIPageData struct {

@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -82,6 +81,7 @@ type User struct {
 	SocialLinks []string `json:"socialLinks,omitempty"`
 	HasTwoFactor *bool `json:"hasTwoFactor,omitempty"`
 	IsEmailSuppressed *bool `json:"isEmailSuppressed,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _User User
@@ -2186,6 +2186,11 @@ func (o User) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.IsEmailSuppressed) {
 		toSerialize["isEmailSuppressed"] = o.IsEmailSuppressed
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -2221,15 +2226,79 @@ func (o *User) UnmarshalJSON(data []byte) (err error) {
 
 	varUser := _User{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUser)
+	err = json.Unmarshal(data, &varUser)
 
 	if err != nil {
 		return err
 	}
 
 	*o = User(varUser)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "_id")
+		delete(additionalProperties, "tenantId")
+		delete(additionalProperties, "username")
+		delete(additionalProperties, "displayName")
+		delete(additionalProperties, "websiteUrl")
+		delete(additionalProperties, "email")
+		delete(additionalProperties, "pendingEmail")
+		delete(additionalProperties, "backupEmail")
+		delete(additionalProperties, "pendingBackupEmail")
+		delete(additionalProperties, "signUpDate")
+		delete(additionalProperties, "createdFromUrlId")
+		delete(additionalProperties, "createdFromTenantId")
+		delete(additionalProperties, "createdFromIpHashed")
+		delete(additionalProperties, "verified")
+		delete(additionalProperties, "loginId")
+		delete(additionalProperties, "loginIdDate")
+		delete(additionalProperties, "loginCount")
+		delete(additionalProperties, "optedInNotifications")
+		delete(additionalProperties, "optedInTenantNotifications")
+		delete(additionalProperties, "hideAccountCode")
+		delete(additionalProperties, "avatarSrc")
+		delete(additionalProperties, "isFastCommentsHelpRequestAdmin")
+		delete(additionalProperties, "isHelpRequestAdmin")
+		delete(additionalProperties, "isAccountOwner")
+		delete(additionalProperties, "isAdminAdmin")
+		delete(additionalProperties, "isBillingAdmin")
+		delete(additionalProperties, "isAnalyticsAdmin")
+		delete(additionalProperties, "isCustomizationAdmin")
+		delete(additionalProperties, "isManageDataAdmin")
+		delete(additionalProperties, "isCommentModeratorAdmin")
+		delete(additionalProperties, "isAPIAdmin")
+		delete(additionalProperties, "isSiteAdmin")
+		delete(additionalProperties, "moderatorIds")
+		delete(additionalProperties, "isImpersonator")
+		delete(additionalProperties, "isCouponManager")
+		delete(additionalProperties, "locale")
+		delete(additionalProperties, "digestEmailFrequency")
+		delete(additionalProperties, "notificationFrequency")
+		delete(additionalProperties, "adminNotificationFrequency")
+		delete(additionalProperties, "agentApprovalNotificationFrequency")
+		delete(additionalProperties, "lastTenantNotificationSentDate")
+		delete(additionalProperties, "lastReplyNotificationSentDate")
+		delete(additionalProperties, "ignoredAddToMySiteMessages")
+		delete(additionalProperties, "lastLoginDate")
+		delete(additionalProperties, "displayLabel")
+		delete(additionalProperties, "isProfileActivityPrivate")
+		delete(additionalProperties, "isProfileCommentsPrivate")
+		delete(additionalProperties, "isProfileDMDisabled")
+		delete(additionalProperties, "profileCommentApprovalMode")
+		delete(additionalProperties, "karma")
+		delete(additionalProperties, "passwordHash")
+		delete(additionalProperties, "averageTicketAckTimeMS")
+		delete(additionalProperties, "hasBlockedUsers")
+		delete(additionalProperties, "bio")
+		delete(additionalProperties, "headerBackgroundSrc")
+		delete(additionalProperties, "countryCode")
+		delete(additionalProperties, "countryFlag")
+		delete(additionalProperties, "socialLinks")
+		delete(additionalProperties, "hasTwoFactor")
+		delete(additionalProperties, "isEmailSuppressed")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

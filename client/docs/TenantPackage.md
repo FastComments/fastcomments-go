@@ -9,8 +9,11 @@ Name | Type | Description | Notes
 **TenantId** | **string** |  | 
 **CreatedAt** | **time.Time** |  | 
 **TemplateId** | Pointer to **string** |  | [optional] 
-**MonthlyCostUSD** | **NullableFloat64** |  | 
+**MonthlyCostUSD** | **NullableFloat64** | Always the USD list price, also on regionally priced tenants (commissions and plan comparisons read it). | 
 **YearlyCostUSD** | **NullableFloat64** |  | 
+**PricingCurrency** | Pointer to **string** | Regional prices the tenant is charged, when pricingCurrency is set; the Stripe plan ids below are then in that currency. | [optional] 
+**MonthlyCostLocal** | Pointer to **NullableFloat64** |  | [optional] 
+**YearlyCostLocal** | Pointer to **NullableFloat64** |  | [optional] 
 **MonthlyStripePlanId** | **NullableString** |  | 
 **YearlyStripePlanId** | **NullableString** |  | 
 **MaxMonthlyPageLoads** | **float64** |  | 
@@ -60,6 +63,7 @@ Name | Type | Description | Notes
 **FlexSSOAdminUnit** | Pointer to **float64** |  | [optional] 
 **FlexSSOModeratorCostCents** | Pointer to **float64** |  | [optional] 
 **FlexSSOModeratorUnit** | Pointer to **float64** |  | [optional] 
+**FlexFreeModerators** | Pointer to **float64** |  | [optional] 
 **IsSSOBillingMonthlyActiveUsers** | Pointer to **bool** |  | [optional] 
 **HasAIAgents** | Pointer to **bool** |  | [optional] 
 **MaxAIAgents** | Pointer to **float64** |  | [optional] 
@@ -250,6 +254,101 @@ SetYearlyCostUSD sets YearlyCostUSD field to given value.
 `func (o *TenantPackage) UnsetYearlyCostUSD()`
 
 UnsetYearlyCostUSD ensures that no value is present for YearlyCostUSD, not even an explicit nil
+### GetPricingCurrency
+
+`func (o *TenantPackage) GetPricingCurrency() string`
+
+GetPricingCurrency returns the PricingCurrency field if non-nil, zero value otherwise.
+
+### GetPricingCurrencyOk
+
+`func (o *TenantPackage) GetPricingCurrencyOk() (*string, bool)`
+
+GetPricingCurrencyOk returns a tuple with the PricingCurrency field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPricingCurrency
+
+`func (o *TenantPackage) SetPricingCurrency(v string)`
+
+SetPricingCurrency sets PricingCurrency field to given value.
+
+### HasPricingCurrency
+
+`func (o *TenantPackage) HasPricingCurrency() bool`
+
+HasPricingCurrency returns a boolean if a field has been set.
+
+### GetMonthlyCostLocal
+
+`func (o *TenantPackage) GetMonthlyCostLocal() float64`
+
+GetMonthlyCostLocal returns the MonthlyCostLocal field if non-nil, zero value otherwise.
+
+### GetMonthlyCostLocalOk
+
+`func (o *TenantPackage) GetMonthlyCostLocalOk() (*float64, bool)`
+
+GetMonthlyCostLocalOk returns a tuple with the MonthlyCostLocal field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMonthlyCostLocal
+
+`func (o *TenantPackage) SetMonthlyCostLocal(v float64)`
+
+SetMonthlyCostLocal sets MonthlyCostLocal field to given value.
+
+### HasMonthlyCostLocal
+
+`func (o *TenantPackage) HasMonthlyCostLocal() bool`
+
+HasMonthlyCostLocal returns a boolean if a field has been set.
+
+### SetMonthlyCostLocalNil
+
+`func (o *TenantPackage) SetMonthlyCostLocalNil(b bool)`
+
+ SetMonthlyCostLocalNil sets the value for MonthlyCostLocal to be an explicit nil
+
+### UnsetMonthlyCostLocal
+`func (o *TenantPackage) UnsetMonthlyCostLocal()`
+
+UnsetMonthlyCostLocal ensures that no value is present for MonthlyCostLocal, not even an explicit nil
+### GetYearlyCostLocal
+
+`func (o *TenantPackage) GetYearlyCostLocal() float64`
+
+GetYearlyCostLocal returns the YearlyCostLocal field if non-nil, zero value otherwise.
+
+### GetYearlyCostLocalOk
+
+`func (o *TenantPackage) GetYearlyCostLocalOk() (*float64, bool)`
+
+GetYearlyCostLocalOk returns a tuple with the YearlyCostLocal field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetYearlyCostLocal
+
+`func (o *TenantPackage) SetYearlyCostLocal(v float64)`
+
+SetYearlyCostLocal sets YearlyCostLocal field to given value.
+
+### HasYearlyCostLocal
+
+`func (o *TenantPackage) HasYearlyCostLocal() bool`
+
+HasYearlyCostLocal returns a boolean if a field has been set.
+
+### SetYearlyCostLocalNil
+
+`func (o *TenantPackage) SetYearlyCostLocalNil(b bool)`
+
+ SetYearlyCostLocalNil sets the value for YearlyCostLocal to be an explicit nil
+
+### UnsetYearlyCostLocal
+`func (o *TenantPackage) UnsetYearlyCostLocal()`
+
+UnsetYearlyCostLocal ensures that no value is present for YearlyCostLocal, not even an explicit nil
 ### GetMonthlyStripePlanId
 
 `func (o *TenantPackage) GetMonthlyStripePlanId() string`
@@ -1389,6 +1488,31 @@ SetFlexSSOModeratorUnit sets FlexSSOModeratorUnit field to given value.
 `func (o *TenantPackage) HasFlexSSOModeratorUnit() bool`
 
 HasFlexSSOModeratorUnit returns a boolean if a field has been set.
+
+### GetFlexFreeModerators
+
+`func (o *TenantPackage) GetFlexFreeModerators() float64`
+
+GetFlexFreeModerators returns the FlexFreeModerators field if non-nil, zero value otherwise.
+
+### GetFlexFreeModeratorsOk
+
+`func (o *TenantPackage) GetFlexFreeModeratorsOk() (*float64, bool)`
+
+GetFlexFreeModeratorsOk returns a tuple with the FlexFreeModerators field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFlexFreeModerators
+
+`func (o *TenantPackage) SetFlexFreeModerators(v float64)`
+
+SetFlexFreeModerators sets FlexFreeModerators field to given value.
+
+### HasFlexFreeModerators
+
+`func (o *TenantPackage) HasFlexFreeModerators() bool`
+
+HasFlexFreeModerators returns a boolean if a field has been set.
 
 ### GetIsSSOBillingMonthlyActiveUsers
 

@@ -21,7 +21,10 @@ var _ MappedNullable = &AggregationItem{}
 type AggregationItem struct {
 	// Construct a type with a set of properties K of type T
 	Groups *map[string]string `json:"groups,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _AggregationItem AggregationItem
 
 // NewAggregationItem instantiates a new AggregationItem object
 // This constructor will assign default values to properties that have it defined,
@@ -85,7 +88,33 @@ func (o AggregationItem) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Groups) {
 		toSerialize["groups"] = o.Groups
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *AggregationItem) UnmarshalJSON(data []byte) (err error) {
+	varAggregationItem := _AggregationItem{}
+
+	err = json.Unmarshal(data, &varAggregationItem)
+
+	if err != nil {
+		return err
+	}
+
+	*o = AggregationItem(varAggregationItem)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "groups")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableAggregationItem struct {

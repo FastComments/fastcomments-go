@@ -26,7 +26,10 @@ type AggregationValue struct {
 	DistinctCount *int64 `json:"distinctCount,omitempty"`
 	// Construct a type with a set of properties K of type T
 	DistinctCounts *map[string]float64 `json:"distinctCounts,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _AggregationValue AggregationValue
 
 // NewAggregationValue instantiates a new AggregationValue object
 // This constructor will assign default values to properties that have it defined,
@@ -230,7 +233,37 @@ func (o AggregationValue) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DistinctCounts) {
 		toSerialize["distinctCounts"] = o.DistinctCounts
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *AggregationValue) UnmarshalJSON(data []byte) (err error) {
+	varAggregationValue := _AggregationValue{}
+
+	err = json.Unmarshal(data, &varAggregationValue)
+
+	if err != nil {
+		return err
+	}
+
+	*o = AggregationValue(varAggregationValue)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "groups")
+		delete(additionalProperties, "stringValue")
+		delete(additionalProperties, "numericValue")
+		delete(additionalProperties, "distinctCount")
+		delete(additionalProperties, "distinctCounts")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableAggregationValue struct {

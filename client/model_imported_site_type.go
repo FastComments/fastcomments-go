@@ -22,12 +22,14 @@ type ImportedSiteType int32
 const (
 	IMPORTEDSITETYPE__0 ImportedSiteType = 0
 	IMPORTEDSITETYPE__1 ImportedSiteType = 1
+	IMPORTEDSITETYPE__2 ImportedSiteType = 2
 )
 
 // All allowed values of ImportedSiteType enum
 var AllowedImportedSiteTypeEnumValues = []ImportedSiteType{
 	0,
 	1,
+	2,
 }
 
 func (v *ImportedSiteType) UnmarshalJSON(src []byte) error {

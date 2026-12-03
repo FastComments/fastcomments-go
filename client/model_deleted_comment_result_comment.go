@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type DeletedCommentResultComment struct {
 	CommentHTML string `json:"commentHTML"`
 	CommenterName string `json:"commenterName"`
 	UserId NullableString `json:"userId,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _DeletedCommentResultComment DeletedCommentResultComment
@@ -188,6 +188,11 @@ func (o DeletedCommentResultComment) ToMap() (map[string]interface{}, error) {
 	if o.UserId.IsSet() {
 		toSerialize["userId"] = o.UserId.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -216,15 +221,23 @@ func (o *DeletedCommentResultComment) UnmarshalJSON(data []byte) (err error) {
 
 	varDeletedCommentResultComment := _DeletedCommentResultComment{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varDeletedCommentResultComment)
+	err = json.Unmarshal(data, &varDeletedCommentResultComment)
 
 	if err != nil {
 		return err
 	}
 
 	*o = DeletedCommentResultComment(varDeletedCommentResultComment)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "isDeleted")
+		delete(additionalProperties, "commentHTML")
+		delete(additionalProperties, "commenterName")
+		delete(additionalProperties, "userId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

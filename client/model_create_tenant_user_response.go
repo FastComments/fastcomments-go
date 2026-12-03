@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &CreateTenantUserResponse{}
 type CreateTenantUserResponse struct {
 	Status APIStatus `json:"status"`
 	TenantUser User `json:"tenantUser"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateTenantUserResponse CreateTenantUserResponse
@@ -106,6 +106,11 @@ func (o CreateTenantUserResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["status"] = o.Status
 	toSerialize["tenantUser"] = o.TenantUser
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *CreateTenantUserResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varCreateTenantUserResponse := _CreateTenantUserResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateTenantUserResponse)
+	err = json.Unmarshal(data, &varCreateTenantUserResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateTenantUserResponse(varCreateTenantUserResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "tenantUser")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

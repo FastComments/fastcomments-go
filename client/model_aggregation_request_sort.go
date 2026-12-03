@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &AggregationRequestSort{}
 type AggregationRequestSort struct {
 	Dir string `json:"dir"`
 	Field string `json:"field"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AggregationRequestSort AggregationRequestSort
@@ -106,6 +106,11 @@ func (o AggregationRequestSort) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["dir"] = o.Dir
 	toSerialize["field"] = o.Field
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *AggregationRequestSort) UnmarshalJSON(data []byte) (err error) {
 
 	varAggregationRequestSort := _AggregationRequestSort{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAggregationRequestSort)
+	err = json.Unmarshal(data, &varAggregationRequestSort)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AggregationRequestSort(varAggregationRequestSort)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "dir")
+		delete(additionalProperties, "field")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

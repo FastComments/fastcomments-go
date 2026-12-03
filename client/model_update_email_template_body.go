@@ -27,7 +27,10 @@ type UpdateEmailTemplateBody struct {
 	TranslationOverridesByLocale *map[string]map[string]string `json:"translationOverridesByLocale,omitempty"`
 	// Construct a type with a set of properties K of type T
 	TestData map[string]interface{} `json:"testData,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _UpdateEmailTemplateBody UpdateEmailTemplateBody
 
 // NewUpdateEmailTemplateBody instantiates a new UpdateEmailTemplateBody object
 // This constructor will assign default values to properties that have it defined,
@@ -266,7 +269,38 @@ func (o UpdateEmailTemplateBody) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.TestData) {
 		toSerialize["testData"] = o.TestData
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *UpdateEmailTemplateBody) UnmarshalJSON(data []byte) (err error) {
+	varUpdateEmailTemplateBody := _UpdateEmailTemplateBody{}
+
+	err = json.Unmarshal(data, &varUpdateEmailTemplateBody)
+
+	if err != nil {
+		return err
+	}
+
+	*o = UpdateEmailTemplateBody(varUpdateEmailTemplateBody)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "emailTemplateId")
+		delete(additionalProperties, "displayName")
+		delete(additionalProperties, "ejs")
+		delete(additionalProperties, "domain")
+		delete(additionalProperties, "translationOverridesByLocale")
+		delete(additionalProperties, "testData")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableUpdateEmailTemplateBody struct {

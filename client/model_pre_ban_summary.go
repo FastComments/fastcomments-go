@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type PreBanSummary struct {
 	Status APIStatus `json:"status"`
 	Usernames []string `json:"usernames"`
 	Count float64 `json:"count"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _PreBanSummary PreBanSummary
@@ -133,6 +133,11 @@ func (o PreBanSummary) ToMap() (map[string]interface{}, error) {
 	toSerialize["status"] = o.Status
 	toSerialize["usernames"] = o.Usernames
 	toSerialize["count"] = o.Count
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -162,15 +167,22 @@ func (o *PreBanSummary) UnmarshalJSON(data []byte) (err error) {
 
 	varPreBanSummary := _PreBanSummary{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varPreBanSummary)
+	err = json.Unmarshal(data, &varPreBanSummary)
 
 	if err != nil {
 		return err
 	}
 
 	*o = PreBanSummary(varPreBanSummary)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "usernames")
+		delete(additionalProperties, "count")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

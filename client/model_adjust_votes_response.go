@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &AdjustVotesResponse{}
 type AdjustVotesResponse struct {
 	Status string `json:"status"`
 	NewCommentVotes int32 `json:"newCommentVotes"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AdjustVotesResponse AdjustVotesResponse
@@ -106,6 +106,11 @@ func (o AdjustVotesResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["status"] = o.Status
 	toSerialize["newCommentVotes"] = o.NewCommentVotes
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *AdjustVotesResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varAdjustVotesResponse := _AdjustVotesResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAdjustVotesResponse)
+	err = json.Unmarshal(data, &varAdjustVotesResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AdjustVotesResponse(varAdjustVotesResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "newCommentVotes")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

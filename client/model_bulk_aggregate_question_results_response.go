@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type BulkAggregateQuestionResultsResponse struct {
 	Status APIStatus `json:"status"`
 	// Construct a type with a set of properties K of type T
 	Data map[string]QuestionResultAggregationOverall `json:"data"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BulkAggregateQuestionResultsResponse BulkAggregateQuestionResultsResponse
@@ -107,6 +107,11 @@ func (o BulkAggregateQuestionResultsResponse) ToMap() (map[string]interface{}, e
 	toSerialize := map[string]interface{}{}
 	toSerialize["status"] = o.Status
 	toSerialize["data"] = o.Data
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *BulkAggregateQuestionResultsResponse) UnmarshalJSON(data []byte) (err e
 
 	varBulkAggregateQuestionResultsResponse := _BulkAggregateQuestionResultsResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBulkAggregateQuestionResultsResponse)
+	err = json.Unmarshal(data, &varBulkAggregateQuestionResultsResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BulkAggregateQuestionResultsResponse(varBulkAggregateQuestionResultsResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

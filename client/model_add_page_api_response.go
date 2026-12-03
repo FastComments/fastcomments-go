@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type AddPageAPIResponse struct {
 	Code *string `json:"code,omitempty"`
 	Page *APIPage `json:"page,omitempty"`
 	Status string `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AddPageAPIResponse AddPageAPIResponse
@@ -187,6 +187,11 @@ func (o AddPageAPIResponse) ToMap() (map[string]interface{}, error) {
 		toSerialize["page"] = o.Page
 	}
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -214,15 +219,23 @@ func (o *AddPageAPIResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varAddPageAPIResponse := _AddPageAPIResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAddPageAPIResponse)
+	err = json.Unmarshal(data, &varAddPageAPIResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AddPageAPIResponse(varAddPageAPIResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "reason")
+		delete(additionalProperties, "code")
+		delete(additionalProperties, "page")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

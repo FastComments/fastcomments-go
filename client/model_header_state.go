@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -27,6 +26,7 @@ type HeaderState struct {
 	UserIdWS string `json:"userIdWS"`
 	NotificationCounts []NotificationAndCount `json:"notificationCounts"`
 	AccountNotifications []HeaderAccountNotification `json:"accountNotifications"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _HeaderState HeaderState
@@ -214,6 +214,11 @@ func (o HeaderState) ToMap() (map[string]interface{}, error) {
 	toSerialize["userIdWS"] = o.UserIdWS
 	toSerialize["notificationCounts"] = o.NotificationCounts
 	toSerialize["accountNotifications"] = o.AccountNotifications
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -246,15 +251,25 @@ func (o *HeaderState) UnmarshalJSON(data []byte) (err error) {
 
 	varHeaderState := _HeaderState{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varHeaderState)
+	err = json.Unmarshal(data, &varHeaderState)
 
 	if err != nil {
 		return err
 	}
 
 	*o = HeaderState(varHeaderState)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "NotificationType")
+		delete(additionalProperties, "userId")
+		delete(additionalProperties, "userIdWS")
+		delete(additionalProperties, "notificationCounts")
+		delete(additionalProperties, "accountNotifications")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

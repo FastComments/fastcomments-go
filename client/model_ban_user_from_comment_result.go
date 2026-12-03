@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type BanUserFromCommentResult struct {
 	Changelog *APIBanUserChangeLog `json:"changelog,omitempty"`
 	Code *string `json:"code,omitempty"`
 	Reason *string `json:"reason,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BanUserFromCommentResult BanUserFromCommentResult
@@ -187,6 +187,11 @@ func (o BanUserFromCommentResult) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Reason) {
 		toSerialize["reason"] = o.Reason
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -214,15 +219,23 @@ func (o *BanUserFromCommentResult) UnmarshalJSON(data []byte) (err error) {
 
 	varBanUserFromCommentResult := _BanUserFromCommentResult{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBanUserFromCommentResult)
+	err = json.Unmarshal(data, &varBanUserFromCommentResult)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BanUserFromCommentResult(varBanUserFromCommentResult)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "changelog")
+		delete(additionalProperties, "code")
+		delete(additionalProperties, "reason")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -22,6 +22,7 @@ type UpdateQuestionConfigBody struct {
 	Name *string `json:"name,omitempty"`
 	Question *string `json:"question,omitempty"`
 	HelpText *string `json:"helpText,omitempty"`
+	// One of nps, slider, star, thumbs, choice, multi, emoji, scale.
 	Type *string `json:"type,omitempty"`
 	NumStars *float64 `json:"numStars,omitempty"`
 	Min *float64 `json:"min,omitempty"`
@@ -32,6 +33,9 @@ type UpdateQuestionConfigBody struct {
 	CustomOptions []QuestionConfigCustomOptionsInner `json:"customOptions,omitempty"`
 	SubQuestionIds []string `json:"subQuestionIds,omitempty"`
 	AlwaysShowSubQuestions *bool `json:"alwaysShowSubQuestions,omitempty"`
+	SubQuestionConditions []SubQuestionCondition `json:"subQuestionConditions,omitempty"`
+	CommentBoxCondition *QuestionCondition `json:"commentBoxCondition,omitempty"`
+	CommentBoxPrompt *string `json:"commentBoxPrompt,omitempty"`
 	ReportingOrder *float64 `json:"reportingOrder,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -471,6 +475,102 @@ func (o *UpdateQuestionConfigBody) SetAlwaysShowSubQuestions(v bool) {
 	o.AlwaysShowSubQuestions = &v
 }
 
+// GetSubQuestionConditions returns the SubQuestionConditions field value if set, zero value otherwise.
+func (o *UpdateQuestionConfigBody) GetSubQuestionConditions() []SubQuestionCondition {
+	if o == nil || IsNil(o.SubQuestionConditions) {
+		var ret []SubQuestionCondition
+		return ret
+	}
+	return o.SubQuestionConditions
+}
+
+// GetSubQuestionConditionsOk returns a tuple with the SubQuestionConditions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateQuestionConfigBody) GetSubQuestionConditionsOk() ([]SubQuestionCondition, bool) {
+	if o == nil || IsNil(o.SubQuestionConditions) {
+		return nil, false
+	}
+	return o.SubQuestionConditions, true
+}
+
+// HasSubQuestionConditions returns a boolean if a field has been set.
+func (o *UpdateQuestionConfigBody) HasSubQuestionConditions() bool {
+	if o != nil && !IsNil(o.SubQuestionConditions) {
+		return true
+	}
+
+	return false
+}
+
+// SetSubQuestionConditions gets a reference to the given []SubQuestionCondition and assigns it to the SubQuestionConditions field.
+func (o *UpdateQuestionConfigBody) SetSubQuestionConditions(v []SubQuestionCondition) {
+	o.SubQuestionConditions = v
+}
+
+// GetCommentBoxCondition returns the CommentBoxCondition field value if set, zero value otherwise.
+func (o *UpdateQuestionConfigBody) GetCommentBoxCondition() QuestionCondition {
+	if o == nil || IsNil(o.CommentBoxCondition) {
+		var ret QuestionCondition
+		return ret
+	}
+	return *o.CommentBoxCondition
+}
+
+// GetCommentBoxConditionOk returns a tuple with the CommentBoxCondition field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateQuestionConfigBody) GetCommentBoxConditionOk() (*QuestionCondition, bool) {
+	if o == nil || IsNil(o.CommentBoxCondition) {
+		return nil, false
+	}
+	return o.CommentBoxCondition, true
+}
+
+// HasCommentBoxCondition returns a boolean if a field has been set.
+func (o *UpdateQuestionConfigBody) HasCommentBoxCondition() bool {
+	if o != nil && !IsNil(o.CommentBoxCondition) {
+		return true
+	}
+
+	return false
+}
+
+// SetCommentBoxCondition gets a reference to the given QuestionCondition and assigns it to the CommentBoxCondition field.
+func (o *UpdateQuestionConfigBody) SetCommentBoxCondition(v QuestionCondition) {
+	o.CommentBoxCondition = &v
+}
+
+// GetCommentBoxPrompt returns the CommentBoxPrompt field value if set, zero value otherwise.
+func (o *UpdateQuestionConfigBody) GetCommentBoxPrompt() string {
+	if o == nil || IsNil(o.CommentBoxPrompt) {
+		var ret string
+		return ret
+	}
+	return *o.CommentBoxPrompt
+}
+
+// GetCommentBoxPromptOk returns a tuple with the CommentBoxPrompt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateQuestionConfigBody) GetCommentBoxPromptOk() (*string, bool) {
+	if o == nil || IsNil(o.CommentBoxPrompt) {
+		return nil, false
+	}
+	return o.CommentBoxPrompt, true
+}
+
+// HasCommentBoxPrompt returns a boolean if a field has been set.
+func (o *UpdateQuestionConfigBody) HasCommentBoxPrompt() bool {
+	if o != nil && !IsNil(o.CommentBoxPrompt) {
+		return true
+	}
+
+	return false
+}
+
+// SetCommentBoxPrompt gets a reference to the given string and assigns it to the CommentBoxPrompt field.
+func (o *UpdateQuestionConfigBody) SetCommentBoxPrompt(v string) {
+	o.CommentBoxPrompt = &v
+}
+
 // GetReportingOrder returns the ReportingOrder field value if set, zero value otherwise.
 func (o *UpdateQuestionConfigBody) GetReportingOrder() float64 {
 	if o == nil || IsNil(o.ReportingOrder) {
@@ -552,6 +652,15 @@ func (o UpdateQuestionConfigBody) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AlwaysShowSubQuestions) {
 		toSerialize["alwaysShowSubQuestions"] = o.AlwaysShowSubQuestions
 	}
+	if !IsNil(o.SubQuestionConditions) {
+		toSerialize["subQuestionConditions"] = o.SubQuestionConditions
+	}
+	if !IsNil(o.CommentBoxCondition) {
+		toSerialize["commentBoxCondition"] = o.CommentBoxCondition
+	}
+	if !IsNil(o.CommentBoxPrompt) {
+		toSerialize["commentBoxPrompt"] = o.CommentBoxPrompt
+	}
 	if !IsNil(o.ReportingOrder) {
 		toSerialize["reportingOrder"] = o.ReportingOrder
 	}
@@ -590,6 +699,9 @@ func (o *UpdateQuestionConfigBody) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "customOptions")
 		delete(additionalProperties, "subQuestionIds")
 		delete(additionalProperties, "alwaysShowSubQuestions")
+		delete(additionalProperties, "subQuestionConditions")
+		delete(additionalProperties, "commentBoxCondition")
+		delete(additionalProperties, "commentBoxPrompt")
 		delete(additionalProperties, "reportingOrder")
 		o.AdditionalProperties = additionalProperties
 	}

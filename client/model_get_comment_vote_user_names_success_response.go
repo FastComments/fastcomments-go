@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type GetCommentVoteUserNamesSuccessResponse struct {
 	Status APIStatus `json:"status"`
 	VoteUserNames []string `json:"voteUserNames"`
 	HasMore bool `json:"hasMore"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetCommentVoteUserNamesSuccessResponse GetCommentVoteUserNamesSuccessResponse
@@ -133,6 +133,11 @@ func (o GetCommentVoteUserNamesSuccessResponse) ToMap() (map[string]interface{},
 	toSerialize["status"] = o.Status
 	toSerialize["voteUserNames"] = o.VoteUserNames
 	toSerialize["hasMore"] = o.HasMore
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -162,15 +167,22 @@ func (o *GetCommentVoteUserNamesSuccessResponse) UnmarshalJSON(data []byte) (err
 
 	varGetCommentVoteUserNamesSuccessResponse := _GetCommentVoteUserNamesSuccessResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetCommentVoteUserNamesSuccessResponse)
+	err = json.Unmarshal(data, &varGetCommentVoteUserNamesSuccessResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetCommentVoteUserNamesSuccessResponse(varGetCommentVoteUserNamesSuccessResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "voteUserNames")
+		delete(additionalProperties, "hasMore")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

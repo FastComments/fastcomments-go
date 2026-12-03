@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &APIGetUserBadgeProgressResponse{}
 type APIGetUserBadgeProgressResponse struct {
 	Status APIStatus `json:"status"`
 	UserBadgeProgress UserBadgeProgress `json:"userBadgeProgress"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _APIGetUserBadgeProgressResponse APIGetUserBadgeProgressResponse
@@ -106,6 +106,11 @@ func (o APIGetUserBadgeProgressResponse) ToMap() (map[string]interface{}, error)
 	toSerialize := map[string]interface{}{}
 	toSerialize["status"] = o.Status
 	toSerialize["userBadgeProgress"] = o.UserBadgeProgress
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *APIGetUserBadgeProgressResponse) UnmarshalJSON(data []byte) (err error)
 
 	varAPIGetUserBadgeProgressResponse := _APIGetUserBadgeProgressResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAPIGetUserBadgeProgressResponse)
+	err = json.Unmarshal(data, &varAPIGetUserBadgeProgressResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = APIGetUserBadgeProgressResponse(varAPIGetUserBadgeProgressResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "userBadgeProgress")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

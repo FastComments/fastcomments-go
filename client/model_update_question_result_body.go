@@ -23,6 +23,8 @@ type UpdateQuestionResultBody struct {
 	AnonUserId *string `json:"anonUserId,omitempty"`
 	UserId *string `json:"userId,omitempty"`
 	Value *float64 `json:"value,omitempty"`
+	// Selected option indexes for multi-choice questions.
+	Values []float64 `json:"values,omitempty"`
 	CommentId *string `json:"commentId,omitempty"`
 	QuestionId *string `json:"questionId,omitempty"`
 	Meta []MetaItem `json:"meta,omitempty"`
@@ -176,6 +178,38 @@ func (o *UpdateQuestionResultBody) SetValue(v float64) {
 	o.Value = &v
 }
 
+// GetValues returns the Values field value if set, zero value otherwise.
+func (o *UpdateQuestionResultBody) GetValues() []float64 {
+	if o == nil || IsNil(o.Values) {
+		var ret []float64
+		return ret
+	}
+	return o.Values
+}
+
+// GetValuesOk returns a tuple with the Values field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateQuestionResultBody) GetValuesOk() ([]float64, bool) {
+	if o == nil || IsNil(o.Values) {
+		return nil, false
+	}
+	return o.Values, true
+}
+
+// HasValues returns a boolean if a field has been set.
+func (o *UpdateQuestionResultBody) HasValues() bool {
+	if o != nil && !IsNil(o.Values) {
+		return true
+	}
+
+	return false
+}
+
+// SetValues gets a reference to the given []float64 and assigns it to the Values field.
+func (o *UpdateQuestionResultBody) SetValues(v []float64) {
+	o.Values = v
+}
+
 // GetCommentId returns the CommentId field value if set, zero value otherwise.
 func (o *UpdateQuestionResultBody) GetCommentId() string {
 	if o == nil || IsNil(o.CommentId) {
@@ -295,6 +329,9 @@ func (o UpdateQuestionResultBody) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Value) {
 		toSerialize["value"] = o.Value
 	}
+	if !IsNil(o.Values) {
+		toSerialize["values"] = o.Values
+	}
 	if !IsNil(o.CommentId) {
 		toSerialize["commentId"] = o.CommentId
 	}
@@ -330,6 +367,7 @@ func (o *UpdateQuestionResultBody) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "anonUserId")
 		delete(additionalProperties, "userId")
 		delete(additionalProperties, "value")
+		delete(additionalProperties, "values")
 		delete(additionalProperties, "commentId")
 		delete(additionalProperties, "questionId")
 		delete(additionalProperties, "meta")

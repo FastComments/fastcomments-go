@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &SetCommentTextResult{}
 type SetCommentTextResult struct {
 	Approved bool `json:"approved"`
 	CommentHTML string `json:"commentHTML"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SetCommentTextResult SetCommentTextResult
@@ -106,6 +106,11 @@ func (o SetCommentTextResult) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["approved"] = o.Approved
 	toSerialize["commentHTML"] = o.CommentHTML
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *SetCommentTextResult) UnmarshalJSON(data []byte) (err error) {
 
 	varSetCommentTextResult := _SetCommentTextResult{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSetCommentTextResult)
+	err = json.Unmarshal(data, &varSetCommentTextResult)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SetCommentTextResult(varSetCommentTextResult)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "approved")
+		delete(additionalProperties, "commentHTML")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

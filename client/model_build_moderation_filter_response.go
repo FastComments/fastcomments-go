@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &BuildModerationFilterResponse{}
 type BuildModerationFilterResponse struct {
 	Status string `json:"status"`
 	ModerationFilter ModerationFilter `json:"moderationFilter"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BuildModerationFilterResponse BuildModerationFilterResponse
@@ -106,6 +106,11 @@ func (o BuildModerationFilterResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["status"] = o.Status
 	toSerialize["moderationFilter"] = o.ModerationFilter
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *BuildModerationFilterResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varBuildModerationFilterResponse := _BuildModerationFilterResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBuildModerationFilterResponse)
+	err = json.Unmarshal(data, &varBuildModerationFilterResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BuildModerationFilterResponse(varBuildModerationFilterResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "moderationFilter")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

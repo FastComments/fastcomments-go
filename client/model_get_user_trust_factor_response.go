@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type GetUserTrustFactorResponse struct {
 	ManualTrustFactor *float64 `json:"manualTrustFactor,omitempty"`
 	AutoTrustFactor *float64 `json:"autoTrustFactor,omitempty"`
 	Status APIStatus `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetUserTrustFactorResponse GetUserTrustFactorResponse
@@ -151,6 +151,11 @@ func (o GetUserTrustFactorResponse) ToMap() (map[string]interface{}, error) {
 		toSerialize["autoTrustFactor"] = o.AutoTrustFactor
 	}
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -178,15 +183,22 @@ func (o *GetUserTrustFactorResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGetUserTrustFactorResponse := _GetUserTrustFactorResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetUserTrustFactorResponse)
+	err = json.Unmarshal(data, &varGetUserTrustFactorResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetUserTrustFactorResponse(varGetUserTrustFactorResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "manualTrustFactor")
+		delete(additionalProperties, "autoTrustFactor")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

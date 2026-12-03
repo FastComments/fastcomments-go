@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -29,7 +28,6 @@ type CreateTenantBody struct {
 	PaymentFrequency *float64 `json:"paymentFrequency,omitempty"`
 	BillingInfoValid *bool `json:"billingInfoValid,omitempty"`
 	BillingHandledExternally *bool `json:"billingHandledExternally,omitempty"`
-	CreatedBy *string `json:"createdBy,omitempty"`
 	IsSetup *bool `json:"isSetup,omitempty"`
 	BillingInfo *BillingInfo `json:"billingInfo,omitempty"`
 	StripeCustomerId *string `json:"stripeCustomerId,omitempty"`
@@ -45,6 +43,7 @@ type CreateTenantBody struct {
 	DeAnonIpAddr *float64 `json:"deAnonIpAddr,omitempty"`
 	// Construct a type with a set of properties K of type T
 	Meta *map[string]string `json:"meta,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateTenantBody CreateTenantBody
@@ -306,38 +305,6 @@ func (o *CreateTenantBody) HasBillingHandledExternally() bool {
 // SetBillingHandledExternally gets a reference to the given bool and assigns it to the BillingHandledExternally field.
 func (o *CreateTenantBody) SetBillingHandledExternally(v bool) {
 	o.BillingHandledExternally = &v
-}
-
-// GetCreatedBy returns the CreatedBy field value if set, zero value otherwise.
-func (o *CreateTenantBody) GetCreatedBy() string {
-	if o == nil || IsNil(o.CreatedBy) {
-		var ret string
-		return ret
-	}
-	return *o.CreatedBy
-}
-
-// GetCreatedByOk returns a tuple with the CreatedBy field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CreateTenantBody) GetCreatedByOk() (*string, bool) {
-	if o == nil || IsNil(o.CreatedBy) {
-		return nil, false
-	}
-	return o.CreatedBy, true
-}
-
-// HasCreatedBy returns a boolean if a field has been set.
-func (o *CreateTenantBody) HasCreatedBy() bool {
-	if o != nil && !IsNil(o.CreatedBy) {
-		return true
-	}
-
-	return false
-}
-
-// SetCreatedBy gets a reference to the given string and assigns it to the CreatedBy field.
-func (o *CreateTenantBody) SetCreatedBy(v string) {
-	o.CreatedBy = &v
 }
 
 // GetIsSetup returns the IsSetup field value if set, zero value otherwise.
@@ -818,9 +785,6 @@ func (o CreateTenantBody) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.BillingHandledExternally) {
 		toSerialize["billingHandledExternally"] = o.BillingHandledExternally
 	}
-	if !IsNil(o.CreatedBy) {
-		toSerialize["createdBy"] = o.CreatedBy
-	}
 	if !IsNil(o.IsSetup) {
 		toSerialize["isSetup"] = o.IsSetup
 	}
@@ -863,6 +827,11 @@ func (o CreateTenantBody) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Meta) {
 		toSerialize["meta"] = o.Meta
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -891,15 +860,41 @@ func (o *CreateTenantBody) UnmarshalJSON(data []byte) (err error) {
 
 	varCreateTenantBody := _CreateTenantBody{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateTenantBody)
+	err = json.Unmarshal(data, &varCreateTenantBody)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateTenantBody(varCreateTenantBody)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "domainConfiguration")
+		delete(additionalProperties, "email")
+		delete(additionalProperties, "signUpDate")
+		delete(additionalProperties, "packageId")
+		delete(additionalProperties, "paymentFrequency")
+		delete(additionalProperties, "billingInfoValid")
+		delete(additionalProperties, "billingHandledExternally")
+		delete(additionalProperties, "isSetup")
+		delete(additionalProperties, "billingInfo")
+		delete(additionalProperties, "stripeCustomerId")
+		delete(additionalProperties, "stripeSubscriptionId")
+		delete(additionalProperties, "stripePlanId")
+		delete(additionalProperties, "enableProfanityFilter")
+		delete(additionalProperties, "enableSpamFilter")
+		delete(additionalProperties, "removeUnverifiedComments")
+		delete(additionalProperties, "unverifiedCommentsTTLms")
+		delete(additionalProperties, "commentsRequireApproval")
+		delete(additionalProperties, "autoApproveCommentOnVerification")
+		delete(additionalProperties, "sendProfaneToSpam")
+		delete(additionalProperties, "deAnonIpAddr")
+		delete(additionalProperties, "meta")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

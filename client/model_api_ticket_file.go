@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -31,6 +30,7 @@ type APITicketFile struct {
 	Url string `json:"url"`
 	ExpiresAt string `json:"expiresAt"`
 	Expired *bool `json:"expired,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _APITicketFile APITicketFile
@@ -331,6 +331,11 @@ func (o APITicketFile) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Expired) {
 		toSerialize["expired"] = o.Expired
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -366,15 +371,29 @@ func (o *APITicketFile) UnmarshalJSON(data []byte) (err error) {
 
 	varAPITicketFile := _APITicketFile{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAPITicketFile)
+	err = json.Unmarshal(data, &varAPITicketFile)
 
 	if err != nil {
 		return err
 	}
 
 	*o = APITicketFile(varAPITicketFile)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "s3Key")
+		delete(additionalProperties, "originalFileName")
+		delete(additionalProperties, "sizeBytes")
+		delete(additionalProperties, "contentType")
+		delete(additionalProperties, "uploadedByUserId")
+		delete(additionalProperties, "uploadedAt")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "expiresAt")
+		delete(additionalProperties, "expired")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

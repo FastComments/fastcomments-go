@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type CommentLogEntry struct {
 	D time.Time `json:"d"`
 	T CommentLogType `json:"t"`
 	Da *CommentLogData `json:"da,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CommentLogEntry CommentLogEntry
@@ -143,6 +143,11 @@ func (o CommentLogEntry) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Da) {
 		toSerialize["da"] = o.Da
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -171,15 +176,22 @@ func (o *CommentLogEntry) UnmarshalJSON(data []byte) (err error) {
 
 	varCommentLogEntry := _CommentLogEntry{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCommentLogEntry)
+	err = json.Unmarshal(data, &varCommentLogEntry)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CommentLogEntry(varCommentLogEntry)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "d")
+		delete(additionalProperties, "t")
+		delete(additionalProperties, "da")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

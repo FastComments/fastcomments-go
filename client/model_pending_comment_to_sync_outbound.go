@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -35,6 +34,7 @@ type PendingCommentToSyncOutbound struct {
 	Domain string `json:"domain"`
 	LastError map[string]interface{} `json:"lastError"`
 	WebhookId *string `json:"webhookId,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _PendingCommentToSyncOutbound PendingCommentToSyncOutbound
@@ -424,6 +424,11 @@ func (o PendingCommentToSyncOutbound) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.WebhookId) {
 		toSerialize["webhookId"] = o.WebhookId
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -461,15 +466,32 @@ func (o *PendingCommentToSyncOutbound) UnmarshalJSON(data []byte) (err error) {
 
 	varPendingCommentToSyncOutbound := _PendingCommentToSyncOutbound{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varPendingCommentToSyncOutbound)
+	err = json.Unmarshal(data, &varPendingCommentToSyncOutbound)
 
 	if err != nil {
 		return err
 	}
 
 	*o = PendingCommentToSyncOutbound(varPendingCommentToSyncOutbound)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "_id")
+		delete(additionalProperties, "commentId")
+		delete(additionalProperties, "comment")
+		delete(additionalProperties, "externalId")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "tenantId")
+		delete(additionalProperties, "attemptCount")
+		delete(additionalProperties, "nextAttemptAt")
+		delete(additionalProperties, "eventType")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "domain")
+		delete(additionalProperties, "lastError")
+		delete(additionalProperties, "webhookId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

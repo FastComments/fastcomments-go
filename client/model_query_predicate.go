@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type QueryPredicate struct {
 	Key string `json:"key"`
 	Value QueryPredicateValue `json:"value"`
 	Operator string `json:"operator"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _QueryPredicate QueryPredicate
@@ -133,6 +133,11 @@ func (o QueryPredicate) ToMap() (map[string]interface{}, error) {
 	toSerialize["key"] = o.Key
 	toSerialize["value"] = o.Value
 	toSerialize["operator"] = o.Operator
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -162,15 +167,22 @@ func (o *QueryPredicate) UnmarshalJSON(data []byte) (err error) {
 
 	varQueryPredicate := _QueryPredicate{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varQueryPredicate)
+	err = json.Unmarshal(data, &varQueryPredicate)
 
 	if err != nil {
 		return err
 	}
 
 	*o = QueryPredicate(varQueryPredicate)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "key")
+		delete(additionalProperties, "value")
+		delete(additionalProperties, "operator")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

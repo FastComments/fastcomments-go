@@ -21,7 +21,10 @@ var _ MappedNullable = &CreateQuestionResultBody{}
 // CreateQuestionResultBody struct for CreateQuestionResultBody
 type CreateQuestionResultBody struct {
 	UrlId string `json:"urlId"`
-	Value float64 `json:"value"`
+	// Required unless values is given. For multi-choice questions this is derived from values.
+	Value *float64 `json:"value,omitempty"`
+	// Selected option indexes for multi-choice questions.
+	Values []float64 `json:"values,omitempty"`
 	QuestionId string `json:"questionId"`
 	AnonUserId *string `json:"anonUserId,omitempty"`
 	UserId *string `json:"userId,omitempty"`
@@ -36,10 +39,9 @@ type _CreateQuestionResultBody CreateQuestionResultBody
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateQuestionResultBody(urlId string, value float64, questionId string) *CreateQuestionResultBody {
+func NewCreateQuestionResultBody(urlId string, questionId string) *CreateQuestionResultBody {
 	this := CreateQuestionResultBody{}
 	this.UrlId = urlId
-	this.Value = value
 	this.QuestionId = questionId
 	return &this
 }
@@ -76,28 +78,68 @@ func (o *CreateQuestionResultBody) SetUrlId(v string) {
 	o.UrlId = v
 }
 
-// GetValue returns the Value field value
+// GetValue returns the Value field value if set, zero value otherwise.
 func (o *CreateQuestionResultBody) GetValue() float64 {
-	if o == nil {
+	if o == nil || IsNil(o.Value) {
 		var ret float64
 		return ret
 	}
-
-	return o.Value
+	return *o.Value
 }
 
-// GetValueOk returns a tuple with the Value field value
+// GetValueOk returns a tuple with the Value field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *CreateQuestionResultBody) GetValueOk() (*float64, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Value) {
 		return nil, false
 	}
-	return &o.Value, true
+	return o.Value, true
 }
 
-// SetValue sets field value
+// HasValue returns a boolean if a field has been set.
+func (o *CreateQuestionResultBody) HasValue() bool {
+	if o != nil && !IsNil(o.Value) {
+		return true
+	}
+
+	return false
+}
+
+// SetValue gets a reference to the given float64 and assigns it to the Value field.
 func (o *CreateQuestionResultBody) SetValue(v float64) {
-	o.Value = v
+	o.Value = &v
+}
+
+// GetValues returns the Values field value if set, zero value otherwise.
+func (o *CreateQuestionResultBody) GetValues() []float64 {
+	if o == nil || IsNil(o.Values) {
+		var ret []float64
+		return ret
+	}
+	return o.Values
+}
+
+// GetValuesOk returns a tuple with the Values field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateQuestionResultBody) GetValuesOk() ([]float64, bool) {
+	if o == nil || IsNil(o.Values) {
+		return nil, false
+	}
+	return o.Values, true
+}
+
+// HasValues returns a boolean if a field has been set.
+func (o *CreateQuestionResultBody) HasValues() bool {
+	if o != nil && !IsNil(o.Values) {
+		return true
+	}
+
+	return false
+}
+
+// SetValues gets a reference to the given []float64 and assigns it to the Values field.
+func (o *CreateQuestionResultBody) SetValues(v []float64) {
+	o.Values = v
 }
 
 // GetQuestionId returns the QuestionId field value
@@ -264,7 +306,12 @@ func (o CreateQuestionResultBody) MarshalJSON() ([]byte, error) {
 func (o CreateQuestionResultBody) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["urlId"] = o.UrlId
-	toSerialize["value"] = o.Value
+	if !IsNil(o.Value) {
+		toSerialize["value"] = o.Value
+	}
+	if !IsNil(o.Values) {
+		toSerialize["values"] = o.Values
+	}
 	toSerialize["questionId"] = o.QuestionId
 	if !IsNil(o.AnonUserId) {
 		toSerialize["anonUserId"] = o.AnonUserId
@@ -292,7 +339,6 @@ func (o *CreateQuestionResultBody) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"urlId",
-		"value",
 		"questionId",
 	}
 
@@ -325,6 +371,7 @@ func (o *CreateQuestionResultBody) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "urlId")
 		delete(additionalProperties, "value")
+		delete(additionalProperties, "values")
 		delete(additionalProperties, "questionId")
 		delete(additionalProperties, "anonUserId")
 		delete(additionalProperties, "userId")

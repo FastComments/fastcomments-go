@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -38,6 +37,7 @@ type APIDomainConfiguration struct {
 	LogoSrc100px NullableString `json:"logoSrc100px,omitempty"`
 	FooterUnsubscribeURL *string `json:"footerUnsubscribeURL,omitempty"`
 	DisableUnsubscribeLinks *bool `json:"disableUnsubscribeLinks,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _APIDomainConfiguration APIDomainConfiguration
@@ -627,6 +627,11 @@ func (o APIDomainConfiguration) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DisableUnsubscribeLinks) {
 		toSerialize["disableUnsubscribeLinks"] = o.DisableUnsubscribeLinks
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -656,15 +661,34 @@ func (o *APIDomainConfiguration) UnmarshalJSON(data []byte) (err error) {
 
 	varAPIDomainConfiguration := _APIDomainConfiguration{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAPIDomainConfiguration)
+	err = json.Unmarshal(data, &varAPIDomainConfiguration)
 
 	if err != nil {
 		return err
 	}
 
 	*o = APIDomainConfiguration(varAPIDomainConfiguration)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "domain")
+		delete(additionalProperties, "emailFromName")
+		delete(additionalProperties, "emailFromEmail")
+		delete(additionalProperties, "emailHeaders")
+		delete(additionalProperties, "wpSyncToken")
+		delete(additionalProperties, "wpSynced")
+		delete(additionalProperties, "wpURL")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "autoAddedDate")
+		delete(additionalProperties, "siteType")
+		delete(additionalProperties, "logoSrc")
+		delete(additionalProperties, "logoSrc100px")
+		delete(additionalProperties, "footerUnsubscribeURL")
+		delete(additionalProperties, "disableUnsubscribeLinks")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

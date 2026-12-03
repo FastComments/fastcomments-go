@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -22,6 +21,7 @@ var _ MappedNullable = &CreateTicketBody{}
 // CreateTicketBody struct for CreateTicketBody
 type CreateTicketBody struct {
 	Subject string `json:"subject"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateTicketBody CreateTicketBody
@@ -79,6 +79,11 @@ func (o CreateTicketBody) MarshalJSON() ([]byte, error) {
 func (o CreateTicketBody) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["subject"] = o.Subject
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *CreateTicketBody) UnmarshalJSON(data []byte) (err error) {
 
 	varCreateTicketBody := _CreateTicketBody{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateTicketBody)
+	err = json.Unmarshal(data, &varCreateTicketBody)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateTicketBody(varCreateTicketBody)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "subject")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

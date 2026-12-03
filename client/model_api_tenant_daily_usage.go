@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -41,6 +40,7 @@ type APITenantDailyUsage struct {
 	Billed bool `json:"billed"`
 	Ignored bool `json:"ignored"`
 	ApiErrorCount float64 `json:"apiErrorCount"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _APITenantDailyUsage APITenantDailyUsage
@@ -566,6 +566,11 @@ func (o APITenantDailyUsage) ToMap() (map[string]interface{}, error) {
 	toSerialize["billed"] = o.Billed
 	toSerialize["ignored"] = o.Ignored
 	toSerialize["apiErrorCount"] = o.ApiErrorCount
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -611,15 +616,38 @@ func (o *APITenantDailyUsage) UnmarshalJSON(data []byte) (err error) {
 
 	varAPITenantDailyUsage := _APITenantDailyUsage{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAPITenantDailyUsage)
+	err = json.Unmarshal(data, &varAPITenantDailyUsage)
 
 	if err != nil {
 		return err
 	}
 
 	*o = APITenantDailyUsage(varAPITenantDailyUsage)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "tenantId")
+		delete(additionalProperties, "yearNumber")
+		delete(additionalProperties, "monthNumber")
+		delete(additionalProperties, "dayNumber")
+		delete(additionalProperties, "commentFetchCount")
+		delete(additionalProperties, "commentCreateCount")
+		delete(additionalProperties, "conversationCreateCount")
+		delete(additionalProperties, "voteCount")
+		delete(additionalProperties, "accountCreatedCount")
+		delete(additionalProperties, "userMentionSearch")
+		delete(additionalProperties, "hashTagSearch")
+		delete(additionalProperties, "gifSearchTrending")
+		delete(additionalProperties, "gifSearch")
+		delete(additionalProperties, "apiCreditsUsed")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "billed")
+		delete(additionalProperties, "ignored")
+		delete(additionalProperties, "apiErrorCount")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

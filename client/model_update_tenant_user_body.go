@@ -43,7 +43,10 @@ type UpdateTenantUserBody struct {
 	Locale *string `json:"locale,omitempty"`
 	DigestEmailFrequency *float64 `json:"digestEmailFrequency,omitempty"`
 	DisplayLabel *string `json:"displayLabel,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _UpdateTenantUserBody UpdateTenantUserBody
 
 // NewUpdateTenantUserBody instantiates a new UpdateTenantUserBody object
 // This constructor will assign default values to properties that have it defined,
@@ -912,7 +915,56 @@ func (o UpdateTenantUserBody) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DisplayLabel) {
 		toSerialize["displayLabel"] = o.DisplayLabel
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *UpdateTenantUserBody) UnmarshalJSON(data []byte) (err error) {
+	varUpdateTenantUserBody := _UpdateTenantUserBody{}
+
+	err = json.Unmarshal(data, &varUpdateTenantUserBody)
+
+	if err != nil {
+		return err
+	}
+
+	*o = UpdateTenantUserBody(varUpdateTenantUserBody)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "username")
+		delete(additionalProperties, "displayName")
+		delete(additionalProperties, "websiteUrl")
+		delete(additionalProperties, "email")
+		delete(additionalProperties, "signUpDate")
+		delete(additionalProperties, "verified")
+		delete(additionalProperties, "loginCount")
+		delete(additionalProperties, "optedInNotifications")
+		delete(additionalProperties, "optedInTenantNotifications")
+		delete(additionalProperties, "hideAccountCode")
+		delete(additionalProperties, "avatarSrc")
+		delete(additionalProperties, "isHelpRequestAdmin")
+		delete(additionalProperties, "isAccountOwner")
+		delete(additionalProperties, "isAdminAdmin")
+		delete(additionalProperties, "isBillingAdmin")
+		delete(additionalProperties, "isAnalyticsAdmin")
+		delete(additionalProperties, "isCustomizationAdmin")
+		delete(additionalProperties, "isManageDataAdmin")
+		delete(additionalProperties, "isCommentModeratorAdmin")
+		delete(additionalProperties, "isAPIAdmin")
+		delete(additionalProperties, "moderatorIds")
+		delete(additionalProperties, "locale")
+		delete(additionalProperties, "digestEmailFrequency")
+		delete(additionalProperties, "displayLabel")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableUpdateTenantUserBody struct {

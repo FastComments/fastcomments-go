@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type APICreateUserBadgeResponse struct {
 	Status APIStatus `json:"status"`
 	UserBadge UserBadge `json:"userBadge"`
 	Notes []string `json:"notes,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _APICreateUserBadgeResponse APICreateUserBadgeResponse
@@ -142,6 +142,11 @@ func (o APICreateUserBadgeResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Notes) {
 		toSerialize["notes"] = o.Notes
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -170,15 +175,22 @@ func (o *APICreateUserBadgeResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varAPICreateUserBadgeResponse := _APICreateUserBadgeResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAPICreateUserBadgeResponse)
+	err = json.Unmarshal(data, &varAPICreateUserBadgeResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = APICreateUserBadgeResponse(varAPICreateUserBadgeResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "userBadge")
+		delete(additionalProperties, "notes")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

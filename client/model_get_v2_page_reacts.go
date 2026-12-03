@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -21,10 +20,13 @@ var _ MappedNullable = &GetV2PageReacts{}
 
 // GetV2PageReacts struct for GetV2PageReacts
 type GetV2PageReacts struct {
+	// One entry per react, most recent first. Present when includeUserInfo is passed. Capped at 100 reacts.
+	Users []PageCustomReactUser `json:"users,omitempty"`
 	ReactedIds []string `json:"reactedIds,omitempty"`
 	// Construct a type with a set of properties K of type T
 	Counts *map[string]float64 `json:"counts,omitempty"`
 	Status APIStatus `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetV2PageReacts GetV2PageReacts
@@ -45,6 +47,38 @@ func NewGetV2PageReacts(status APIStatus) *GetV2PageReacts {
 func NewGetV2PageReactsWithDefaults() *GetV2PageReacts {
 	this := GetV2PageReacts{}
 	return &this
+}
+
+// GetUsers returns the Users field value if set, zero value otherwise.
+func (o *GetV2PageReacts) GetUsers() []PageCustomReactUser {
+	if o == nil || IsNil(o.Users) {
+		var ret []PageCustomReactUser
+		return ret
+	}
+	return o.Users
+}
+
+// GetUsersOk returns a tuple with the Users field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetV2PageReacts) GetUsersOk() ([]PageCustomReactUser, bool) {
+	if o == nil || IsNil(o.Users) {
+		return nil, false
+	}
+	return o.Users, true
+}
+
+// HasUsers returns a boolean if a field has been set.
+func (o *GetV2PageReacts) HasUsers() bool {
+	if o != nil && !IsNil(o.Users) {
+		return true
+	}
+
+	return false
+}
+
+// SetUsers gets a reference to the given []PageCustomReactUser and assigns it to the Users field.
+func (o *GetV2PageReacts) SetUsers(v []PageCustomReactUser) {
+	o.Users = v
 }
 
 // GetReactedIds returns the ReactedIds field value if set, zero value otherwise.
@@ -145,6 +179,9 @@ func (o GetV2PageReacts) MarshalJSON() ([]byte, error) {
 
 func (o GetV2PageReacts) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Users) {
+		toSerialize["users"] = o.Users
+	}
 	if !IsNil(o.ReactedIds) {
 		toSerialize["reactedIds"] = o.ReactedIds
 	}
@@ -152,6 +189,11 @@ func (o GetV2PageReacts) ToMap() (map[string]interface{}, error) {
 		toSerialize["counts"] = o.Counts
 	}
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -179,15 +221,23 @@ func (o *GetV2PageReacts) UnmarshalJSON(data []byte) (err error) {
 
 	varGetV2PageReacts := _GetV2PageReacts{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetV2PageReacts)
+	err = json.Unmarshal(data, &varGetV2PageReacts)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetV2PageReacts(varGetV2PageReacts)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "users")
+		delete(additionalProperties, "reactedIds")
+		delete(additionalProperties, "counts")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

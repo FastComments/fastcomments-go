@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &ModerationAPICountCommentsResponse{}
 type ModerationAPICountCommentsResponse struct {
 	Status APIStatus `json:"status"`
 	Count float64 `json:"count"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ModerationAPICountCommentsResponse ModerationAPICountCommentsResponse
@@ -106,6 +106,11 @@ func (o ModerationAPICountCommentsResponse) ToMap() (map[string]interface{}, err
 	toSerialize := map[string]interface{}{}
 	toSerialize["status"] = o.Status
 	toSerialize["count"] = o.Count
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *ModerationAPICountCommentsResponse) UnmarshalJSON(data []byte) (err err
 
 	varModerationAPICountCommentsResponse := _ModerationAPICountCommentsResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varModerationAPICountCommentsResponse)
+	err = json.Unmarshal(data, &varModerationAPICountCommentsResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ModerationAPICountCommentsResponse(varModerationAPICountCommentsResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "count")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -25,6 +24,7 @@ type PutSSOUserAPIResponse struct {
 	Code *string `json:"code,omitempty"`
 	User NullableAPISSOUser `json:"user,omitempty"`
 	Status string `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _PutSSOUserAPIResponse PutSSOUserAPIResponse
@@ -197,6 +197,11 @@ func (o PutSSOUserAPIResponse) ToMap() (map[string]interface{}, error) {
 		toSerialize["user"] = o.User.Get()
 	}
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -224,15 +229,23 @@ func (o *PutSSOUserAPIResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varPutSSOUserAPIResponse := _PutSSOUserAPIResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varPutSSOUserAPIResponse)
+	err = json.Unmarshal(data, &varPutSSOUserAPIResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = PutSSOUserAPIResponse(varPutSSOUserAPIResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "reason")
+		delete(additionalProperties, "code")
+		delete(additionalProperties, "user")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

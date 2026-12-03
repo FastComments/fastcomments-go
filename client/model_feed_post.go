@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -39,6 +38,7 @@ type FeedPost struct {
 	CreatedAt time.Time `json:"createdAt"`
 	Reacts *map[string]int32 `json:"reacts,omitempty"`
 	CommentCount NullableInt32 `json:"commentCount,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _FeedPost FeedPost
@@ -633,6 +633,11 @@ func (o FeedPost) ToMap() (map[string]interface{}, error) {
 	if o.CommentCount.IsSet() {
 		toSerialize["commentCount"] = o.CommentCount.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -662,15 +667,35 @@ func (o *FeedPost) UnmarshalJSON(data []byte) (err error) {
 
 	varFeedPost := _FeedPost{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varFeedPost)
+	err = json.Unmarshal(data, &varFeedPost)
 
 	if err != nil {
 		return err
 	}
 
 	*o = FeedPost(varFeedPost)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "_id")
+		delete(additionalProperties, "tenantId")
+		delete(additionalProperties, "title")
+		delete(additionalProperties, "fromUserId")
+		delete(additionalProperties, "fromUserDisplayName")
+		delete(additionalProperties, "fromUserAvatar")
+		delete(additionalProperties, "fromIpHash")
+		delete(additionalProperties, "tags")
+		delete(additionalProperties, "weight")
+		delete(additionalProperties, "meta")
+		delete(additionalProperties, "contentHTML")
+		delete(additionalProperties, "media")
+		delete(additionalProperties, "links")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "reacts")
+		delete(additionalProperties, "commentCount")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

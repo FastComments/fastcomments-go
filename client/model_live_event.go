@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -31,6 +30,8 @@ type LiveEvent struct {
 	Vote *PubSubVote `json:"vote,omitempty"`
 	Comment *PubSubComment `json:"comment,omitempty"`
 	FeedPost *FeedPost `json:"feedPost,omitempty"`
+	CommentId *string `json:"commentId,omitempty"`
+	Poll *PickCommentPollOptionsOrTotalVotesOrClosesAt `json:"poll,omitempty"`
 	ExtraInfo *LiveEventExtraInfo `json:"extraInfo,omitempty"`
 	Config map[string]interface{} `json:"config,omitempty"`
 	IsClosed *bool `json:"isClosed,omitempty"`
@@ -38,6 +39,7 @@ type LiveEvent struct {
 	Ul []string `json:"ul,omitempty"`
 	Sc *int32 `json:"sc,omitempty"`
 	Changes *map[string]int32 `json:"changes,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _LiveEvent LiveEvent
@@ -372,6 +374,70 @@ func (o *LiveEvent) SetFeedPost(v FeedPost) {
 	o.FeedPost = &v
 }
 
+// GetCommentId returns the CommentId field value if set, zero value otherwise.
+func (o *LiveEvent) GetCommentId() string {
+	if o == nil || IsNil(o.CommentId) {
+		var ret string
+		return ret
+	}
+	return *o.CommentId
+}
+
+// GetCommentIdOk returns a tuple with the CommentId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LiveEvent) GetCommentIdOk() (*string, bool) {
+	if o == nil || IsNil(o.CommentId) {
+		return nil, false
+	}
+	return o.CommentId, true
+}
+
+// HasCommentId returns a boolean if a field has been set.
+func (o *LiveEvent) HasCommentId() bool {
+	if o != nil && !IsNil(o.CommentId) {
+		return true
+	}
+
+	return false
+}
+
+// SetCommentId gets a reference to the given string and assigns it to the CommentId field.
+func (o *LiveEvent) SetCommentId(v string) {
+	o.CommentId = &v
+}
+
+// GetPoll returns the Poll field value if set, zero value otherwise.
+func (o *LiveEvent) GetPoll() PickCommentPollOptionsOrTotalVotesOrClosesAt {
+	if o == nil || IsNil(o.Poll) {
+		var ret PickCommentPollOptionsOrTotalVotesOrClosesAt
+		return ret
+	}
+	return *o.Poll
+}
+
+// GetPollOk returns a tuple with the Poll field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LiveEvent) GetPollOk() (*PickCommentPollOptionsOrTotalVotesOrClosesAt, bool) {
+	if o == nil || IsNil(o.Poll) {
+		return nil, false
+	}
+	return o.Poll, true
+}
+
+// HasPoll returns a boolean if a field has been set.
+func (o *LiveEvent) HasPoll() bool {
+	if o != nil && !IsNil(o.Poll) {
+		return true
+	}
+
+	return false
+}
+
+// SetPoll gets a reference to the given PickCommentPollOptionsOrTotalVotesOrClosesAt and assigns it to the Poll field.
+func (o *LiveEvent) SetPoll(v PickCommentPollOptionsOrTotalVotesOrClosesAt) {
+	o.Poll = &v
+}
+
 // GetExtraInfo returns the ExtraInfo field value if set, zero value otherwise.
 func (o *LiveEvent) GetExtraInfo() LiveEventExtraInfo {
 	if o == nil || IsNil(o.ExtraInfo) {
@@ -634,6 +700,12 @@ func (o LiveEvent) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.FeedPost) {
 		toSerialize["feedPost"] = o.FeedPost
 	}
+	if !IsNil(o.CommentId) {
+		toSerialize["commentId"] = o.CommentId
+	}
+	if !IsNil(o.Poll) {
+		toSerialize["poll"] = o.Poll
+	}
 	if !IsNil(o.ExtraInfo) {
 		toSerialize["extraInfo"] = o.ExtraInfo
 	}
@@ -655,6 +727,11 @@ func (o LiveEvent) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Changes) {
 		toSerialize["changes"] = o.Changes
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -682,15 +759,38 @@ func (o *LiveEvent) UnmarshalJSON(data []byte) (err error) {
 
 	varLiveEvent := _LiveEvent{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varLiveEvent)
+	err = json.Unmarshal(data, &varLiveEvent)
 
 	if err != nil {
 		return err
 	}
 
 	*o = LiveEvent(varLiveEvent)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "timestamp")
+		delete(additionalProperties, "ts")
+		delete(additionalProperties, "broadcastId")
+		delete(additionalProperties, "userId")
+		delete(additionalProperties, "badges")
+		delete(additionalProperties, "notification")
+		delete(additionalProperties, "vote")
+		delete(additionalProperties, "comment")
+		delete(additionalProperties, "feedPost")
+		delete(additionalProperties, "commentId")
+		delete(additionalProperties, "poll")
+		delete(additionalProperties, "extraInfo")
+		delete(additionalProperties, "config")
+		delete(additionalProperties, "isClosed")
+		delete(additionalProperties, "uj")
+		delete(additionalProperties, "ul")
+		delete(additionalProperties, "sc")
+		delete(additionalProperties, "changes")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

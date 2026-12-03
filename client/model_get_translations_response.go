@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -21,9 +20,12 @@ var _ MappedNullable = &GetTranslationsResponse{}
 
 // GetTranslationsResponse struct for GetTranslationsResponse
 type GetTranslationsResponse struct {
+	// The locale the translations were resolved for. Clients use it to set text direction.
+	Locale string `json:"locale"`
 	// Construct a type with a set of properties K of type T
 	Translations map[string]string `json:"translations"`
 	Status APIStatus `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetTranslationsResponse GetTranslationsResponse
@@ -32,8 +34,9 @@ type _GetTranslationsResponse GetTranslationsResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetTranslationsResponse(translations map[string]string, status APIStatus) *GetTranslationsResponse {
+func NewGetTranslationsResponse(locale string, translations map[string]string, status APIStatus) *GetTranslationsResponse {
 	this := GetTranslationsResponse{}
+	this.Locale = locale
 	this.Translations = translations
 	this.Status = status
 	return &this
@@ -45,6 +48,30 @@ func NewGetTranslationsResponse(translations map[string]string, status APIStatus
 func NewGetTranslationsResponseWithDefaults() *GetTranslationsResponse {
 	this := GetTranslationsResponse{}
 	return &this
+}
+
+// GetLocale returns the Locale field value
+func (o *GetTranslationsResponse) GetLocale() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Locale
+}
+
+// GetLocaleOk returns a tuple with the Locale field value
+// and a boolean to check if the value has been set.
+func (o *GetTranslationsResponse) GetLocaleOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Locale, true
+}
+
+// SetLocale sets field value
+func (o *GetTranslationsResponse) SetLocale(v string) {
+	o.Locale = v
 }
 
 // GetTranslations returns the Translations field value
@@ -105,8 +132,14 @@ func (o GetTranslationsResponse) MarshalJSON() ([]byte, error) {
 
 func (o GetTranslationsResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	toSerialize["locale"] = o.Locale
 	toSerialize["translations"] = o.Translations
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -115,6 +148,7 @@ func (o *GetTranslationsResponse) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
+		"locale",
 		"translations",
 		"status",
 	}
@@ -135,15 +169,22 @@ func (o *GetTranslationsResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGetTranslationsResponse := _GetTranslationsResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetTranslationsResponse)
+	err = json.Unmarshal(data, &varGetTranslationsResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetTranslationsResponse(varGetTranslationsResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "locale")
+		delete(additionalProperties, "translations")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

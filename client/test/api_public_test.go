@@ -388,6 +388,21 @@ func Test_client_PublicAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test PublicAPIService GetPollVoters", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var tenantId string
+		var commentId string
+
+		resp, httpRes, err := apiClient.PublicAPI.GetPollVoters(context.Background(), tenantId, commentId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test PublicAPIService GetTranslations", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -619,6 +634,20 @@ func Test_client_PublicAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test PublicAPIService TranslateComments", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var tenantId string
+
+		resp, httpRes, err := apiClient.PublicAPI.TranslateComments(context.Background(), tenantId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test PublicAPIService UnBlockCommentPublic", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -744,6 +773,21 @@ func Test_client_PublicAPIService(t *testing.T) {
 		var commentId string
 
 		resp, httpRes, err := apiClient.PublicAPI.VoteComment(context.Background(), tenantId, commentId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test PublicAPIService VotePoll", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var tenantId string
+		var commentId string
+
+		resp, httpRes, err := apiClient.PublicAPI.VotePoll(context.Background(), tenantId, commentId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

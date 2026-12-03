@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &SpamRule{}
 type SpamRule struct {
 	Actions []string `json:"actions"`
 	CommentContains *string `json:"commentContains,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SpamRule SpamRule
@@ -115,6 +115,11 @@ func (o SpamRule) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.CommentContains) {
 		toSerialize["commentContains"] = o.CommentContains
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -142,15 +147,21 @@ func (o *SpamRule) UnmarshalJSON(data []byte) (err error) {
 
 	varSpamRule := _SpamRule{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSpamRule)
+	err = json.Unmarshal(data, &varSpamRule)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SpamRule(varSpamRule)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "actions")
+		delete(additionalProperties, "commentContains")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

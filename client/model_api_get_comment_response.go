@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &APIGetCommentResponse{}
 type APIGetCommentResponse struct {
 	Status APIStatus `json:"status"`
 	Comment APIComment `json:"comment"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _APIGetCommentResponse APIGetCommentResponse
@@ -106,6 +106,11 @@ func (o APIGetCommentResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["status"] = o.Status
 	toSerialize["comment"] = o.Comment
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *APIGetCommentResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varAPIGetCommentResponse := _APIGetCommentResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAPIGetCommentResponse)
+	err = json.Unmarshal(data, &varAPIGetCommentResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = APIGetCommentResponse(varAPIGetCommentResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "comment")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -64,6 +63,7 @@ type ModerationAPIComment struct {
 	Verified bool `json:"verified"`
 	FeedbackIds []string `json:"feedbackIds,omitempty"`
 	IsDeleted *bool `json:"isDeleted,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ModerationAPIComment ModerationAPIComment
@@ -1630,6 +1630,11 @@ func (o ModerationAPIComment) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.IsDeleted) {
 		toSerialize["isDeleted"] = o.IsDeleted
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -1666,15 +1671,61 @@ func (o *ModerationAPIComment) UnmarshalJSON(data []byte) (err error) {
 
 	varModerationAPIComment := _ModerationAPIComment{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varModerationAPIComment)
+	err = json.Unmarshal(data, &varModerationAPIComment)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ModerationAPIComment(varModerationAPIComment)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "isLocalDeleted")
+		delete(additionalProperties, "replyCount")
+		delete(additionalProperties, "feedbackResults")
+		delete(additionalProperties, "isVotedUp")
+		delete(additionalProperties, "isVotedDown")
+		delete(additionalProperties, "myVoteId")
+		delete(additionalProperties, "_id")
+		delete(additionalProperties, "tenantId")
+		delete(additionalProperties, "urlId")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "pageTitle")
+		delete(additionalProperties, "userId")
+		delete(additionalProperties, "anonUserId")
+		delete(additionalProperties, "commenterName")
+		delete(additionalProperties, "commenterLink")
+		delete(additionalProperties, "commentHTML")
+		delete(additionalProperties, "parentId")
+		delete(additionalProperties, "date")
+		delete(additionalProperties, "localDateString")
+		delete(additionalProperties, "votes")
+		delete(additionalProperties, "votesUp")
+		delete(additionalProperties, "votesDown")
+		delete(additionalProperties, "expireAt")
+		delete(additionalProperties, "reviewed")
+		delete(additionalProperties, "avatarSrc")
+		delete(additionalProperties, "isSpam")
+		delete(additionalProperties, "permNotSpam")
+		delete(additionalProperties, "hasLinks")
+		delete(additionalProperties, "hasCode")
+		delete(additionalProperties, "approved")
+		delete(additionalProperties, "locale")
+		delete(additionalProperties, "isBannedUser")
+		delete(additionalProperties, "isByAdmin")
+		delete(additionalProperties, "isByModerator")
+		delete(additionalProperties, "isPinned")
+		delete(additionalProperties, "isLocked")
+		delete(additionalProperties, "flagCount")
+		delete(additionalProperties, "displayLabel")
+		delete(additionalProperties, "badges")
+		delete(additionalProperties, "verified")
+		delete(additionalProperties, "feedbackIds")
+		delete(additionalProperties, "isDeleted")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

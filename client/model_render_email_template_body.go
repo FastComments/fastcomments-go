@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -27,6 +26,7 @@ type RenderEmailTemplateBody struct {
 	TestData map[string]interface{} `json:"testData,omitempty"`
 	// Construct a type with a set of properties K of type T
 	TranslationOverridesByLocale *map[string]map[string]string `json:"translationOverridesByLocale,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _RenderEmailTemplateBody RenderEmailTemplateBody
@@ -180,6 +180,11 @@ func (o RenderEmailTemplateBody) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.TranslationOverridesByLocale) {
 		toSerialize["translationOverridesByLocale"] = o.TranslationOverridesByLocale
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -208,15 +213,23 @@ func (o *RenderEmailTemplateBody) UnmarshalJSON(data []byte) (err error) {
 
 	varRenderEmailTemplateBody := _RenderEmailTemplateBody{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varRenderEmailTemplateBody)
+	err = json.Unmarshal(data, &varRenderEmailTemplateBody)
 
 	if err != nil {
 		return err
 	}
 
 	*o = RenderEmailTemplateBody(varRenderEmailTemplateBody)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "emailTemplateId")
+		delete(additionalProperties, "ejs")
+		delete(additionalProperties, "testData")
+		delete(additionalProperties, "translationOverridesByLocale")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

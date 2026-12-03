@@ -20,7 +20,10 @@ var _ MappedNullable = &VoteResponseUser{}
 // VoteResponseUser struct for VoteResponseUser
 type VoteResponseUser struct {
 	SessionId NullableString `json:"sessionId,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _VoteResponseUser VoteResponseUser
 
 // NewVoteResponseUser instantiates a new VoteResponseUser object
 // This constructor will assign default values to properties that have it defined,
@@ -94,7 +97,33 @@ func (o VoteResponseUser) ToMap() (map[string]interface{}, error) {
 	if o.SessionId.IsSet() {
 		toSerialize["sessionId"] = o.SessionId.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *VoteResponseUser) UnmarshalJSON(data []byte) (err error) {
+	varVoteResponseUser := _VoteResponseUser{}
+
+	err = json.Unmarshal(data, &varVoteResponseUser)
+
+	if err != nil {
+		return err
+	}
+
+	*o = VoteResponseUser(varVoteResponseUser)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "sessionId")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableVoteResponseUser struct {

@@ -33,6 +33,7 @@ Name | Type | Description | Notes
 **IsSpam** | Pointer to **bool** |  | [optional] 
 **AnonUserId** | Pointer to **NullableString** |  | [optional] 
 **FeedbackIds** | Pointer to **[]string** |  | [optional] 
+**Poll** | Pointer to [**NullableCommentPoll**](CommentPoll.md) |  | [optional] 
 **FlagCount** | Pointer to **NullableInt32** |  | [optional] 
 **Domain** | Pointer to **NullableString** |  | [optional] 
 **Url** | **string** |  | 
@@ -897,6 +898,41 @@ SetFeedbackIds sets FeedbackIds field to given value.
 
 HasFeedbackIds returns a boolean if a field has been set.
 
+### GetPoll
+
+`func (o *PubSubComment) GetPoll() CommentPoll`
+
+GetPoll returns the Poll field if non-nil, zero value otherwise.
+
+### GetPollOk
+
+`func (o *PubSubComment) GetPollOk() (*CommentPoll, bool)`
+
+GetPollOk returns a tuple with the Poll field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPoll
+
+`func (o *PubSubComment) SetPoll(v CommentPoll)`
+
+SetPoll sets Poll field to given value.
+
+### HasPoll
+
+`func (o *PubSubComment) HasPoll() bool`
+
+HasPoll returns a boolean if a field has been set.
+
+### SetPollNil
+
+`func (o *PubSubComment) SetPollNil(b bool)`
+
+ SetPollNil sets the value for Poll to be an explicit nil
+
+### UnsetPoll
+`func (o *PubSubComment) UnsetPoll()`
+
+UnsetPoll ensures that no value is present for Poll, not even an explicit nil
 ### GetFlagCount
 
 `func (o *PubSubComment) GetFlagCount() int32`

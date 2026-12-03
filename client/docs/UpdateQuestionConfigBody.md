@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Name** | Pointer to **string** |  | [optional] 
 **Question** | Pointer to **string** |  | [optional] 
 **HelpText** | Pointer to **string** |  | [optional] 
-**Type** | Pointer to **string** |  | [optional] 
+**Type** | Pointer to **string** | One of nps, slider, star, thumbs, choice, multi, emoji, scale. | [optional] 
 **NumStars** | Pointer to **float64** |  | [optional] 
 **Min** | Pointer to **float64** |  | [optional] 
 **Max** | Pointer to **float64** |  | [optional] 
@@ -17,6 +17,9 @@ Name | Type | Description | Notes
 **CustomOptions** | Pointer to [**[]QuestionConfigCustomOptionsInner**](QuestionConfigCustomOptionsInner.md) |  | [optional] 
 **SubQuestionIds** | Pointer to **[]string** |  | [optional] 
 **AlwaysShowSubQuestions** | Pointer to **bool** |  | [optional] 
+**SubQuestionConditions** | Pointer to [**[]SubQuestionCondition**](SubQuestionCondition.md) |  | [optional] 
+**CommentBoxCondition** | Pointer to [**QuestionCondition**](QuestionCondition.md) |  | [optional] 
+**CommentBoxPrompt** | Pointer to **string** |  | [optional] 
 **ReportingOrder** | Pointer to **float64** |  | [optional] 
 
 ## Methods
@@ -362,6 +365,81 @@ SetAlwaysShowSubQuestions sets AlwaysShowSubQuestions field to given value.
 `func (o *UpdateQuestionConfigBody) HasAlwaysShowSubQuestions() bool`
 
 HasAlwaysShowSubQuestions returns a boolean if a field has been set.
+
+### GetSubQuestionConditions
+
+`func (o *UpdateQuestionConfigBody) GetSubQuestionConditions() []SubQuestionCondition`
+
+GetSubQuestionConditions returns the SubQuestionConditions field if non-nil, zero value otherwise.
+
+### GetSubQuestionConditionsOk
+
+`func (o *UpdateQuestionConfigBody) GetSubQuestionConditionsOk() (*[]SubQuestionCondition, bool)`
+
+GetSubQuestionConditionsOk returns a tuple with the SubQuestionConditions field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSubQuestionConditions
+
+`func (o *UpdateQuestionConfigBody) SetSubQuestionConditions(v []SubQuestionCondition)`
+
+SetSubQuestionConditions sets SubQuestionConditions field to given value.
+
+### HasSubQuestionConditions
+
+`func (o *UpdateQuestionConfigBody) HasSubQuestionConditions() bool`
+
+HasSubQuestionConditions returns a boolean if a field has been set.
+
+### GetCommentBoxCondition
+
+`func (o *UpdateQuestionConfigBody) GetCommentBoxCondition() QuestionCondition`
+
+GetCommentBoxCondition returns the CommentBoxCondition field if non-nil, zero value otherwise.
+
+### GetCommentBoxConditionOk
+
+`func (o *UpdateQuestionConfigBody) GetCommentBoxConditionOk() (*QuestionCondition, bool)`
+
+GetCommentBoxConditionOk returns a tuple with the CommentBoxCondition field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCommentBoxCondition
+
+`func (o *UpdateQuestionConfigBody) SetCommentBoxCondition(v QuestionCondition)`
+
+SetCommentBoxCondition sets CommentBoxCondition field to given value.
+
+### HasCommentBoxCondition
+
+`func (o *UpdateQuestionConfigBody) HasCommentBoxCondition() bool`
+
+HasCommentBoxCondition returns a boolean if a field has been set.
+
+### GetCommentBoxPrompt
+
+`func (o *UpdateQuestionConfigBody) GetCommentBoxPrompt() string`
+
+GetCommentBoxPrompt returns the CommentBoxPrompt field if non-nil, zero value otherwise.
+
+### GetCommentBoxPromptOk
+
+`func (o *UpdateQuestionConfigBody) GetCommentBoxPromptOk() (*string, bool)`
+
+GetCommentBoxPromptOk returns a tuple with the CommentBoxPrompt field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCommentBoxPrompt
+
+`func (o *UpdateQuestionConfigBody) SetCommentBoxPrompt(v string)`
+
+SetCommentBoxPrompt sets CommentBoxPrompt field to given value.
+
+### HasCommentBoxPrompt
+
+`func (o *UpdateQuestionConfigBody) HasCommentBoxPrompt() bool`
+
+HasCommentBoxPrompt returns a boolean if a field has been set.
 
 ### GetReportingOrder
 

@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -22,6 +21,7 @@ var _ MappedNullable = &BanUserUndoParams{}
 // BanUserUndoParams struct for BanUserUndoParams
 type BanUserUndoParams struct {
 	Changelog APIBanUserChangeLog `json:"changelog"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BanUserUndoParams BanUserUndoParams
@@ -79,6 +79,11 @@ func (o BanUserUndoParams) MarshalJSON() ([]byte, error) {
 func (o BanUserUndoParams) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["changelog"] = o.Changelog
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -106,15 +111,20 @@ func (o *BanUserUndoParams) UnmarshalJSON(data []byte) (err error) {
 
 	varBanUserUndoParams := _BanUserUndoParams{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBanUserUndoParams)
+	err = json.Unmarshal(data, &varBanUserUndoParams)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BanUserUndoParams(varBanUserUndoParams)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "changelog")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &GetNotificationsResponse{}
 type GetNotificationsResponse struct {
 	Status APIStatus `json:"status"`
 	Notifications []UserNotification `json:"notifications"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetNotificationsResponse GetNotificationsResponse
@@ -106,6 +106,11 @@ func (o GetNotificationsResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["status"] = o.Status
 	toSerialize["notifications"] = o.Notifications
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *GetNotificationsResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varGetNotificationsResponse := _GetNotificationsResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetNotificationsResponse)
+	err = json.Unmarshal(data, &varGetNotificationsResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetNotificationsResponse(varGetNotificationsResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "notifications")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

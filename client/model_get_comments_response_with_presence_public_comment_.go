@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -49,6 +48,7 @@ type GetCommentsResponseWithPresencePublicComment struct {
 	UrlIdWS *string `json:"urlIdWS,omitempty"`
 	UserIdWS *string `json:"userIdWS,omitempty"`
 	TenantIdWS *string `json:"tenantIdWS,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetCommentsResponseWithPresencePublicComment GetCommentsResponseWithPresencePublicComment
@@ -1001,6 +1001,11 @@ func (o GetCommentsResponseWithPresencePublicComment) ToMap() (map[string]interf
 	if !IsNil(o.TenantIdWS) {
 		toSerialize["tenantIdWS"] = o.TenantIdWS
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -1031,15 +1036,46 @@ func (o *GetCommentsResponseWithPresencePublicComment) UnmarshalJSON(data []byte
 
 	varGetCommentsResponseWithPresencePublicComment := _GetCommentsResponseWithPresencePublicComment{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetCommentsResponseWithPresencePublicComment)
+	err = json.Unmarshal(data, &varGetCommentsResponseWithPresencePublicComment)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetCommentsResponseWithPresencePublicComment(varGetCommentsResponseWithPresencePublicComment)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "statusCode")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "code")
+		delete(additionalProperties, "reason")
+		delete(additionalProperties, "translatedWarning")
+		delete(additionalProperties, "comments")
+		delete(additionalProperties, "user")
+		delete(additionalProperties, "urlIdClean")
+		delete(additionalProperties, "lastGenDate")
+		delete(additionalProperties, "includesPastPages")
+		delete(additionalProperties, "isDemo")
+		delete(additionalProperties, "commentCount")
+		delete(additionalProperties, "isSiteAdmin")
+		delete(additionalProperties, "hasBillingIssue")
+		delete(additionalProperties, "moduleData")
+		delete(additionalProperties, "pageNumber")
+		delete(additionalProperties, "isWhiteLabeled")
+		delete(additionalProperties, "isProd")
+		delete(additionalProperties, "isCrawler")
+		delete(additionalProperties, "notificationCount")
+		delete(additionalProperties, "hasMore")
+		delete(additionalProperties, "isClosed")
+		delete(additionalProperties, "presencePollState")
+		delete(additionalProperties, "customConfig")
+		delete(additionalProperties, "urlIdWS")
+		delete(additionalProperties, "userIdWS")
+		delete(additionalProperties, "tenantIdWS")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

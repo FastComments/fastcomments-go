@@ -20,7 +20,10 @@ var _ MappedNullable = &UpdateAPIUserSubscriptionData{}
 // UpdateAPIUserSubscriptionData struct for UpdateAPIUserSubscriptionData
 type UpdateAPIUserSubscriptionData struct {
 	NotificationFrequency *float64 `json:"notificationFrequency,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _UpdateAPIUserSubscriptionData UpdateAPIUserSubscriptionData
 
 // NewUpdateAPIUserSubscriptionData instantiates a new UpdateAPIUserSubscriptionData object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o UpdateAPIUserSubscriptionData) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.NotificationFrequency) {
 		toSerialize["notificationFrequency"] = o.NotificationFrequency
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *UpdateAPIUserSubscriptionData) UnmarshalJSON(data []byte) (err error) {
+	varUpdateAPIUserSubscriptionData := _UpdateAPIUserSubscriptionData{}
+
+	err = json.Unmarshal(data, &varUpdateAPIUserSubscriptionData)
+
+	if err != nil {
+		return err
+	}
+
+	*o = UpdateAPIUserSubscriptionData(varUpdateAPIUserSubscriptionData)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "notificationFrequency")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableUpdateAPIUserSubscriptionData struct {

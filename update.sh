@@ -4,12 +4,14 @@
 rm -rf ./client
 
 # Try to download the OpenAPI spec from the running FastComments server
-if wget -q http://localhost:3001/js/swagger.json -O ./openapi.json; then
+SPEC_FILE="./openapi.json"
+# wget truncates its output file on failure, so download next to the committed spec first.
+if wget -q http://localhost:3001/js/swagger.json -O ./openapi.json.tmp; then
+    mv ./openapi.json.tmp "$SPEC_FILE"
     echo "Downloaded OpenAPI spec from running server"
-    SPEC_FILE="./openapi.json"
 else
+    rm -f ./openapi.json.tmp
     echo "Server not running, using local OpenAPI spec"
-    SPEC_FILE="./openapi.yaml"
 fi
 
 # Generate the Go client using openapi-generator

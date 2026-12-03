@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type PublicAPIDeleteCommentResponse struct {
 	Comment *DeletedCommentResultComment `json:"comment,omitempty"`
 	HardRemoved bool `json:"hardRemoved"`
 	Status APIStatus `json:"status"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _PublicAPIDeleteCommentResponse PublicAPIDeleteCommentResponse
@@ -142,6 +142,11 @@ func (o PublicAPIDeleteCommentResponse) ToMap() (map[string]interface{}, error) 
 	}
 	toSerialize["hardRemoved"] = o.HardRemoved
 	toSerialize["status"] = o.Status
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -170,15 +175,22 @@ func (o *PublicAPIDeleteCommentResponse) UnmarshalJSON(data []byte) (err error) 
 
 	varPublicAPIDeleteCommentResponse := _PublicAPIDeleteCommentResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varPublicAPIDeleteCommentResponse)
+	err = json.Unmarshal(data, &varPublicAPIDeleteCommentResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = PublicAPIDeleteCommentResponse(varPublicAPIDeleteCommentResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "comment")
+		delete(additionalProperties, "hardRemoved")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

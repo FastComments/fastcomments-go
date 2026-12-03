@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type GetUserPresenceStatusesResponse struct {
 	Status APIStatus `json:"status"`
 	// Construct a type with a set of properties K of type T
 	UserIdsOnline map[string]bool `json:"userIdsOnline"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetUserPresenceStatusesResponse GetUserPresenceStatusesResponse
@@ -107,6 +107,11 @@ func (o GetUserPresenceStatusesResponse) ToMap() (map[string]interface{}, error)
 	toSerialize := map[string]interface{}{}
 	toSerialize["status"] = o.Status
 	toSerialize["userIdsOnline"] = o.UserIdsOnline
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *GetUserPresenceStatusesResponse) UnmarshalJSON(data []byte) (err error)
 
 	varGetUserPresenceStatusesResponse := _GetUserPresenceStatusesResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetUserPresenceStatusesResponse)
+	err = json.Unmarshal(data, &varGetUserPresenceStatusesResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetUserPresenceStatusesResponse(varGetUserPresenceStatusesResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "userIdsOnline")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

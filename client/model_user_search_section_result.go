@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &UserSearchSectionResult{}
 type UserSearchSectionResult struct {
 	Section UserSearchSection `json:"section"`
 	Users []UserSearchResult `json:"users"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UserSearchSectionResult UserSearchSectionResult
@@ -106,6 +106,11 @@ func (o UserSearchSectionResult) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["section"] = o.Section
 	toSerialize["users"] = o.Users
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *UserSearchSectionResult) UnmarshalJSON(data []byte) (err error) {
 
 	varUserSearchSectionResult := _UserSearchSectionResult{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUserSearchSectionResult)
+	err = json.Unmarshal(data, &varUserSearchSectionResult)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UserSearchSectionResult(varUserSearchSectionResult)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "section")
+		delete(additionalProperties, "users")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

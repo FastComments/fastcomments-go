@@ -27,7 +27,8 @@ Name | Type | Description | Notes
 **FromOfflineRestore** | Pointer to **bool** |  | [optional] 
 **AutoplayDelayMS** | Pointer to **int64** |  | [optional] 
 **FeedbackIds** | Pointer to **[]string** |  | [optional] 
-**QuestionValues** | Pointer to [**map[string]GifSearchResponseImagesInnerInner**](GifSearchResponseImagesInnerInner.md) | Construct a type with a set of properties K of type T | [optional] 
+**QuestionValues** | Pointer to [**map[string]RecordStringStringOrNumberOrNumberArrayValue**](RecordStringStringOrNumberOrNumberArrayValue.md) | Construct a type with a set of properties K of type T | [optional] 
+**Poll** | Pointer to [**CommentPollInput**](CommentPollInput.md) |  | [optional] 
 **Tos** | Pointer to **bool** |  | [optional] 
 **BotId** | Pointer to **string** |  | [optional] 
 **Approved** | Pointer to **bool** |  | [optional] 
@@ -667,20 +668,20 @@ HasFeedbackIds returns a boolean if a field has been set.
 
 ### GetQuestionValues
 
-`func (o *CreateCommentParams) GetQuestionValues() map[string]GifSearchResponseImagesInnerInner`
+`func (o *CreateCommentParams) GetQuestionValues() map[string]RecordStringStringOrNumberOrNumberArrayValue`
 
 GetQuestionValues returns the QuestionValues field if non-nil, zero value otherwise.
 
 ### GetQuestionValuesOk
 
-`func (o *CreateCommentParams) GetQuestionValuesOk() (*map[string]GifSearchResponseImagesInnerInner, bool)`
+`func (o *CreateCommentParams) GetQuestionValuesOk() (*map[string]RecordStringStringOrNumberOrNumberArrayValue, bool)`
 
 GetQuestionValuesOk returns a tuple with the QuestionValues field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetQuestionValues
 
-`func (o *CreateCommentParams) SetQuestionValues(v map[string]GifSearchResponseImagesInnerInner)`
+`func (o *CreateCommentParams) SetQuestionValues(v map[string]RecordStringStringOrNumberOrNumberArrayValue)`
 
 SetQuestionValues sets QuestionValues field to given value.
 
@@ -689,6 +690,31 @@ SetQuestionValues sets QuestionValues field to given value.
 `func (o *CreateCommentParams) HasQuestionValues() bool`
 
 HasQuestionValues returns a boolean if a field has been set.
+
+### GetPoll
+
+`func (o *CreateCommentParams) GetPoll() CommentPollInput`
+
+GetPoll returns the Poll field if non-nil, zero value otherwise.
+
+### GetPollOk
+
+`func (o *CreateCommentParams) GetPollOk() (*CommentPollInput, bool)`
+
+GetPollOk returns a tuple with the Poll field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPoll
+
+`func (o *CreateCommentParams) SetPoll(v CommentPollInput)`
+
+SetPoll sets Poll field to given value.
+
+### HasPoll
+
+`func (o *CreateCommentParams) HasPoll() bool`
+
+HasPoll returns a boolean if a field has been set.
 
 ### GetTos
 

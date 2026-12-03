@@ -30,10 +30,12 @@ Name | Type | Description | Notes
 **IsSpam** | Pointer to **bool** |  | [optional] 
 **AnonUserId** | Pointer to **NullableString** |  | [optional] 
 **FeedbackIds** | Pointer to **[]string** |  | [optional] 
+**Poll** | Pointer to [**NullableCommentPoll**](CommentPoll.md) |  | [optional] 
 **RequiresVerification** | Pointer to **bool** |  | [optional] 
 **EditKey** | Pointer to **string** |  | [optional] 
 **Approved** | Pointer to **bool** |  | [optional] 
 **IsUnread** | Pointer to **bool** |  | [optional] 
+**MyPollVotes** | Pointer to **[]string** | Ids of the options the current viewer voted for on this comment&#39;s poll. Only set when polls are enabled and they have voted. | [optional] 
 **MyVoteId** | Pointer to **string** |  | [optional] 
 **IsVotedDown** | Pointer to **bool** |  | [optional] 
 **IsVotedUp** | Pointer to **bool** |  | [optional] 
@@ -838,6 +840,41 @@ SetFeedbackIds sets FeedbackIds field to given value.
 
 HasFeedbackIds returns a boolean if a field has been set.
 
+### GetPoll
+
+`func (o *PublicComment) GetPoll() CommentPoll`
+
+GetPoll returns the Poll field if non-nil, zero value otherwise.
+
+### GetPollOk
+
+`func (o *PublicComment) GetPollOk() (*CommentPoll, bool)`
+
+GetPollOk returns a tuple with the Poll field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPoll
+
+`func (o *PublicComment) SetPoll(v CommentPoll)`
+
+SetPoll sets Poll field to given value.
+
+### HasPoll
+
+`func (o *PublicComment) HasPoll() bool`
+
+HasPoll returns a boolean if a field has been set.
+
+### SetPollNil
+
+`func (o *PublicComment) SetPollNil(b bool)`
+
+ SetPollNil sets the value for Poll to be an explicit nil
+
+### UnsetPoll
+`func (o *PublicComment) UnsetPoll()`
+
+UnsetPoll ensures that no value is present for Poll, not even an explicit nil
 ### GetRequiresVerification
 
 `func (o *PublicComment) GetRequiresVerification() bool`
@@ -937,6 +974,31 @@ SetIsUnread sets IsUnread field to given value.
 `func (o *PublicComment) HasIsUnread() bool`
 
 HasIsUnread returns a boolean if a field has been set.
+
+### GetMyPollVotes
+
+`func (o *PublicComment) GetMyPollVotes() []string`
+
+GetMyPollVotes returns the MyPollVotes field if non-nil, zero value otherwise.
+
+### GetMyPollVotesOk
+
+`func (o *PublicComment) GetMyPollVotesOk() (*[]string, bool)`
+
+GetMyPollVotesOk returns a tuple with the MyPollVotes field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMyPollVotes
+
+`func (o *PublicComment) SetMyPollVotes(v []string)`
+
+SetMyPollVotes sets MyPollVotes field to given value.
+
+### HasMyPollVotes
+
+`func (o *PublicComment) HasMyPollVotes() bool`
+
+HasMyPollVotes returns a boolean if a field has been set.
 
 ### GetMyVoteId
 

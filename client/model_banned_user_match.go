@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,6 +22,7 @@ var _ MappedNullable = &BannedUserMatch{}
 type BannedUserMatch struct {
 	MatchedOn BannedUserMatchType `json:"matchedOn"`
 	MatchedOnValue NullableBannedUserMatchMatchedOnValue `json:"matchedOnValue"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BannedUserMatch BannedUserMatch
@@ -108,6 +108,11 @@ func (o BannedUserMatch) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["matchedOn"] = o.MatchedOn
 	toSerialize["matchedOnValue"] = o.MatchedOnValue.Get()
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *BannedUserMatch) UnmarshalJSON(data []byte) (err error) {
 
 	varBannedUserMatch := _BannedUserMatch{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBannedUserMatch)
+	err = json.Unmarshal(data, &varBannedUserMatch)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BannedUserMatch(varBannedUserMatch)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "matchedOn")
+		delete(additionalProperties, "matchedOnValue")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

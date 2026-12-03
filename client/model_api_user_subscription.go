@@ -13,7 +13,6 @@ package client
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -30,6 +29,7 @@ type APIUserSubscription struct {
 	AnonUserId *string `json:"anonUserId,omitempty"`
 	UserId *string `json:"userId,omitempty"`
 	Id string `json:"id"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _APIUserSubscription APIUserSubscription
@@ -314,6 +314,11 @@ func (o APIUserSubscription) ToMap() (map[string]interface{}, error) {
 		toSerialize["userId"] = o.UserId
 	}
 	toSerialize["id"] = o.Id
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -343,15 +348,27 @@ func (o *APIUserSubscription) UnmarshalJSON(data []byte) (err error) {
 
 	varAPIUserSubscription := _APIUserSubscription{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAPIUserSubscription)
+	err = json.Unmarshal(data, &varAPIUserSubscription)
 
 	if err != nil {
 		return err
 	}
 
 	*o = APIUserSubscription(varAPIUserSubscription)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "notificationFrequency")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "pageTitle")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "urlId")
+		delete(additionalProperties, "anonUserId")
+		delete(additionalProperties, "userId")
+		delete(additionalProperties, "id")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

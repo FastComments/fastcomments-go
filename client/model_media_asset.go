@@ -12,7 +12,6 @@ package client
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ type MediaAsset struct {
 	W int32 `json:"w"`
 	H int32 `json:"h"`
 	Src string `json:"src"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _MediaAsset MediaAsset
@@ -133,6 +133,11 @@ func (o MediaAsset) ToMap() (map[string]interface{}, error) {
 	toSerialize["w"] = o.W
 	toSerialize["h"] = o.H
 	toSerialize["src"] = o.Src
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -162,15 +167,22 @@ func (o *MediaAsset) UnmarshalJSON(data []byte) (err error) {
 
 	varMediaAsset := _MediaAsset{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varMediaAsset)
+	err = json.Unmarshal(data, &varMediaAsset)
 
 	if err != nil {
 		return err
 	}
 
 	*o = MediaAsset(varMediaAsset)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "w")
+		delete(additionalProperties, "h")
+		delete(additionalProperties, "src")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }
