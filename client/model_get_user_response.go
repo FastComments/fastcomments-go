@@ -21,7 +21,7 @@ var _ MappedNullable = &GetUserResponse{}
 // GetUserResponse struct for GetUserResponse
 type GetUserResponse struct {
 	Status APIStatus `json:"status"`
-	User User `json:"user"`
+	User APIUser `json:"user"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _GetUserResponse GetUserResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetUserResponse(status APIStatus, user User) *GetUserResponse {
+func NewGetUserResponse(status APIStatus, user APIUser) *GetUserResponse {
 	this := GetUserResponse{}
 	this.Status = status
 	this.User = user
@@ -71,9 +71,9 @@ func (o *GetUserResponse) SetStatus(v APIStatus) {
 }
 
 // GetUser returns the User field value
-func (o *GetUserResponse) GetUser() User {
+func (o *GetUserResponse) GetUser() APIUser {
 	if o == nil {
-		var ret User
+		var ret APIUser
 		return ret
 	}
 
@@ -82,7 +82,7 @@ func (o *GetUserResponse) GetUser() User {
 
 // GetUserOk returns a tuple with the User field value
 // and a boolean to check if the value has been set.
-func (o *GetUserResponse) GetUserOk() (*User, bool) {
+func (o *GetUserResponse) GetUserOk() (*APIUser, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -90,7 +90,7 @@ func (o *GetUserResponse) GetUserOk() (*User, bool) {
 }
 
 // SetUser sets field value
-func (o *GetUserResponse) SetUser(v User) {
+func (o *GetUserResponse) SetUser(v APIUser) {
 	o.User = v
 }
 

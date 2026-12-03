@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Status** | [**APIStatus**](APIStatus.md) |  | 
-**UserBadges** | [**[]UserBadge**](UserBadge.md) |  | 
+**UserBadges** | [**[]APIUserBadge**](APIUserBadge.md) |  | 
 
 ## Methods
 
 ### NewAPIGetUserBadgesResponse
 
-`func NewAPIGetUserBadgesResponse(status APIStatus, userBadges []UserBadge, ) *APIGetUserBadgesResponse`
+`func NewAPIGetUserBadgesResponse(status APIStatus, userBadges []APIUserBadge, ) *APIGetUserBadgesResponse`
 
 NewAPIGetUserBadgesResponse instantiates a new APIGetUserBadgesResponse object
 This constructor will assign default values to properties that have it defined,
@@ -48,20 +48,20 @@ SetStatus sets Status field to given value.
 
 ### GetUserBadges
 
-`func (o *APIGetUserBadgesResponse) GetUserBadges() []UserBadge`
+`func (o *APIGetUserBadgesResponse) GetUserBadges() []APIUserBadge`
 
 GetUserBadges returns the UserBadges field if non-nil, zero value otherwise.
 
 ### GetUserBadgesOk
 
-`func (o *APIGetUserBadgesResponse) GetUserBadgesOk() (*[]UserBadge, bool)`
+`func (o *APIGetUserBadgesResponse) GetUserBadgesOk() (*[]APIUserBadge, bool)`
 
 GetUserBadgesOk returns a tuple with the UserBadges field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUserBadges
 
-`func (o *APIGetUserBadgesResponse) SetUserBadges(v []UserBadge)`
+`func (o *APIGetUserBadgesResponse) SetUserBadges(v []APIUserBadge)`
 
 SetUserBadges sets UserBadges field to given value.
 

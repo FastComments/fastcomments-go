@@ -21,7 +21,7 @@ var _ MappedNullable = &GetNotificationsResponse{}
 // GetNotificationsResponse struct for GetNotificationsResponse
 type GetNotificationsResponse struct {
 	Status APIStatus `json:"status"`
-	Notifications []UserNotification `json:"notifications"`
+	Notifications []APIUserNotification `json:"notifications"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _GetNotificationsResponse GetNotificationsResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetNotificationsResponse(status APIStatus, notifications []UserNotification) *GetNotificationsResponse {
+func NewGetNotificationsResponse(status APIStatus, notifications []APIUserNotification) *GetNotificationsResponse {
 	this := GetNotificationsResponse{}
 	this.Status = status
 	this.Notifications = notifications
@@ -71,9 +71,9 @@ func (o *GetNotificationsResponse) SetStatus(v APIStatus) {
 }
 
 // GetNotifications returns the Notifications field value
-func (o *GetNotificationsResponse) GetNotifications() []UserNotification {
+func (o *GetNotificationsResponse) GetNotifications() []APIUserNotification {
 	if o == nil {
-		var ret []UserNotification
+		var ret []APIUserNotification
 		return ret
 	}
 
@@ -82,7 +82,7 @@ func (o *GetNotificationsResponse) GetNotifications() []UserNotification {
 
 // GetNotificationsOk returns a tuple with the Notifications field value
 // and a boolean to check if the value has been set.
-func (o *GetNotificationsResponse) GetNotificationsOk() ([]UserNotification, bool) {
+func (o *GetNotificationsResponse) GetNotificationsOk() ([]APIUserNotification, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -90,7 +90,7 @@ func (o *GetNotificationsResponse) GetNotificationsOk() ([]UserNotification, boo
 }
 
 // SetNotifications sets field value
-func (o *GetNotificationsResponse) SetNotifications(v []UserNotification) {
+func (o *GetNotificationsResponse) SetNotifications(v []APIUserNotification) {
 	o.Notifications = v
 }
 

@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **RootCommentCount** | **int64** |  | 
 **CommentCount** | **int64** |  | 
 **CreatedAt** | **time.Time** |  | 
-**Title** | **string** |  | 
+**Title** | Pointer to **NullableString** |  | [optional] 
 **Url** | Pointer to **string** |  | [optional] 
 **UrlId** | **string** |  | 
 **Id** | **string** |  | 
@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 
 ### NewAPIPage
 
-`func NewAPIPage(rootCommentCount int64, commentCount int64, createdAt time.Time, title string, urlId string, id string, ) *APIPage`
+`func NewAPIPage(rootCommentCount int64, commentCount int64, createdAt time.Time, urlId string, id string, ) *APIPage`
 
 NewAPIPage instantiates a new APIPage object
 This constructor will assign default values to properties that have it defined,
@@ -162,7 +162,22 @@ and a boolean to check if the value has been set.
 
 SetTitle sets Title field to given value.
 
+### HasTitle
 
+`func (o *APIPage) HasTitle() bool`
+
+HasTitle returns a boolean if a field has been set.
+
+### SetTitleNil
+
+`func (o *APIPage) SetTitleNil(b bool)`
+
+ SetTitleNil sets the value for Title to be an explicit nil
+
+### UnsetTitle
+`func (o *APIPage) UnsetTitle()`
+
+UnsetTitle ensures that no value is present for Title, not even an explicit nil
 ### GetUrl
 
 `func (o *APIPage) GetUrl() string`

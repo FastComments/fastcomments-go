@@ -21,7 +21,7 @@ var _ MappedNullable = &GetHashTagsResponse{}
 // GetHashTagsResponse struct for GetHashTagsResponse
 type GetHashTagsResponse struct {
 	Status APIStatus `json:"status"`
-	HashTags []TenantHashTag `json:"hashTags"`
+	HashTags []APIHashTag `json:"hashTags"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _GetHashTagsResponse GetHashTagsResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetHashTagsResponse(status APIStatus, hashTags []TenantHashTag) *GetHashTagsResponse {
+func NewGetHashTagsResponse(status APIStatus, hashTags []APIHashTag) *GetHashTagsResponse {
 	this := GetHashTagsResponse{}
 	this.Status = status
 	this.HashTags = hashTags
@@ -71,9 +71,9 @@ func (o *GetHashTagsResponse) SetStatus(v APIStatus) {
 }
 
 // GetHashTags returns the HashTags field value
-func (o *GetHashTagsResponse) GetHashTags() []TenantHashTag {
+func (o *GetHashTagsResponse) GetHashTags() []APIHashTag {
 	if o == nil {
-		var ret []TenantHashTag
+		var ret []APIHashTag
 		return ret
 	}
 
@@ -82,7 +82,7 @@ func (o *GetHashTagsResponse) GetHashTags() []TenantHashTag {
 
 // GetHashTagsOk returns a tuple with the HashTags field value
 // and a boolean to check if the value has been set.
-func (o *GetHashTagsResponse) GetHashTagsOk() ([]TenantHashTag, bool) {
+func (o *GetHashTagsResponse) GetHashTagsOk() ([]APIHashTag, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -90,7 +90,7 @@ func (o *GetHashTagsResponse) GetHashTagsOk() ([]TenantHashTag, bool) {
 }
 
 // SetHashTags sets field value
-func (o *GetHashTagsResponse) SetHashTags(v []TenantHashTag) {
+func (o *GetHashTagsResponse) SetHashTags(v []APIHashTag) {
 	o.HashTags = v
 }
 

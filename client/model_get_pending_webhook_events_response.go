@@ -21,7 +21,7 @@ var _ MappedNullable = &GetPendingWebhookEventsResponse{}
 // GetPendingWebhookEventsResponse struct for GetPendingWebhookEventsResponse
 type GetPendingWebhookEventsResponse struct {
 	Status APIStatus `json:"status"`
-	PendingWebhookEvents []PendingCommentToSyncOutbound `json:"pendingWebhookEvents"`
+	PendingWebhookEvents []APIPendingWebhookEvent `json:"pendingWebhookEvents"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _GetPendingWebhookEventsResponse GetPendingWebhookEventsResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetPendingWebhookEventsResponse(status APIStatus, pendingWebhookEvents []PendingCommentToSyncOutbound) *GetPendingWebhookEventsResponse {
+func NewGetPendingWebhookEventsResponse(status APIStatus, pendingWebhookEvents []APIPendingWebhookEvent) *GetPendingWebhookEventsResponse {
 	this := GetPendingWebhookEventsResponse{}
 	this.Status = status
 	this.PendingWebhookEvents = pendingWebhookEvents
@@ -71,9 +71,9 @@ func (o *GetPendingWebhookEventsResponse) SetStatus(v APIStatus) {
 }
 
 // GetPendingWebhookEvents returns the PendingWebhookEvents field value
-func (o *GetPendingWebhookEventsResponse) GetPendingWebhookEvents() []PendingCommentToSyncOutbound {
+func (o *GetPendingWebhookEventsResponse) GetPendingWebhookEvents() []APIPendingWebhookEvent {
 	if o == nil {
-		var ret []PendingCommentToSyncOutbound
+		var ret []APIPendingWebhookEvent
 		return ret
 	}
 
@@ -82,7 +82,7 @@ func (o *GetPendingWebhookEventsResponse) GetPendingWebhookEvents() []PendingCom
 
 // GetPendingWebhookEventsOk returns a tuple with the PendingWebhookEvents field value
 // and a boolean to check if the value has been set.
-func (o *GetPendingWebhookEventsResponse) GetPendingWebhookEventsOk() ([]PendingCommentToSyncOutbound, bool) {
+func (o *GetPendingWebhookEventsResponse) GetPendingWebhookEventsOk() ([]APIPendingWebhookEvent, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -90,7 +90,7 @@ func (o *GetPendingWebhookEventsResponse) GetPendingWebhookEventsOk() ([]Pending
 }
 
 // SetPendingWebhookEvents sets field value
-func (o *GetPendingWebhookEventsResponse) SetPendingWebhookEvents(v []PendingCommentToSyncOutbound) {
+func (o *GetPendingWebhookEventsResponse) SetPendingWebhookEvents(v []APIPendingWebhookEvent) {
 	o.PendingWebhookEvents = v
 }
 

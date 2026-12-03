@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Badges** | [**[]TenantBadge**](TenantBadge.md) |  | 
+**Badges** | [**[]ModerationTenantBadge**](ModerationTenantBadge.md) |  | 
 **Status** | [**APIStatus**](APIStatus.md) |  | 
 
 ## Methods
 
 ### NewGetTenantManualBadgesResponse
 
-`func NewGetTenantManualBadgesResponse(badges []TenantBadge, status APIStatus, ) *GetTenantManualBadgesResponse`
+`func NewGetTenantManualBadgesResponse(badges []ModerationTenantBadge, status APIStatus, ) *GetTenantManualBadgesResponse`
 
 NewGetTenantManualBadgesResponse instantiates a new GetTenantManualBadgesResponse object
 This constructor will assign default values to properties that have it defined,
@@ -28,20 +28,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetBadges
 
-`func (o *GetTenantManualBadgesResponse) GetBadges() []TenantBadge`
+`func (o *GetTenantManualBadgesResponse) GetBadges() []ModerationTenantBadge`
 
 GetBadges returns the Badges field if non-nil, zero value otherwise.
 
 ### GetBadgesOk
 
-`func (o *GetTenantManualBadgesResponse) GetBadgesOk() (*[]TenantBadge, bool)`
+`func (o *GetTenantManualBadgesResponse) GetBadgesOk() (*[]ModerationTenantBadge, bool)`
 
 GetBadgesOk returns a tuple with the Badges field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBadges
 
-`func (o *GetTenantManualBadgesResponse) SetBadges(v []TenantBadge)`
+`func (o *GetTenantManualBadgesResponse) SetBadges(v []ModerationTenantBadge)`
 
 SetBadges sets Badges field to given value.
 

@@ -20,7 +20,7 @@ var _ MappedNullable = &GetUserManualBadgesResponse{}
 
 // GetUserManualBadgesResponse struct for GetUserManualBadgesResponse
 type GetUserManualBadgesResponse struct {
-	Badges []UserBadge `json:"badges"`
+	Badges []ModerationUserBadge `json:"badges"`
 	Status APIStatus `json:"status"`
 	AdditionalProperties map[string]interface{}
 }
@@ -31,7 +31,7 @@ type _GetUserManualBadgesResponse GetUserManualBadgesResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetUserManualBadgesResponse(badges []UserBadge, status APIStatus) *GetUserManualBadgesResponse {
+func NewGetUserManualBadgesResponse(badges []ModerationUserBadge, status APIStatus) *GetUserManualBadgesResponse {
 	this := GetUserManualBadgesResponse{}
 	this.Badges = badges
 	this.Status = status
@@ -47,9 +47,9 @@ func NewGetUserManualBadgesResponseWithDefaults() *GetUserManualBadgesResponse {
 }
 
 // GetBadges returns the Badges field value
-func (o *GetUserManualBadgesResponse) GetBadges() []UserBadge {
+func (o *GetUserManualBadgesResponse) GetBadges() []ModerationUserBadge {
 	if o == nil {
-		var ret []UserBadge
+		var ret []ModerationUserBadge
 		return ret
 	}
 
@@ -58,7 +58,7 @@ func (o *GetUserManualBadgesResponse) GetBadges() []UserBadge {
 
 // GetBadgesOk returns a tuple with the Badges field value
 // and a boolean to check if the value has been set.
-func (o *GetUserManualBadgesResponse) GetBadgesOk() ([]UserBadge, bool) {
+func (o *GetUserManualBadgesResponse) GetBadgesOk() ([]ModerationUserBadge, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -66,7 +66,7 @@ func (o *GetUserManualBadgesResponse) GetBadgesOk() ([]UserBadge, bool) {
 }
 
 // SetBadges sets field value
-func (o *GetUserManualBadgesResponse) SetBadges(v []UserBadge) {
+func (o *GetUserManualBadgesResponse) SetBadges(v []ModerationUserBadge) {
 	o.Badges = v
 }
 

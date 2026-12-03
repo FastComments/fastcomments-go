@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Status** | [**APIStatus**](APIStatus.md) |  | 
-**HashTag** | [**TenantHashTag**](TenantHashTag.md) |  | 
+**HashTag** | [**APIHashTag**](APIHashTag.md) |  | 
 **Reason** | **string** |  | 
 **Code** | **string** |  | 
 **SecondaryCode** | Pointer to **string** |  | [optional] 
@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 
 ### NewBulkCreateHashTagsResponseResultsInner
 
-`func NewBulkCreateHashTagsResponseResultsInner(status APIStatus, hashTag TenantHashTag, reason string, code string, ) *BulkCreateHashTagsResponseResultsInner`
+`func NewBulkCreateHashTagsResponseResultsInner(status APIStatus, hashTag APIHashTag, reason string, code string, ) *BulkCreateHashTagsResponseResultsInner`
 
 NewBulkCreateHashTagsResponseResultsInner instantiates a new BulkCreateHashTagsResponseResultsInner object
 This constructor will assign default values to properties that have it defined,
@@ -55,20 +55,20 @@ SetStatus sets Status field to given value.
 
 ### GetHashTag
 
-`func (o *BulkCreateHashTagsResponseResultsInner) GetHashTag() TenantHashTag`
+`func (o *BulkCreateHashTagsResponseResultsInner) GetHashTag() APIHashTag`
 
 GetHashTag returns the HashTag field if non-nil, zero value otherwise.
 
 ### GetHashTagOk
 
-`func (o *BulkCreateHashTagsResponseResultsInner) GetHashTagOk() (*TenantHashTag, bool)`
+`func (o *BulkCreateHashTagsResponseResultsInner) GetHashTagOk() (*APIHashTag, bool)`
 
 GetHashTagOk returns a tuple with the HashTag field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetHashTag
 
-`func (o *BulkCreateHashTagsResponseResultsInner) SetHashTag(v TenantHashTag)`
+`func (o *BulkCreateHashTagsResponseResultsInner) SetHashTag(v APIHashTag)`
 
 SetHashTag sets HashTag field to given value.
 

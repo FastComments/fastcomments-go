@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Status** | [**APIStatus**](APIStatus.md) |  | 
-**Data** | [**FindCommentsByRangeResponse**](FindCommentsByRangeResponse.md) |  | 
+**Data** | [**APIQuestionResultsWithComments**](APIQuestionResultsWithComments.md) |  | 
 
 ## Methods
 
 ### NewCombineQuestionResultsWithCommentsResponse
 
-`func NewCombineQuestionResultsWithCommentsResponse(status APIStatus, data FindCommentsByRangeResponse, ) *CombineQuestionResultsWithCommentsResponse`
+`func NewCombineQuestionResultsWithCommentsResponse(status APIStatus, data APIQuestionResultsWithComments, ) *CombineQuestionResultsWithCommentsResponse`
 
 NewCombineQuestionResultsWithCommentsResponse instantiates a new CombineQuestionResultsWithCommentsResponse object
 This constructor will assign default values to properties that have it defined,
@@ -48,20 +48,20 @@ SetStatus sets Status field to given value.
 
 ### GetData
 
-`func (o *CombineQuestionResultsWithCommentsResponse) GetData() FindCommentsByRangeResponse`
+`func (o *CombineQuestionResultsWithCommentsResponse) GetData() APIQuestionResultsWithComments`
 
 GetData returns the Data field if non-nil, zero value otherwise.
 
 ### GetDataOk
 
-`func (o *CombineQuestionResultsWithCommentsResponse) GetDataOk() (*FindCommentsByRangeResponse, bool)`
+`func (o *CombineQuestionResultsWithCommentsResponse) GetDataOk() (*APIQuestionResultsWithComments, bool)`
 
 GetDataOk returns a tuple with the Data field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetData
 
-`func (o *CombineQuestionResultsWithCommentsResponse) SetData(v FindCommentsByRangeResponse)`
+`func (o *CombineQuestionResultsWithCommentsResponse) SetData(v APIQuestionResultsWithComments)`
 
 SetData sets Data field to given value.
 

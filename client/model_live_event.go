@@ -31,7 +31,7 @@ type LiveEvent struct {
 	Comment *PubSubComment `json:"comment,omitempty"`
 	FeedPost *FeedPost `json:"feedPost,omitempty"`
 	CommentId *string `json:"commentId,omitempty"`
-	Poll *PickCommentPollOptionsOrTotalVotesOrClosesAt `json:"poll,omitempty"`
+	Poll *CommentPollUpdate `json:"poll,omitempty"`
 	ExtraInfo *LiveEventExtraInfo `json:"extraInfo,omitempty"`
 	Config map[string]interface{} `json:"config,omitempty"`
 	IsClosed *bool `json:"isClosed,omitempty"`
@@ -407,9 +407,9 @@ func (o *LiveEvent) SetCommentId(v string) {
 }
 
 // GetPoll returns the Poll field value if set, zero value otherwise.
-func (o *LiveEvent) GetPoll() PickCommentPollOptionsOrTotalVotesOrClosesAt {
+func (o *LiveEvent) GetPoll() CommentPollUpdate {
 	if o == nil || IsNil(o.Poll) {
-		var ret PickCommentPollOptionsOrTotalVotesOrClosesAt
+		var ret CommentPollUpdate
 		return ret
 	}
 	return *o.Poll
@@ -417,7 +417,7 @@ func (o *LiveEvent) GetPoll() PickCommentPollOptionsOrTotalVotesOrClosesAt {
 
 // GetPollOk returns a tuple with the Poll field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *LiveEvent) GetPollOk() (*PickCommentPollOptionsOrTotalVotesOrClosesAt, bool) {
+func (o *LiveEvent) GetPollOk() (*CommentPollUpdate, bool) {
 	if o == nil || IsNil(o.Poll) {
 		return nil, false
 	}
@@ -433,8 +433,8 @@ func (o *LiveEvent) HasPoll() bool {
 	return false
 }
 
-// SetPoll gets a reference to the given PickCommentPollOptionsOrTotalVotesOrClosesAt and assigns it to the Poll field.
-func (o *LiveEvent) SetPoll(v PickCommentPollOptionsOrTotalVotesOrClosesAt) {
+// SetPoll gets a reference to the given CommentPollUpdate and assigns it to the Poll field.
+func (o *LiveEvent) SetPoll(v CommentPollUpdate) {
 	o.Poll = &v
 }
 

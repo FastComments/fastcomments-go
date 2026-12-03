@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Badges** | [**[]UserBadge**](UserBadge.md) |  | 
+**Badges** | [**[]ModerationUserBadge**](ModerationUserBadge.md) |  | 
 **Status** | [**APIStatus**](APIStatus.md) |  | 
 
 ## Methods
 
 ### NewGetUserManualBadgesResponse
 
-`func NewGetUserManualBadgesResponse(badges []UserBadge, status APIStatus, ) *GetUserManualBadgesResponse`
+`func NewGetUserManualBadgesResponse(badges []ModerationUserBadge, status APIStatus, ) *GetUserManualBadgesResponse`
 
 NewGetUserManualBadgesResponse instantiates a new GetUserManualBadgesResponse object
 This constructor will assign default values to properties that have it defined,
@@ -28,20 +28,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetBadges
 
-`func (o *GetUserManualBadgesResponse) GetBadges() []UserBadge`
+`func (o *GetUserManualBadgesResponse) GetBadges() []ModerationUserBadge`
 
 GetBadges returns the Badges field if non-nil, zero value otherwise.
 
 ### GetBadgesOk
 
-`func (o *GetUserManualBadgesResponse) GetBadgesOk() (*[]UserBadge, bool)`
+`func (o *GetUserManualBadgesResponse) GetBadgesOk() (*[]ModerationUserBadge, bool)`
 
 GetBadgesOk returns a tuple with the Badges field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBadges
 
-`func (o *GetUserManualBadgesResponse) SetBadges(v []UserBadge)`
+`func (o *GetUserManualBadgesResponse) SetBadges(v []ModerationUserBadge)`
 
 SetBadges sets Badges field to given value.
 

@@ -20,7 +20,7 @@ var _ MappedNullable = &GetTenantManualBadgesResponse{}
 
 // GetTenantManualBadgesResponse struct for GetTenantManualBadgesResponse
 type GetTenantManualBadgesResponse struct {
-	Badges []TenantBadge `json:"badges"`
+	Badges []ModerationTenantBadge `json:"badges"`
 	Status APIStatus `json:"status"`
 	AdditionalProperties map[string]interface{}
 }
@@ -31,7 +31,7 @@ type _GetTenantManualBadgesResponse GetTenantManualBadgesResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetTenantManualBadgesResponse(badges []TenantBadge, status APIStatus) *GetTenantManualBadgesResponse {
+func NewGetTenantManualBadgesResponse(badges []ModerationTenantBadge, status APIStatus) *GetTenantManualBadgesResponse {
 	this := GetTenantManualBadgesResponse{}
 	this.Badges = badges
 	this.Status = status
@@ -47,9 +47,9 @@ func NewGetTenantManualBadgesResponseWithDefaults() *GetTenantManualBadgesRespon
 }
 
 // GetBadges returns the Badges field value
-func (o *GetTenantManualBadgesResponse) GetBadges() []TenantBadge {
+func (o *GetTenantManualBadgesResponse) GetBadges() []ModerationTenantBadge {
 	if o == nil {
-		var ret []TenantBadge
+		var ret []ModerationTenantBadge
 		return ret
 	}
 
@@ -58,7 +58,7 @@ func (o *GetTenantManualBadgesResponse) GetBadges() []TenantBadge {
 
 // GetBadgesOk returns a tuple with the Badges field value
 // and a boolean to check if the value has been set.
-func (o *GetTenantManualBadgesResponse) GetBadgesOk() ([]TenantBadge, bool) {
+func (o *GetTenantManualBadgesResponse) GetBadgesOk() ([]ModerationTenantBadge, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -66,7 +66,7 @@ func (o *GetTenantManualBadgesResponse) GetBadgesOk() ([]TenantBadge, bool) {
 }
 
 // SetBadges sets field value
-func (o *GetTenantManualBadgesResponse) SetBadges(v []TenantBadge) {
+func (o *GetTenantManualBadgesResponse) SetBadges(v []ModerationTenantBadge) {
 	o.Badges = v
 }
 

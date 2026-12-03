@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Status** | [**APIStatus**](APIStatus.md) |  | 
-**EmailTemplates** | [**[]CustomEmailTemplate**](CustomEmailTemplate.md) |  | 
+**EmailTemplates** | [**[]APICustomEmailTemplate**](APICustomEmailTemplate.md) |  | 
 
 ## Methods
 
 ### NewGetEmailTemplatesResponse
 
-`func NewGetEmailTemplatesResponse(status APIStatus, emailTemplates []CustomEmailTemplate, ) *GetEmailTemplatesResponse`
+`func NewGetEmailTemplatesResponse(status APIStatus, emailTemplates []APICustomEmailTemplate, ) *GetEmailTemplatesResponse`
 
 NewGetEmailTemplatesResponse instantiates a new GetEmailTemplatesResponse object
 This constructor will assign default values to properties that have it defined,
@@ -48,20 +48,20 @@ SetStatus sets Status field to given value.
 
 ### GetEmailTemplates
 
-`func (o *GetEmailTemplatesResponse) GetEmailTemplates() []CustomEmailTemplate`
+`func (o *GetEmailTemplatesResponse) GetEmailTemplates() []APICustomEmailTemplate`
 
 GetEmailTemplates returns the EmailTemplates field if non-nil, zero value otherwise.
 
 ### GetEmailTemplatesOk
 
-`func (o *GetEmailTemplatesResponse) GetEmailTemplatesOk() (*[]CustomEmailTemplate, bool)`
+`func (o *GetEmailTemplatesResponse) GetEmailTemplatesOk() (*[]APICustomEmailTemplate, bool)`
 
 GetEmailTemplatesOk returns a tuple with the EmailTemplates field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEmailTemplates
 
-`func (o *GetEmailTemplatesResponse) SetEmailTemplates(v []CustomEmailTemplate)`
+`func (o *GetEmailTemplatesResponse) SetEmailTemplates(v []APICustomEmailTemplate)`
 
 SetEmailTemplates sets EmailTemplates field to given value.
 

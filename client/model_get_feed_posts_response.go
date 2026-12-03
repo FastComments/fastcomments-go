@@ -21,7 +21,7 @@ var _ MappedNullable = &GetFeedPostsResponse{}
 // GetFeedPostsResponse struct for GetFeedPostsResponse
 type GetFeedPostsResponse struct {
 	Status APIStatus `json:"status"`
-	FeedPosts []FeedPost `json:"feedPosts"`
+	FeedPosts []APIFeedPost `json:"feedPosts"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _GetFeedPostsResponse GetFeedPostsResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetFeedPostsResponse(status APIStatus, feedPosts []FeedPost) *GetFeedPostsResponse {
+func NewGetFeedPostsResponse(status APIStatus, feedPosts []APIFeedPost) *GetFeedPostsResponse {
 	this := GetFeedPostsResponse{}
 	this.Status = status
 	this.FeedPosts = feedPosts
@@ -71,9 +71,9 @@ func (o *GetFeedPostsResponse) SetStatus(v APIStatus) {
 }
 
 // GetFeedPosts returns the FeedPosts field value
-func (o *GetFeedPostsResponse) GetFeedPosts() []FeedPost {
+func (o *GetFeedPostsResponse) GetFeedPosts() []APIFeedPost {
 	if o == nil {
-		var ret []FeedPost
+		var ret []APIFeedPost
 		return ret
 	}
 
@@ -82,7 +82,7 @@ func (o *GetFeedPostsResponse) GetFeedPosts() []FeedPost {
 
 // GetFeedPostsOk returns a tuple with the FeedPosts field value
 // and a boolean to check if the value has been set.
-func (o *GetFeedPostsResponse) GetFeedPostsOk() ([]FeedPost, bool) {
+func (o *GetFeedPostsResponse) GetFeedPostsOk() ([]APIFeedPost, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -90,7 +90,7 @@ func (o *GetFeedPostsResponse) GetFeedPostsOk() ([]FeedPost, bool) {
 }
 
 // SetFeedPosts sets field value
-func (o *GetFeedPostsResponse) SetFeedPosts(v []FeedPost) {
+func (o *GetFeedPostsResponse) SetFeedPosts(v []APIFeedPost) {
 	o.FeedPosts = v
 }
 

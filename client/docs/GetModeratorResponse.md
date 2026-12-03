@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Status** | [**APIStatus**](APIStatus.md) |  | 
-**Moderator** | [**Moderator**](Moderator.md) |  | 
+**Moderator** | [**APIModerator**](APIModerator.md) |  | 
 
 ## Methods
 
 ### NewGetModeratorResponse
 
-`func NewGetModeratorResponse(status APIStatus, moderator Moderator, ) *GetModeratorResponse`
+`func NewGetModeratorResponse(status APIStatus, moderator APIModerator, ) *GetModeratorResponse`
 
 NewGetModeratorResponse instantiates a new GetModeratorResponse object
 This constructor will assign default values to properties that have it defined,
@@ -48,20 +48,20 @@ SetStatus sets Status field to given value.
 
 ### GetModerator
 
-`func (o *GetModeratorResponse) GetModerator() Moderator`
+`func (o *GetModeratorResponse) GetModerator() APIModerator`
 
 GetModerator returns the Moderator field if non-nil, zero value otherwise.
 
 ### GetModeratorOk
 
-`func (o *GetModeratorResponse) GetModeratorOk() (*Moderator, bool)`
+`func (o *GetModeratorResponse) GetModeratorOk() (*APIModerator, bool)`
 
 GetModeratorOk returns a tuple with the Moderator field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetModerator
 
-`func (o *GetModeratorResponse) SetModerator(v Moderator)`
+`func (o *GetModeratorResponse) SetModerator(v APIModerator)`
 
 SetModerator sets Moderator field to given value.
 

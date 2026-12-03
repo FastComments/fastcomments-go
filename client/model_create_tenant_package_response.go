@@ -21,7 +21,7 @@ var _ MappedNullable = &CreateTenantPackageResponse{}
 // CreateTenantPackageResponse struct for CreateTenantPackageResponse
 type CreateTenantPackageResponse struct {
 	Status APIStatus `json:"status"`
-	TenantPackage TenantPackage `json:"tenantPackage"`
+	TenantPackage APITenantPackage `json:"tenantPackage"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _CreateTenantPackageResponse CreateTenantPackageResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateTenantPackageResponse(status APIStatus, tenantPackage TenantPackage) *CreateTenantPackageResponse {
+func NewCreateTenantPackageResponse(status APIStatus, tenantPackage APITenantPackage) *CreateTenantPackageResponse {
 	this := CreateTenantPackageResponse{}
 	this.Status = status
 	this.TenantPackage = tenantPackage
@@ -71,9 +71,9 @@ func (o *CreateTenantPackageResponse) SetStatus(v APIStatus) {
 }
 
 // GetTenantPackage returns the TenantPackage field value
-func (o *CreateTenantPackageResponse) GetTenantPackage() TenantPackage {
+func (o *CreateTenantPackageResponse) GetTenantPackage() APITenantPackage {
 	if o == nil {
-		var ret TenantPackage
+		var ret APITenantPackage
 		return ret
 	}
 
@@ -82,7 +82,7 @@ func (o *CreateTenantPackageResponse) GetTenantPackage() TenantPackage {
 
 // GetTenantPackageOk returns a tuple with the TenantPackage field value
 // and a boolean to check if the value has been set.
-func (o *CreateTenantPackageResponse) GetTenantPackageOk() (*TenantPackage, bool) {
+func (o *CreateTenantPackageResponse) GetTenantPackageOk() (*APITenantPackage, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -90,7 +90,7 @@ func (o *CreateTenantPackageResponse) GetTenantPackageOk() (*TenantPackage, bool
 }
 
 // SetTenantPackage sets field value
-func (o *CreateTenantPackageResponse) SetTenantPackage(v TenantPackage) {
+func (o *CreateTenantPackageResponse) SetTenantPackage(v APITenantPackage) {
 	o.TenantPackage = v
 }
 

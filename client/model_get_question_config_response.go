@@ -21,7 +21,7 @@ var _ MappedNullable = &GetQuestionConfigResponse{}
 // GetQuestionConfigResponse struct for GetQuestionConfigResponse
 type GetQuestionConfigResponse struct {
 	Status APIStatus `json:"status"`
-	QuestionConfig QuestionConfig `json:"questionConfig"`
+	QuestionConfig APIQuestionConfig `json:"questionConfig"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _GetQuestionConfigResponse GetQuestionConfigResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetQuestionConfigResponse(status APIStatus, questionConfig QuestionConfig) *GetQuestionConfigResponse {
+func NewGetQuestionConfigResponse(status APIStatus, questionConfig APIQuestionConfig) *GetQuestionConfigResponse {
 	this := GetQuestionConfigResponse{}
 	this.Status = status
 	this.QuestionConfig = questionConfig
@@ -71,9 +71,9 @@ func (o *GetQuestionConfigResponse) SetStatus(v APIStatus) {
 }
 
 // GetQuestionConfig returns the QuestionConfig field value
-func (o *GetQuestionConfigResponse) GetQuestionConfig() QuestionConfig {
+func (o *GetQuestionConfigResponse) GetQuestionConfig() APIQuestionConfig {
 	if o == nil {
-		var ret QuestionConfig
+		var ret APIQuestionConfig
 		return ret
 	}
 
@@ -82,7 +82,7 @@ func (o *GetQuestionConfigResponse) GetQuestionConfig() QuestionConfig {
 
 // GetQuestionConfigOk returns a tuple with the QuestionConfig field value
 // and a boolean to check if the value has been set.
-func (o *GetQuestionConfigResponse) GetQuestionConfigOk() (*QuestionConfig, bool) {
+func (o *GetQuestionConfigResponse) GetQuestionConfigOk() (*APIQuestionConfig, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -90,7 +90,7 @@ func (o *GetQuestionConfigResponse) GetQuestionConfigOk() (*QuestionConfig, bool
 }
 
 // SetQuestionConfig sets field value
-func (o *GetQuestionConfigResponse) SetQuestionConfig(v QuestionConfig) {
+func (o *GetQuestionConfigResponse) SetQuestionConfig(v APIQuestionConfig) {
 	o.QuestionConfig = v
 }
 

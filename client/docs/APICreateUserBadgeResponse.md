@@ -5,14 +5,14 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Status** | [**APIStatus**](APIStatus.md) |  | 
-**UserBadge** | [**UserBadge**](UserBadge.md) |  | 
+**UserBadge** | [**APIUserBadge**](APIUserBadge.md) |  | 
 **Notes** | Pointer to **[]string** |  | [optional] 
 
 ## Methods
 
 ### NewAPICreateUserBadgeResponse
 
-`func NewAPICreateUserBadgeResponse(status APIStatus, userBadge UserBadge, ) *APICreateUserBadgeResponse`
+`func NewAPICreateUserBadgeResponse(status APIStatus, userBadge APIUserBadge, ) *APICreateUserBadgeResponse`
 
 NewAPICreateUserBadgeResponse instantiates a new APICreateUserBadgeResponse object
 This constructor will assign default values to properties that have it defined,
@@ -49,20 +49,20 @@ SetStatus sets Status field to given value.
 
 ### GetUserBadge
 
-`func (o *APICreateUserBadgeResponse) GetUserBadge() UserBadge`
+`func (o *APICreateUserBadgeResponse) GetUserBadge() APIUserBadge`
 
 GetUserBadge returns the UserBadge field if non-nil, zero value otherwise.
 
 ### GetUserBadgeOk
 
-`func (o *APICreateUserBadgeResponse) GetUserBadgeOk() (*UserBadge, bool)`
+`func (o *APICreateUserBadgeResponse) GetUserBadgeOk() (*APIUserBadge, bool)`
 
 GetUserBadgeOk returns a tuple with the UserBadge field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUserBadge
 
-`func (o *APICreateUserBadgeResponse) SetUserBadge(v UserBadge)`
+`func (o *APICreateUserBadgeResponse) SetUserBadge(v APIUserBadge)`
 
 SetUserBadge sets UserBadge field to given value.
 

@@ -12,6 +12,7 @@ package client
 
 import (
 	"encoding/json"
+	"fmt"
 )
 
 // checks if the GetCommentsForUserResponse type satisfies the MappedNullable interface at compile time
@@ -19,6 +20,20 @@ var _ MappedNullable = &GetCommentsForUserResponse{}
 
 // GetCommentsForUserResponse struct for GetCommentsForUserResponse
 type GetCommentsForUserResponse struct {
+	Status string `json:"status"`
+	Code *string `json:"code,omitempty"`
+	Reason *string `json:"reason,omitempty"`
+	Comments []PublicCommentWithPage `json:"comments"`
+	User NullableUserSessionInfo `json:"user,omitempty"`
+	IncludesPastPages *bool `json:"includesPastPages,omitempty"`
+	IsDemo *bool `json:"isDemo,omitempty"`
+	CustomConfig *CustomConfigParameters `json:"customConfig,omitempty"`
+	CommentCount *int32 `json:"commentCount,omitempty"`
+	IsWhiteLabeled *bool `json:"isWhiteLabeled,omitempty"`
+	IsSiteAdmin *bool `json:"isSiteAdmin,omitempty"`
+	IsProd *bool `json:"isProd,omitempty"`
+	IsCrawler *bool `json:"isCrawler,omitempty"`
+	HasMore *bool `json:"hasMore,omitempty"`
 	ModeratingTenantIds []string `json:"moderatingTenantIds,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -29,8 +44,10 @@ type _GetCommentsForUserResponse GetCommentsForUserResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetCommentsForUserResponse() *GetCommentsForUserResponse {
+func NewGetCommentsForUserResponse(status string, comments []PublicCommentWithPage) *GetCommentsForUserResponse {
 	this := GetCommentsForUserResponse{}
+	this.Status = status
+	this.Comments = comments
 	return &this
 }
 
@@ -40,6 +57,448 @@ func NewGetCommentsForUserResponse() *GetCommentsForUserResponse {
 func NewGetCommentsForUserResponseWithDefaults() *GetCommentsForUserResponse {
 	this := GetCommentsForUserResponse{}
 	return &this
+}
+
+// GetStatus returns the Status field value
+func (o *GetCommentsForUserResponse) GetStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *GetCommentsForUserResponse) GetStatusOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *GetCommentsForUserResponse) SetStatus(v string) {
+	o.Status = v
+}
+
+// GetCode returns the Code field value if set, zero value otherwise.
+func (o *GetCommentsForUserResponse) GetCode() string {
+	if o == nil || IsNil(o.Code) {
+		var ret string
+		return ret
+	}
+	return *o.Code
+}
+
+// GetCodeOk returns a tuple with the Code field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetCommentsForUserResponse) GetCodeOk() (*string, bool) {
+	if o == nil || IsNil(o.Code) {
+		return nil, false
+	}
+	return o.Code, true
+}
+
+// HasCode returns a boolean if a field has been set.
+func (o *GetCommentsForUserResponse) HasCode() bool {
+	if o != nil && !IsNil(o.Code) {
+		return true
+	}
+
+	return false
+}
+
+// SetCode gets a reference to the given string and assigns it to the Code field.
+func (o *GetCommentsForUserResponse) SetCode(v string) {
+	o.Code = &v
+}
+
+// GetReason returns the Reason field value if set, zero value otherwise.
+func (o *GetCommentsForUserResponse) GetReason() string {
+	if o == nil || IsNil(o.Reason) {
+		var ret string
+		return ret
+	}
+	return *o.Reason
+}
+
+// GetReasonOk returns a tuple with the Reason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetCommentsForUserResponse) GetReasonOk() (*string, bool) {
+	if o == nil || IsNil(o.Reason) {
+		return nil, false
+	}
+	return o.Reason, true
+}
+
+// HasReason returns a boolean if a field has been set.
+func (o *GetCommentsForUserResponse) HasReason() bool {
+	if o != nil && !IsNil(o.Reason) {
+		return true
+	}
+
+	return false
+}
+
+// SetReason gets a reference to the given string and assigns it to the Reason field.
+func (o *GetCommentsForUserResponse) SetReason(v string) {
+	o.Reason = &v
+}
+
+// GetComments returns the Comments field value
+func (o *GetCommentsForUserResponse) GetComments() []PublicCommentWithPage {
+	if o == nil {
+		var ret []PublicCommentWithPage
+		return ret
+	}
+
+	return o.Comments
+}
+
+// GetCommentsOk returns a tuple with the Comments field value
+// and a boolean to check if the value has been set.
+func (o *GetCommentsForUserResponse) GetCommentsOk() ([]PublicCommentWithPage, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Comments, true
+}
+
+// SetComments sets field value
+func (o *GetCommentsForUserResponse) SetComments(v []PublicCommentWithPage) {
+	o.Comments = v
+}
+
+// GetUser returns the User field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetCommentsForUserResponse) GetUser() UserSessionInfo {
+	if o == nil || IsNil(o.User.Get()) {
+		var ret UserSessionInfo
+		return ret
+	}
+	return *o.User.Get()
+}
+
+// GetUserOk returns a tuple with the User field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetCommentsForUserResponse) GetUserOk() (*UserSessionInfo, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.User.Get(), o.User.IsSet()
+}
+
+// HasUser returns a boolean if a field has been set.
+func (o *GetCommentsForUserResponse) HasUser() bool {
+	if o != nil && o.User.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUser gets a reference to the given NullableUserSessionInfo and assigns it to the User field.
+func (o *GetCommentsForUserResponse) SetUser(v UserSessionInfo) {
+	o.User.Set(&v)
+}
+// SetUserNil sets the value for User to be an explicit nil
+func (o *GetCommentsForUserResponse) SetUserNil() {
+	o.User.Set(nil)
+}
+
+// UnsetUser ensures that no value is present for User, not even an explicit nil
+func (o *GetCommentsForUserResponse) UnsetUser() {
+	o.User.Unset()
+}
+
+// GetIncludesPastPages returns the IncludesPastPages field value if set, zero value otherwise.
+func (o *GetCommentsForUserResponse) GetIncludesPastPages() bool {
+	if o == nil || IsNil(o.IncludesPastPages) {
+		var ret bool
+		return ret
+	}
+	return *o.IncludesPastPages
+}
+
+// GetIncludesPastPagesOk returns a tuple with the IncludesPastPages field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetCommentsForUserResponse) GetIncludesPastPagesOk() (*bool, bool) {
+	if o == nil || IsNil(o.IncludesPastPages) {
+		return nil, false
+	}
+	return o.IncludesPastPages, true
+}
+
+// HasIncludesPastPages returns a boolean if a field has been set.
+func (o *GetCommentsForUserResponse) HasIncludesPastPages() bool {
+	if o != nil && !IsNil(o.IncludesPastPages) {
+		return true
+	}
+
+	return false
+}
+
+// SetIncludesPastPages gets a reference to the given bool and assigns it to the IncludesPastPages field.
+func (o *GetCommentsForUserResponse) SetIncludesPastPages(v bool) {
+	o.IncludesPastPages = &v
+}
+
+// GetIsDemo returns the IsDemo field value if set, zero value otherwise.
+func (o *GetCommentsForUserResponse) GetIsDemo() bool {
+	if o == nil || IsNil(o.IsDemo) {
+		var ret bool
+		return ret
+	}
+	return *o.IsDemo
+}
+
+// GetIsDemoOk returns a tuple with the IsDemo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetCommentsForUserResponse) GetIsDemoOk() (*bool, bool) {
+	if o == nil || IsNil(o.IsDemo) {
+		return nil, false
+	}
+	return o.IsDemo, true
+}
+
+// HasIsDemo returns a boolean if a field has been set.
+func (o *GetCommentsForUserResponse) HasIsDemo() bool {
+	if o != nil && !IsNil(o.IsDemo) {
+		return true
+	}
+
+	return false
+}
+
+// SetIsDemo gets a reference to the given bool and assigns it to the IsDemo field.
+func (o *GetCommentsForUserResponse) SetIsDemo(v bool) {
+	o.IsDemo = &v
+}
+
+// GetCustomConfig returns the CustomConfig field value if set, zero value otherwise.
+func (o *GetCommentsForUserResponse) GetCustomConfig() CustomConfigParameters {
+	if o == nil || IsNil(o.CustomConfig) {
+		var ret CustomConfigParameters
+		return ret
+	}
+	return *o.CustomConfig
+}
+
+// GetCustomConfigOk returns a tuple with the CustomConfig field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetCommentsForUserResponse) GetCustomConfigOk() (*CustomConfigParameters, bool) {
+	if o == nil || IsNil(o.CustomConfig) {
+		return nil, false
+	}
+	return o.CustomConfig, true
+}
+
+// HasCustomConfig returns a boolean if a field has been set.
+func (o *GetCommentsForUserResponse) HasCustomConfig() bool {
+	if o != nil && !IsNil(o.CustomConfig) {
+		return true
+	}
+
+	return false
+}
+
+// SetCustomConfig gets a reference to the given CustomConfigParameters and assigns it to the CustomConfig field.
+func (o *GetCommentsForUserResponse) SetCustomConfig(v CustomConfigParameters) {
+	o.CustomConfig = &v
+}
+
+// GetCommentCount returns the CommentCount field value if set, zero value otherwise.
+func (o *GetCommentsForUserResponse) GetCommentCount() int32 {
+	if o == nil || IsNil(o.CommentCount) {
+		var ret int32
+		return ret
+	}
+	return *o.CommentCount
+}
+
+// GetCommentCountOk returns a tuple with the CommentCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetCommentsForUserResponse) GetCommentCountOk() (*int32, bool) {
+	if o == nil || IsNil(o.CommentCount) {
+		return nil, false
+	}
+	return o.CommentCount, true
+}
+
+// HasCommentCount returns a boolean if a field has been set.
+func (o *GetCommentsForUserResponse) HasCommentCount() bool {
+	if o != nil && !IsNil(o.CommentCount) {
+		return true
+	}
+
+	return false
+}
+
+// SetCommentCount gets a reference to the given int32 and assigns it to the CommentCount field.
+func (o *GetCommentsForUserResponse) SetCommentCount(v int32) {
+	o.CommentCount = &v
+}
+
+// GetIsWhiteLabeled returns the IsWhiteLabeled field value if set, zero value otherwise.
+func (o *GetCommentsForUserResponse) GetIsWhiteLabeled() bool {
+	if o == nil || IsNil(o.IsWhiteLabeled) {
+		var ret bool
+		return ret
+	}
+	return *o.IsWhiteLabeled
+}
+
+// GetIsWhiteLabeledOk returns a tuple with the IsWhiteLabeled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetCommentsForUserResponse) GetIsWhiteLabeledOk() (*bool, bool) {
+	if o == nil || IsNil(o.IsWhiteLabeled) {
+		return nil, false
+	}
+	return o.IsWhiteLabeled, true
+}
+
+// HasIsWhiteLabeled returns a boolean if a field has been set.
+func (o *GetCommentsForUserResponse) HasIsWhiteLabeled() bool {
+	if o != nil && !IsNil(o.IsWhiteLabeled) {
+		return true
+	}
+
+	return false
+}
+
+// SetIsWhiteLabeled gets a reference to the given bool and assigns it to the IsWhiteLabeled field.
+func (o *GetCommentsForUserResponse) SetIsWhiteLabeled(v bool) {
+	o.IsWhiteLabeled = &v
+}
+
+// GetIsSiteAdmin returns the IsSiteAdmin field value if set, zero value otherwise.
+func (o *GetCommentsForUserResponse) GetIsSiteAdmin() bool {
+	if o == nil || IsNil(o.IsSiteAdmin) {
+		var ret bool
+		return ret
+	}
+	return *o.IsSiteAdmin
+}
+
+// GetIsSiteAdminOk returns a tuple with the IsSiteAdmin field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetCommentsForUserResponse) GetIsSiteAdminOk() (*bool, bool) {
+	if o == nil || IsNil(o.IsSiteAdmin) {
+		return nil, false
+	}
+	return o.IsSiteAdmin, true
+}
+
+// HasIsSiteAdmin returns a boolean if a field has been set.
+func (o *GetCommentsForUserResponse) HasIsSiteAdmin() bool {
+	if o != nil && !IsNil(o.IsSiteAdmin) {
+		return true
+	}
+
+	return false
+}
+
+// SetIsSiteAdmin gets a reference to the given bool and assigns it to the IsSiteAdmin field.
+func (o *GetCommentsForUserResponse) SetIsSiteAdmin(v bool) {
+	o.IsSiteAdmin = &v
+}
+
+// GetIsProd returns the IsProd field value if set, zero value otherwise.
+func (o *GetCommentsForUserResponse) GetIsProd() bool {
+	if o == nil || IsNil(o.IsProd) {
+		var ret bool
+		return ret
+	}
+	return *o.IsProd
+}
+
+// GetIsProdOk returns a tuple with the IsProd field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetCommentsForUserResponse) GetIsProdOk() (*bool, bool) {
+	if o == nil || IsNil(o.IsProd) {
+		return nil, false
+	}
+	return o.IsProd, true
+}
+
+// HasIsProd returns a boolean if a field has been set.
+func (o *GetCommentsForUserResponse) HasIsProd() bool {
+	if o != nil && !IsNil(o.IsProd) {
+		return true
+	}
+
+	return false
+}
+
+// SetIsProd gets a reference to the given bool and assigns it to the IsProd field.
+func (o *GetCommentsForUserResponse) SetIsProd(v bool) {
+	o.IsProd = &v
+}
+
+// GetIsCrawler returns the IsCrawler field value if set, zero value otherwise.
+func (o *GetCommentsForUserResponse) GetIsCrawler() bool {
+	if o == nil || IsNil(o.IsCrawler) {
+		var ret bool
+		return ret
+	}
+	return *o.IsCrawler
+}
+
+// GetIsCrawlerOk returns a tuple with the IsCrawler field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetCommentsForUserResponse) GetIsCrawlerOk() (*bool, bool) {
+	if o == nil || IsNil(o.IsCrawler) {
+		return nil, false
+	}
+	return o.IsCrawler, true
+}
+
+// HasIsCrawler returns a boolean if a field has been set.
+func (o *GetCommentsForUserResponse) HasIsCrawler() bool {
+	if o != nil && !IsNil(o.IsCrawler) {
+		return true
+	}
+
+	return false
+}
+
+// SetIsCrawler gets a reference to the given bool and assigns it to the IsCrawler field.
+func (o *GetCommentsForUserResponse) SetIsCrawler(v bool) {
+	o.IsCrawler = &v
+}
+
+// GetHasMore returns the HasMore field value if set, zero value otherwise.
+func (o *GetCommentsForUserResponse) GetHasMore() bool {
+	if o == nil || IsNil(o.HasMore) {
+		var ret bool
+		return ret
+	}
+	return *o.HasMore
+}
+
+// GetHasMoreOk returns a tuple with the HasMore field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetCommentsForUserResponse) GetHasMoreOk() (*bool, bool) {
+	if o == nil || IsNil(o.HasMore) {
+		return nil, false
+	}
+	return o.HasMore, true
+}
+
+// HasHasMore returns a boolean if a field has been set.
+func (o *GetCommentsForUserResponse) HasHasMore() bool {
+	if o != nil && !IsNil(o.HasMore) {
+		return true
+	}
+
+	return false
+}
+
+// SetHasMore gets a reference to the given bool and assigns it to the HasMore field.
+func (o *GetCommentsForUserResponse) SetHasMore(v bool) {
+	o.HasMore = &v
 }
 
 // GetModeratingTenantIds returns the ModeratingTenantIds field value if set, zero value otherwise.
@@ -84,6 +543,44 @@ func (o GetCommentsForUserResponse) MarshalJSON() ([]byte, error) {
 
 func (o GetCommentsForUserResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	toSerialize["status"] = o.Status
+	if !IsNil(o.Code) {
+		toSerialize["code"] = o.Code
+	}
+	if !IsNil(o.Reason) {
+		toSerialize["reason"] = o.Reason
+	}
+	toSerialize["comments"] = o.Comments
+	if o.User.IsSet() {
+		toSerialize["user"] = o.User.Get()
+	}
+	if !IsNil(o.IncludesPastPages) {
+		toSerialize["includesPastPages"] = o.IncludesPastPages
+	}
+	if !IsNil(o.IsDemo) {
+		toSerialize["isDemo"] = o.IsDemo
+	}
+	if !IsNil(o.CustomConfig) {
+		toSerialize["customConfig"] = o.CustomConfig
+	}
+	if !IsNil(o.CommentCount) {
+		toSerialize["commentCount"] = o.CommentCount
+	}
+	if !IsNil(o.IsWhiteLabeled) {
+		toSerialize["isWhiteLabeled"] = o.IsWhiteLabeled
+	}
+	if !IsNil(o.IsSiteAdmin) {
+		toSerialize["isSiteAdmin"] = o.IsSiteAdmin
+	}
+	if !IsNil(o.IsProd) {
+		toSerialize["isProd"] = o.IsProd
+	}
+	if !IsNil(o.IsCrawler) {
+		toSerialize["isCrawler"] = o.IsCrawler
+	}
+	if !IsNil(o.HasMore) {
+		toSerialize["hasMore"] = o.HasMore
+	}
 	if !IsNil(o.ModeratingTenantIds) {
 		toSerialize["moderatingTenantIds"] = o.ModeratingTenantIds
 	}
@@ -96,6 +593,28 @@ func (o GetCommentsForUserResponse) ToMap() (map[string]interface{}, error) {
 }
 
 func (o *GetCommentsForUserResponse) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"status",
+		"comments",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
 	varGetCommentsForUserResponse := _GetCommentsForUserResponse{}
 
 	err = json.Unmarshal(data, &varGetCommentsForUserResponse)
@@ -109,6 +628,20 @@ func (o *GetCommentsForUserResponse) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "code")
+		delete(additionalProperties, "reason")
+		delete(additionalProperties, "comments")
+		delete(additionalProperties, "user")
+		delete(additionalProperties, "includesPastPages")
+		delete(additionalProperties, "isDemo")
+		delete(additionalProperties, "customConfig")
+		delete(additionalProperties, "commentCount")
+		delete(additionalProperties, "isWhiteLabeled")
+		delete(additionalProperties, "isSiteAdmin")
+		delete(additionalProperties, "isProd")
+		delete(additionalProperties, "isCrawler")
+		delete(additionalProperties, "hasMore")
 		delete(additionalProperties, "moderatingTenantIds")
 		o.AdditionalProperties = additionalProperties
 	}

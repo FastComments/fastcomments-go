@@ -21,7 +21,7 @@ var _ MappedNullable = &GetEmailTemplatesResponse{}
 // GetEmailTemplatesResponse struct for GetEmailTemplatesResponse
 type GetEmailTemplatesResponse struct {
 	Status APIStatus `json:"status"`
-	EmailTemplates []CustomEmailTemplate `json:"emailTemplates"`
+	EmailTemplates []APICustomEmailTemplate `json:"emailTemplates"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _GetEmailTemplatesResponse GetEmailTemplatesResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetEmailTemplatesResponse(status APIStatus, emailTemplates []CustomEmailTemplate) *GetEmailTemplatesResponse {
+func NewGetEmailTemplatesResponse(status APIStatus, emailTemplates []APICustomEmailTemplate) *GetEmailTemplatesResponse {
 	this := GetEmailTemplatesResponse{}
 	this.Status = status
 	this.EmailTemplates = emailTemplates
@@ -71,9 +71,9 @@ func (o *GetEmailTemplatesResponse) SetStatus(v APIStatus) {
 }
 
 // GetEmailTemplates returns the EmailTemplates field value
-func (o *GetEmailTemplatesResponse) GetEmailTemplates() []CustomEmailTemplate {
+func (o *GetEmailTemplatesResponse) GetEmailTemplates() []APICustomEmailTemplate {
 	if o == nil {
-		var ret []CustomEmailTemplate
+		var ret []APICustomEmailTemplate
 		return ret
 	}
 
@@ -82,7 +82,7 @@ func (o *GetEmailTemplatesResponse) GetEmailTemplates() []CustomEmailTemplate {
 
 // GetEmailTemplatesOk returns a tuple with the EmailTemplates field value
 // and a boolean to check if the value has been set.
-func (o *GetEmailTemplatesResponse) GetEmailTemplatesOk() ([]CustomEmailTemplate, bool) {
+func (o *GetEmailTemplatesResponse) GetEmailTemplatesOk() ([]APICustomEmailTemplate, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -90,7 +90,7 @@ func (o *GetEmailTemplatesResponse) GetEmailTemplatesOk() ([]CustomEmailTemplate
 }
 
 // SetEmailTemplates sets field value
-func (o *GetEmailTemplatesResponse) SetEmailTemplates(v []CustomEmailTemplate) {
+func (o *GetEmailTemplatesResponse) SetEmailTemplates(v []APICustomEmailTemplate) {
 	o.EmailTemplates = v
 }
 

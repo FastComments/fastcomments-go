@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Status** | [**APIStatus**](APIStatus.md) |  | 
-**QuestionConfig** | [**QuestionConfig**](QuestionConfig.md) |  | 
+**QuestionConfig** | [**APIQuestionConfig**](APIQuestionConfig.md) |  | 
 
 ## Methods
 
 ### NewGetQuestionConfigResponse
 
-`func NewGetQuestionConfigResponse(status APIStatus, questionConfig QuestionConfig, ) *GetQuestionConfigResponse`
+`func NewGetQuestionConfigResponse(status APIStatus, questionConfig APIQuestionConfig, ) *GetQuestionConfigResponse`
 
 NewGetQuestionConfigResponse instantiates a new GetQuestionConfigResponse object
 This constructor will assign default values to properties that have it defined,
@@ -48,20 +48,20 @@ SetStatus sets Status field to given value.
 
 ### GetQuestionConfig
 
-`func (o *GetQuestionConfigResponse) GetQuestionConfig() QuestionConfig`
+`func (o *GetQuestionConfigResponse) GetQuestionConfig() APIQuestionConfig`
 
 GetQuestionConfig returns the QuestionConfig field if non-nil, zero value otherwise.
 
 ### GetQuestionConfigOk
 
-`func (o *GetQuestionConfigResponse) GetQuestionConfigOk() (*QuestionConfig, bool)`
+`func (o *GetQuestionConfigResponse) GetQuestionConfigOk() (*APIQuestionConfig, bool)`
 
 GetQuestionConfigOk returns a tuple with the QuestionConfig field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetQuestionConfig
 
-`func (o *GetQuestionConfigResponse) SetQuestionConfig(v QuestionConfig)`
+`func (o *GetQuestionConfigResponse) SetQuestionConfig(v APIQuestionConfig)`
 
 SetQuestionConfig sets QuestionConfig field to given value.
 

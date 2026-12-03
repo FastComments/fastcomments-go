@@ -21,7 +21,7 @@ var _ MappedNullable = &GetCachedNotificationCountResponse{}
 // GetCachedNotificationCountResponse struct for GetCachedNotificationCountResponse
 type GetCachedNotificationCountResponse struct {
 	Status APIStatus `json:"status"`
-	Data UserNotificationCount `json:"data"`
+	Data APIUserNotificationCount `json:"data"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _GetCachedNotificationCountResponse GetCachedNotificationCountResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetCachedNotificationCountResponse(status APIStatus, data UserNotificationCount) *GetCachedNotificationCountResponse {
+func NewGetCachedNotificationCountResponse(status APIStatus, data APIUserNotificationCount) *GetCachedNotificationCountResponse {
 	this := GetCachedNotificationCountResponse{}
 	this.Status = status
 	this.Data = data
@@ -71,9 +71,9 @@ func (o *GetCachedNotificationCountResponse) SetStatus(v APIStatus) {
 }
 
 // GetData returns the Data field value
-func (o *GetCachedNotificationCountResponse) GetData() UserNotificationCount {
+func (o *GetCachedNotificationCountResponse) GetData() APIUserNotificationCount {
 	if o == nil {
-		var ret UserNotificationCount
+		var ret APIUserNotificationCount
 		return ret
 	}
 
@@ -82,7 +82,7 @@ func (o *GetCachedNotificationCountResponse) GetData() UserNotificationCount {
 
 // GetDataOk returns a tuple with the Data field value
 // and a boolean to check if the value has been set.
-func (o *GetCachedNotificationCountResponse) GetDataOk() (*UserNotificationCount, bool) {
+func (o *GetCachedNotificationCountResponse) GetDataOk() (*APIUserNotificationCount, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -90,7 +90,7 @@ func (o *GetCachedNotificationCountResponse) GetDataOk() (*UserNotificationCount
 }
 
 // SetData sets field value
-func (o *GetCachedNotificationCountResponse) SetData(v UserNotificationCount) {
+func (o *GetCachedNotificationCountResponse) SetData(v APIUserNotificationCount) {
 	o.Data = v
 }
 

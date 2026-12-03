@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Status** | [**APIStatus**](APIStatus.md) |  | 
-**Moderators** | [**[]Moderator**](Moderator.md) |  | 
+**Moderators** | [**[]APIModerator**](APIModerator.md) |  | 
 
 ## Methods
 
 ### NewGetModeratorsResponse
 
-`func NewGetModeratorsResponse(status APIStatus, moderators []Moderator, ) *GetModeratorsResponse`
+`func NewGetModeratorsResponse(status APIStatus, moderators []APIModerator, ) *GetModeratorsResponse`
 
 NewGetModeratorsResponse instantiates a new GetModeratorsResponse object
 This constructor will assign default values to properties that have it defined,
@@ -48,20 +48,20 @@ SetStatus sets Status field to given value.
 
 ### GetModerators
 
-`func (o *GetModeratorsResponse) GetModerators() []Moderator`
+`func (o *GetModeratorsResponse) GetModerators() []APIModerator`
 
 GetModerators returns the Moderators field if non-nil, zero value otherwise.
 
 ### GetModeratorsOk
 
-`func (o *GetModeratorsResponse) GetModeratorsOk() (*[]Moderator, bool)`
+`func (o *GetModeratorsResponse) GetModeratorsOk() (*[]APIModerator, bool)`
 
 GetModeratorsOk returns a tuple with the Moderators field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetModerators
 
-`func (o *GetModeratorsResponse) SetModerators(v []Moderator)`
+`func (o *GetModeratorsResponse) SetModerators(v []APIModerator)`
 
 SetModerators sets Moderators field to given value.
 

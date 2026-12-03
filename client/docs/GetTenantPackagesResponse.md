@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Status** | [**APIStatus**](APIStatus.md) |  | 
-**TenantPackages** | [**[]TenantPackage**](TenantPackage.md) |  | 
+**TenantPackages** | [**[]APITenantPackage**](APITenantPackage.md) |  | 
 
 ## Methods
 
 ### NewGetTenantPackagesResponse
 
-`func NewGetTenantPackagesResponse(status APIStatus, tenantPackages []TenantPackage, ) *GetTenantPackagesResponse`
+`func NewGetTenantPackagesResponse(status APIStatus, tenantPackages []APITenantPackage, ) *GetTenantPackagesResponse`
 
 NewGetTenantPackagesResponse instantiates a new GetTenantPackagesResponse object
 This constructor will assign default values to properties that have it defined,
@@ -48,20 +48,20 @@ SetStatus sets Status field to given value.
 
 ### GetTenantPackages
 
-`func (o *GetTenantPackagesResponse) GetTenantPackages() []TenantPackage`
+`func (o *GetTenantPackagesResponse) GetTenantPackages() []APITenantPackage`
 
 GetTenantPackages returns the TenantPackages field if non-nil, zero value otherwise.
 
 ### GetTenantPackagesOk
 
-`func (o *GetTenantPackagesResponse) GetTenantPackagesOk() (*[]TenantPackage, bool)`
+`func (o *GetTenantPackagesResponse) GetTenantPackagesOk() (*[]APITenantPackage, bool)`
 
 GetTenantPackagesOk returns a tuple with the TenantPackages field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTenantPackages
 
-`func (o *GetTenantPackagesResponse) SetTenantPackages(v []TenantPackage)`
+`func (o *GetTenantPackagesResponse) SetTenantPackages(v []APITenantPackage)`
 
 SetTenantPackages sets TenantPackages field to given value.
 

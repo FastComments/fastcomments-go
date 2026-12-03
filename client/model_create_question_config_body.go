@@ -31,7 +31,7 @@ type CreateQuestionConfigBody struct {
 	DefaultValue *float64 `json:"defaultValue,omitempty"`
 	LabelNegative *string `json:"labelNegative,omitempty"`
 	LabelPositive *string `json:"labelPositive,omitempty"`
-	CustomOptions []QuestionConfigCustomOptionsInner `json:"customOptions,omitempty"`
+	CustomOptions []CreateQuestionConfigBodyCustomOptionsInner `json:"customOptions,omitempty"`
 	SubQuestionIds []string `json:"subQuestionIds,omitempty"`
 	AlwaysShowSubQuestions *bool `json:"alwaysShowSubQuestions,omitempty"`
 	// Show a sub-question only when this question's answer matches its rule.
@@ -363,9 +363,9 @@ func (o *CreateQuestionConfigBody) SetLabelPositive(v string) {
 }
 
 // GetCustomOptions returns the CustomOptions field value if set, zero value otherwise.
-func (o *CreateQuestionConfigBody) GetCustomOptions() []QuestionConfigCustomOptionsInner {
+func (o *CreateQuestionConfigBody) GetCustomOptions() []CreateQuestionConfigBodyCustomOptionsInner {
 	if o == nil || IsNil(o.CustomOptions) {
-		var ret []QuestionConfigCustomOptionsInner
+		var ret []CreateQuestionConfigBodyCustomOptionsInner
 		return ret
 	}
 	return o.CustomOptions
@@ -373,7 +373,7 @@ func (o *CreateQuestionConfigBody) GetCustomOptions() []QuestionConfigCustomOpti
 
 // GetCustomOptionsOk returns a tuple with the CustomOptions field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CreateQuestionConfigBody) GetCustomOptionsOk() ([]QuestionConfigCustomOptionsInner, bool) {
+func (o *CreateQuestionConfigBody) GetCustomOptionsOk() ([]CreateQuestionConfigBodyCustomOptionsInner, bool) {
 	if o == nil || IsNil(o.CustomOptions) {
 		return nil, false
 	}
@@ -389,8 +389,8 @@ func (o *CreateQuestionConfigBody) HasCustomOptions() bool {
 	return false
 }
 
-// SetCustomOptions gets a reference to the given []QuestionConfigCustomOptionsInner and assigns it to the CustomOptions field.
-func (o *CreateQuestionConfigBody) SetCustomOptions(v []QuestionConfigCustomOptionsInner) {
+// SetCustomOptions gets a reference to the given []CreateQuestionConfigBodyCustomOptionsInner and assigns it to the CustomOptions field.
+func (o *CreateQuestionConfigBody) SetCustomOptions(v []CreateQuestionConfigBodyCustomOptionsInner) {
 	o.CustomOptions = v
 }
 

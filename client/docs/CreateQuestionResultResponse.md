@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Status** | [**APIStatus**](APIStatus.md) |  | 
-**QuestionResult** | [**QuestionResult**](QuestionResult.md) |  | 
+**QuestionResult** | [**APIQuestionResult**](APIQuestionResult.md) |  | 
 
 ## Methods
 
 ### NewCreateQuestionResultResponse
 
-`func NewCreateQuestionResultResponse(status APIStatus, questionResult QuestionResult, ) *CreateQuestionResultResponse`
+`func NewCreateQuestionResultResponse(status APIStatus, questionResult APIQuestionResult, ) *CreateQuestionResultResponse`
 
 NewCreateQuestionResultResponse instantiates a new CreateQuestionResultResponse object
 This constructor will assign default values to properties that have it defined,
@@ -48,20 +48,20 @@ SetStatus sets Status field to given value.
 
 ### GetQuestionResult
 
-`func (o *CreateQuestionResultResponse) GetQuestionResult() QuestionResult`
+`func (o *CreateQuestionResultResponse) GetQuestionResult() APIQuestionResult`
 
 GetQuestionResult returns the QuestionResult field if non-nil, zero value otherwise.
 
 ### GetQuestionResultOk
 
-`func (o *CreateQuestionResultResponse) GetQuestionResultOk() (*QuestionResult, bool)`
+`func (o *CreateQuestionResultResponse) GetQuestionResultOk() (*APIQuestionResult, bool)`
 
 GetQuestionResultOk returns a tuple with the QuestionResult field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetQuestionResult
 
-`func (o *CreateQuestionResultResponse) SetQuestionResult(v QuestionResult)`
+`func (o *CreateQuestionResultResponse) SetQuestionResult(v APIQuestionResult)`
 
 SetQuestionResult sets QuestionResult field to given value.
 

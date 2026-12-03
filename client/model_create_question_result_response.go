@@ -21,7 +21,7 @@ var _ MappedNullable = &CreateQuestionResultResponse{}
 // CreateQuestionResultResponse struct for CreateQuestionResultResponse
 type CreateQuestionResultResponse struct {
 	Status APIStatus `json:"status"`
-	QuestionResult QuestionResult `json:"questionResult"`
+	QuestionResult APIQuestionResult `json:"questionResult"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _CreateQuestionResultResponse CreateQuestionResultResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateQuestionResultResponse(status APIStatus, questionResult QuestionResult) *CreateQuestionResultResponse {
+func NewCreateQuestionResultResponse(status APIStatus, questionResult APIQuestionResult) *CreateQuestionResultResponse {
 	this := CreateQuestionResultResponse{}
 	this.Status = status
 	this.QuestionResult = questionResult
@@ -71,9 +71,9 @@ func (o *CreateQuestionResultResponse) SetStatus(v APIStatus) {
 }
 
 // GetQuestionResult returns the QuestionResult field value
-func (o *CreateQuestionResultResponse) GetQuestionResult() QuestionResult {
+func (o *CreateQuestionResultResponse) GetQuestionResult() APIQuestionResult {
 	if o == nil {
-		var ret QuestionResult
+		var ret APIQuestionResult
 		return ret
 	}
 
@@ -82,7 +82,7 @@ func (o *CreateQuestionResultResponse) GetQuestionResult() QuestionResult {
 
 // GetQuestionResultOk returns a tuple with the QuestionResult field value
 // and a boolean to check if the value has been set.
-func (o *CreateQuestionResultResponse) GetQuestionResultOk() (*QuestionResult, bool) {
+func (o *CreateQuestionResultResponse) GetQuestionResultOk() (*APIQuestionResult, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -90,7 +90,7 @@ func (o *CreateQuestionResultResponse) GetQuestionResultOk() (*QuestionResult, b
 }
 
 // SetQuestionResult sets field value
-func (o *CreateQuestionResultResponse) SetQuestionResult(v QuestionResult) {
+func (o *CreateQuestionResultResponse) SetQuestionResult(v APIQuestionResult) {
 	o.QuestionResult = v
 }
 

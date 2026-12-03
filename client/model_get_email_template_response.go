@@ -21,7 +21,7 @@ var _ MappedNullable = &GetEmailTemplateResponse{}
 // GetEmailTemplateResponse struct for GetEmailTemplateResponse
 type GetEmailTemplateResponse struct {
 	Status APIStatus `json:"status"`
-	EmailTemplate CustomEmailTemplate `json:"emailTemplate"`
+	EmailTemplate APICustomEmailTemplate `json:"emailTemplate"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _GetEmailTemplateResponse GetEmailTemplateResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetEmailTemplateResponse(status APIStatus, emailTemplate CustomEmailTemplate) *GetEmailTemplateResponse {
+func NewGetEmailTemplateResponse(status APIStatus, emailTemplate APICustomEmailTemplate) *GetEmailTemplateResponse {
 	this := GetEmailTemplateResponse{}
 	this.Status = status
 	this.EmailTemplate = emailTemplate
@@ -71,9 +71,9 @@ func (o *GetEmailTemplateResponse) SetStatus(v APIStatus) {
 }
 
 // GetEmailTemplate returns the EmailTemplate field value
-func (o *GetEmailTemplateResponse) GetEmailTemplate() CustomEmailTemplate {
+func (o *GetEmailTemplateResponse) GetEmailTemplate() APICustomEmailTemplate {
 	if o == nil {
-		var ret CustomEmailTemplate
+		var ret APICustomEmailTemplate
 		return ret
 	}
 
@@ -82,7 +82,7 @@ func (o *GetEmailTemplateResponse) GetEmailTemplate() CustomEmailTemplate {
 
 // GetEmailTemplateOk returns a tuple with the EmailTemplate field value
 // and a boolean to check if the value has been set.
-func (o *GetEmailTemplateResponse) GetEmailTemplateOk() (*CustomEmailTemplate, bool) {
+func (o *GetEmailTemplateResponse) GetEmailTemplateOk() (*APICustomEmailTemplate, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -90,7 +90,7 @@ func (o *GetEmailTemplateResponse) GetEmailTemplateOk() (*CustomEmailTemplate, b
 }
 
 // SetEmailTemplate sets field value
-func (o *GetEmailTemplateResponse) SetEmailTemplate(v CustomEmailTemplate) {
+func (o *GetEmailTemplateResponse) SetEmailTemplate(v APICustomEmailTemplate) {
 	o.EmailTemplate = v
 }
 

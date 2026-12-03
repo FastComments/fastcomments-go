@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **DefaultValue** | Pointer to **float64** |  | [optional] 
 **LabelNegative** | Pointer to **string** |  | [optional] 
 **LabelPositive** | Pointer to **string** |  | [optional] 
-**CustomOptions** | Pointer to [**[]QuestionConfigCustomOptionsInner**](QuestionConfigCustomOptionsInner.md) |  | [optional] 
+**CustomOptions** | Pointer to [**[]CreateQuestionConfigBodyCustomOptionsInner**](CreateQuestionConfigBodyCustomOptionsInner.md) |  | [optional] 
 **SubQuestionIds** | Pointer to **[]string** |  | [optional] 
 **AlwaysShowSubQuestions** | Pointer to **bool** |  | [optional] 
 **SubQuestionConditions** | Pointer to [**[]SubQuestionCondition**](SubQuestionCondition.md) |  | [optional] 
@@ -293,20 +293,20 @@ HasLabelPositive returns a boolean if a field has been set.
 
 ### GetCustomOptions
 
-`func (o *UpdateQuestionConfigBody) GetCustomOptions() []QuestionConfigCustomOptionsInner`
+`func (o *UpdateQuestionConfigBody) GetCustomOptions() []CreateQuestionConfigBodyCustomOptionsInner`
 
 GetCustomOptions returns the CustomOptions field if non-nil, zero value otherwise.
 
 ### GetCustomOptionsOk
 
-`func (o *UpdateQuestionConfigBody) GetCustomOptionsOk() (*[]QuestionConfigCustomOptionsInner, bool)`
+`func (o *UpdateQuestionConfigBody) GetCustomOptionsOk() (*[]CreateQuestionConfigBodyCustomOptionsInner, bool)`
 
 GetCustomOptionsOk returns a tuple with the CustomOptions field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCustomOptions
 
-`func (o *UpdateQuestionConfigBody) SetCustomOptions(v []QuestionConfigCustomOptionsInner)`
+`func (o *UpdateQuestionConfigBody) SetCustomOptions(v []CreateQuestionConfigBodyCustomOptionsInner)`
 
 SetCustomOptions sets CustomOptions field to given value.
 

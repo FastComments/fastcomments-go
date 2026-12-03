@@ -21,7 +21,7 @@ var _ MappedNullable = &APIGetUserBadgeProgressListResponse{}
 // APIGetUserBadgeProgressListResponse struct for APIGetUserBadgeProgressListResponse
 type APIGetUserBadgeProgressListResponse struct {
 	Status APIStatus `json:"status"`
-	UserBadgeProgresses []UserBadgeProgress `json:"userBadgeProgresses"`
+	UserBadgeProgresses []APIUserBadgeProgress `json:"userBadgeProgresses"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _APIGetUserBadgeProgressListResponse APIGetUserBadgeProgressListResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAPIGetUserBadgeProgressListResponse(status APIStatus, userBadgeProgresses []UserBadgeProgress) *APIGetUserBadgeProgressListResponse {
+func NewAPIGetUserBadgeProgressListResponse(status APIStatus, userBadgeProgresses []APIUserBadgeProgress) *APIGetUserBadgeProgressListResponse {
 	this := APIGetUserBadgeProgressListResponse{}
 	this.Status = status
 	this.UserBadgeProgresses = userBadgeProgresses
@@ -71,9 +71,9 @@ func (o *APIGetUserBadgeProgressListResponse) SetStatus(v APIStatus) {
 }
 
 // GetUserBadgeProgresses returns the UserBadgeProgresses field value
-func (o *APIGetUserBadgeProgressListResponse) GetUserBadgeProgresses() []UserBadgeProgress {
+func (o *APIGetUserBadgeProgressListResponse) GetUserBadgeProgresses() []APIUserBadgeProgress {
 	if o == nil {
-		var ret []UserBadgeProgress
+		var ret []APIUserBadgeProgress
 		return ret
 	}
 
@@ -82,7 +82,7 @@ func (o *APIGetUserBadgeProgressListResponse) GetUserBadgeProgresses() []UserBad
 
 // GetUserBadgeProgressesOk returns a tuple with the UserBadgeProgresses field value
 // and a boolean to check if the value has been set.
-func (o *APIGetUserBadgeProgressListResponse) GetUserBadgeProgressesOk() ([]UserBadgeProgress, bool) {
+func (o *APIGetUserBadgeProgressListResponse) GetUserBadgeProgressesOk() ([]APIUserBadgeProgress, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -90,7 +90,7 @@ func (o *APIGetUserBadgeProgressListResponse) GetUserBadgeProgressesOk() ([]User
 }
 
 // SetUserBadgeProgresses sets field value
-func (o *APIGetUserBadgeProgressListResponse) SetUserBadgeProgresses(v []UserBadgeProgress) {
+func (o *APIGetUserBadgeProgressListResponse) SetUserBadgeProgresses(v []APIUserBadgeProgress) {
 	o.UserBadgeProgresses = v
 }
 

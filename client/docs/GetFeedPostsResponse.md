@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Status** | [**APIStatus**](APIStatus.md) |  | 
-**FeedPosts** | [**[]FeedPost**](FeedPost.md) |  | 
+**FeedPosts** | [**[]APIFeedPost**](APIFeedPost.md) |  | 
 
 ## Methods
 
 ### NewGetFeedPostsResponse
 
-`func NewGetFeedPostsResponse(status APIStatus, feedPosts []FeedPost, ) *GetFeedPostsResponse`
+`func NewGetFeedPostsResponse(status APIStatus, feedPosts []APIFeedPost, ) *GetFeedPostsResponse`
 
 NewGetFeedPostsResponse instantiates a new GetFeedPostsResponse object
 This constructor will assign default values to properties that have it defined,
@@ -48,20 +48,20 @@ SetStatus sets Status field to given value.
 
 ### GetFeedPosts
 
-`func (o *GetFeedPostsResponse) GetFeedPosts() []FeedPost`
+`func (o *GetFeedPostsResponse) GetFeedPosts() []APIFeedPost`
 
 GetFeedPosts returns the FeedPosts field if non-nil, zero value otherwise.
 
 ### GetFeedPostsOk
 
-`func (o *GetFeedPostsResponse) GetFeedPostsOk() (*[]FeedPost, bool)`
+`func (o *GetFeedPostsResponse) GetFeedPostsOk() (*[]APIFeedPost, bool)`
 
 GetFeedPostsOk returns a tuple with the FeedPosts field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFeedPosts
 
-`func (o *GetFeedPostsResponse) SetFeedPosts(v []FeedPost)`
+`func (o *GetFeedPostsResponse) SetFeedPosts(v []APIFeedPost)`
 
 SetFeedPosts sets FeedPosts field to given value.
 

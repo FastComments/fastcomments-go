@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Status** | [**APIStatus**](APIStatus.md) |  | 
-**Notifications** | [**[]UserNotification**](UserNotification.md) |  | 
+**Notifications** | [**[]APIUserNotification**](APIUserNotification.md) |  | 
 
 ## Methods
 
 ### NewGetNotificationsResponse
 
-`func NewGetNotificationsResponse(status APIStatus, notifications []UserNotification, ) *GetNotificationsResponse`
+`func NewGetNotificationsResponse(status APIStatus, notifications []APIUserNotification, ) *GetNotificationsResponse`
 
 NewGetNotificationsResponse instantiates a new GetNotificationsResponse object
 This constructor will assign default values to properties that have it defined,
@@ -48,20 +48,20 @@ SetStatus sets Status field to given value.
 
 ### GetNotifications
 
-`func (o *GetNotificationsResponse) GetNotifications() []UserNotification`
+`func (o *GetNotificationsResponse) GetNotifications() []APIUserNotification`
 
 GetNotifications returns the Notifications field if non-nil, zero value otherwise.
 
 ### GetNotificationsOk
 
-`func (o *GetNotificationsResponse) GetNotificationsOk() (*[]UserNotification, bool)`
+`func (o *GetNotificationsResponse) GetNotificationsOk() (*[]APIUserNotification, bool)`
 
 GetNotificationsOk returns a tuple with the Notifications field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetNotifications
 
-`func (o *GetNotificationsResponse) SetNotifications(v []UserNotification)`
+`func (o *GetNotificationsResponse) SetNotifications(v []APIUserNotification)`
 
 SetNotifications sets Notifications field to given value.
 

@@ -21,7 +21,7 @@ var _ MappedNullable = &GetTenantPackageResponse{}
 // GetTenantPackageResponse struct for GetTenantPackageResponse
 type GetTenantPackageResponse struct {
 	Status APIStatus `json:"status"`
-	TenantPackage TenantPackage `json:"tenantPackage"`
+	TenantPackage APITenantPackage `json:"tenantPackage"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _GetTenantPackageResponse GetTenantPackageResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetTenantPackageResponse(status APIStatus, tenantPackage TenantPackage) *GetTenantPackageResponse {
+func NewGetTenantPackageResponse(status APIStatus, tenantPackage APITenantPackage) *GetTenantPackageResponse {
 	this := GetTenantPackageResponse{}
 	this.Status = status
 	this.TenantPackage = tenantPackage
@@ -71,9 +71,9 @@ func (o *GetTenantPackageResponse) SetStatus(v APIStatus) {
 }
 
 // GetTenantPackage returns the TenantPackage field value
-func (o *GetTenantPackageResponse) GetTenantPackage() TenantPackage {
+func (o *GetTenantPackageResponse) GetTenantPackage() APITenantPackage {
 	if o == nil {
-		var ret TenantPackage
+		var ret APITenantPackage
 		return ret
 	}
 
@@ -82,7 +82,7 @@ func (o *GetTenantPackageResponse) GetTenantPackage() TenantPackage {
 
 // GetTenantPackageOk returns a tuple with the TenantPackage field value
 // and a boolean to check if the value has been set.
-func (o *GetTenantPackageResponse) GetTenantPackageOk() (*TenantPackage, bool) {
+func (o *GetTenantPackageResponse) GetTenantPackageOk() (*APITenantPackage, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -90,7 +90,7 @@ func (o *GetTenantPackageResponse) GetTenantPackageOk() (*TenantPackage, bool) {
 }
 
 // SetTenantPackage sets field value
-func (o *GetTenantPackageResponse) SetTenantPackage(v TenantPackage) {
+func (o *GetTenantPackageResponse) SetTenantPackage(v APITenantPackage) {
 	o.TenantPackage = v
 }
 

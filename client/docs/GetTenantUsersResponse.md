@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Status** | [**APIStatus**](APIStatus.md) |  | 
-**TenantUsers** | [**[]User**](User.md) |  | 
+**TenantUsers** | [**[]APITenantUser**](APITenantUser.md) |  | 
 
 ## Methods
 
 ### NewGetTenantUsersResponse
 
-`func NewGetTenantUsersResponse(status APIStatus, tenantUsers []User, ) *GetTenantUsersResponse`
+`func NewGetTenantUsersResponse(status APIStatus, tenantUsers []APITenantUser, ) *GetTenantUsersResponse`
 
 NewGetTenantUsersResponse instantiates a new GetTenantUsersResponse object
 This constructor will assign default values to properties that have it defined,
@@ -48,20 +48,20 @@ SetStatus sets Status field to given value.
 
 ### GetTenantUsers
 
-`func (o *GetTenantUsersResponse) GetTenantUsers() []User`
+`func (o *GetTenantUsersResponse) GetTenantUsers() []APITenantUser`
 
 GetTenantUsers returns the TenantUsers field if non-nil, zero value otherwise.
 
 ### GetTenantUsersOk
 
-`func (o *GetTenantUsersResponse) GetTenantUsersOk() (*[]User, bool)`
+`func (o *GetTenantUsersResponse) GetTenantUsersOk() (*[]APITenantUser, bool)`
 
 GetTenantUsersOk returns a tuple with the TenantUsers field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTenantUsers
 
-`func (o *GetTenantUsersResponse) SetTenantUsers(v []User)`
+`func (o *GetTenantUsersResponse) SetTenantUsers(v []APITenantUser)`
 
 SetTenantUsers sets TenantUsers field to given value.
 

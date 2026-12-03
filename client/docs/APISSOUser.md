@@ -6,30 +6,30 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** |  | 
 **Username** | **string** |  | 
-**WebsiteUrl** | **string** |  | 
-**Email** | **string** |  | 
-**SignUpDate** | **int64** |  | 
-**CreatedFromUrlId** | **string** |  | 
-**LoginCount** | **int32** |  | 
-**AvatarSrc** | **string** |  | 
-**OptedInNotifications** | **bool** |  | 
-**OptedInSubscriptionNotifications** | **bool** |  | 
-**DisplayLabel** | **string** |  | 
-**DisplayName** | **string** |  | 
-**IsAccountOwner** | Pointer to **bool** |  | [optional] 
-**IsAdminAdmin** | Pointer to **bool** |  | [optional] 
-**IsCommentModeratorAdmin** | Pointer to **bool** |  | [optional] 
-**IsProfileActivityPrivate** | Pointer to **bool** |  | [optional] 
-**IsProfileCommentsPrivate** | Pointer to **bool** |  | [optional] 
-**IsProfileDMDisabled** | Pointer to **bool** |  | [optional] 
-**HasBlockedUsers** | Pointer to **bool** |  | [optional] 
+**WebsiteUrl** | Pointer to **NullableString** |  | [optional] 
+**Email** | Pointer to **NullableString** |  | [optional] 
+**SignUpDate** | Pointer to **int64** |  | [optional] 
+**CreatedFromUrlId** | Pointer to **NullableString** |  | [optional] 
+**LoginCount** | Pointer to **int32** |  | [optional] 
+**AvatarSrc** | Pointer to **NullableString** |  | [optional] 
+**OptedInNotifications** | Pointer to **NullableBool** |  | [optional] 
+**OptedInSubscriptionNotifications** | Pointer to **NullableBool** |  | [optional] 
+**DisplayLabel** | Pointer to **NullableString** |  | [optional] 
+**DisplayName** | Pointer to **NullableString** |  | [optional] 
+**IsAccountOwner** | Pointer to **NullableBool** |  | [optional] 
+**IsAdminAdmin** | Pointer to **NullableBool** |  | [optional] 
+**IsCommentModeratorAdmin** | Pointer to **NullableBool** |  | [optional] 
+**IsProfileActivityPrivate** | Pointer to **NullableBool** |  | [optional] 
+**IsProfileCommentsPrivate** | Pointer to **NullableBool** |  | [optional] 
+**IsProfileDMDisabled** | Pointer to **NullableBool** |  | [optional] 
+**HasBlockedUsers** | Pointer to **NullableBool** |  | [optional] 
 **GroupIds** | Pointer to **[]string** |  | [optional] 
 
 ## Methods
 
 ### NewAPISSOUser
 
-`func NewAPISSOUser(id string, username string, websiteUrl string, email string, signUpDate int64, createdFromUrlId string, loginCount int32, avatarSrc string, optedInNotifications bool, optedInSubscriptionNotifications bool, displayLabel string, displayName string, ) *APISSOUser`
+`func NewAPISSOUser(id string, username string, ) *APISSOUser`
 
 NewAPISSOUser instantiates a new APISSOUser object
 This constructor will assign default values to properties that have it defined,
@@ -103,7 +103,22 @@ and a boolean to check if the value has been set.
 
 SetWebsiteUrl sets WebsiteUrl field to given value.
 
+### HasWebsiteUrl
 
+`func (o *APISSOUser) HasWebsiteUrl() bool`
+
+HasWebsiteUrl returns a boolean if a field has been set.
+
+### SetWebsiteUrlNil
+
+`func (o *APISSOUser) SetWebsiteUrlNil(b bool)`
+
+ SetWebsiteUrlNil sets the value for WebsiteUrl to be an explicit nil
+
+### UnsetWebsiteUrl
+`func (o *APISSOUser) UnsetWebsiteUrl()`
+
+UnsetWebsiteUrl ensures that no value is present for WebsiteUrl, not even an explicit nil
 ### GetEmail
 
 `func (o *APISSOUser) GetEmail() string`
@@ -123,7 +138,22 @@ and a boolean to check if the value has been set.
 
 SetEmail sets Email field to given value.
 
+### HasEmail
 
+`func (o *APISSOUser) HasEmail() bool`
+
+HasEmail returns a boolean if a field has been set.
+
+### SetEmailNil
+
+`func (o *APISSOUser) SetEmailNil(b bool)`
+
+ SetEmailNil sets the value for Email to be an explicit nil
+
+### UnsetEmail
+`func (o *APISSOUser) UnsetEmail()`
+
+UnsetEmail ensures that no value is present for Email, not even an explicit nil
 ### GetSignUpDate
 
 `func (o *APISSOUser) GetSignUpDate() int64`
@@ -143,6 +173,11 @@ and a boolean to check if the value has been set.
 
 SetSignUpDate sets SignUpDate field to given value.
 
+### HasSignUpDate
+
+`func (o *APISSOUser) HasSignUpDate() bool`
+
+HasSignUpDate returns a boolean if a field has been set.
 
 ### GetCreatedFromUrlId
 
@@ -163,7 +198,22 @@ and a boolean to check if the value has been set.
 
 SetCreatedFromUrlId sets CreatedFromUrlId field to given value.
 
+### HasCreatedFromUrlId
 
+`func (o *APISSOUser) HasCreatedFromUrlId() bool`
+
+HasCreatedFromUrlId returns a boolean if a field has been set.
+
+### SetCreatedFromUrlIdNil
+
+`func (o *APISSOUser) SetCreatedFromUrlIdNil(b bool)`
+
+ SetCreatedFromUrlIdNil sets the value for CreatedFromUrlId to be an explicit nil
+
+### UnsetCreatedFromUrlId
+`func (o *APISSOUser) UnsetCreatedFromUrlId()`
+
+UnsetCreatedFromUrlId ensures that no value is present for CreatedFromUrlId, not even an explicit nil
 ### GetLoginCount
 
 `func (o *APISSOUser) GetLoginCount() int32`
@@ -183,6 +233,11 @@ and a boolean to check if the value has been set.
 
 SetLoginCount sets LoginCount field to given value.
 
+### HasLoginCount
+
+`func (o *APISSOUser) HasLoginCount() bool`
+
+HasLoginCount returns a boolean if a field has been set.
 
 ### GetAvatarSrc
 
@@ -203,7 +258,22 @@ and a boolean to check if the value has been set.
 
 SetAvatarSrc sets AvatarSrc field to given value.
 
+### HasAvatarSrc
 
+`func (o *APISSOUser) HasAvatarSrc() bool`
+
+HasAvatarSrc returns a boolean if a field has been set.
+
+### SetAvatarSrcNil
+
+`func (o *APISSOUser) SetAvatarSrcNil(b bool)`
+
+ SetAvatarSrcNil sets the value for AvatarSrc to be an explicit nil
+
+### UnsetAvatarSrc
+`func (o *APISSOUser) UnsetAvatarSrc()`
+
+UnsetAvatarSrc ensures that no value is present for AvatarSrc, not even an explicit nil
 ### GetOptedInNotifications
 
 `func (o *APISSOUser) GetOptedInNotifications() bool`
@@ -223,7 +293,22 @@ and a boolean to check if the value has been set.
 
 SetOptedInNotifications sets OptedInNotifications field to given value.
 
+### HasOptedInNotifications
 
+`func (o *APISSOUser) HasOptedInNotifications() bool`
+
+HasOptedInNotifications returns a boolean if a field has been set.
+
+### SetOptedInNotificationsNil
+
+`func (o *APISSOUser) SetOptedInNotificationsNil(b bool)`
+
+ SetOptedInNotificationsNil sets the value for OptedInNotifications to be an explicit nil
+
+### UnsetOptedInNotifications
+`func (o *APISSOUser) UnsetOptedInNotifications()`
+
+UnsetOptedInNotifications ensures that no value is present for OptedInNotifications, not even an explicit nil
 ### GetOptedInSubscriptionNotifications
 
 `func (o *APISSOUser) GetOptedInSubscriptionNotifications() bool`
@@ -243,7 +328,22 @@ and a boolean to check if the value has been set.
 
 SetOptedInSubscriptionNotifications sets OptedInSubscriptionNotifications field to given value.
 
+### HasOptedInSubscriptionNotifications
 
+`func (o *APISSOUser) HasOptedInSubscriptionNotifications() bool`
+
+HasOptedInSubscriptionNotifications returns a boolean if a field has been set.
+
+### SetOptedInSubscriptionNotificationsNil
+
+`func (o *APISSOUser) SetOptedInSubscriptionNotificationsNil(b bool)`
+
+ SetOptedInSubscriptionNotificationsNil sets the value for OptedInSubscriptionNotifications to be an explicit nil
+
+### UnsetOptedInSubscriptionNotifications
+`func (o *APISSOUser) UnsetOptedInSubscriptionNotifications()`
+
+UnsetOptedInSubscriptionNotifications ensures that no value is present for OptedInSubscriptionNotifications, not even an explicit nil
 ### GetDisplayLabel
 
 `func (o *APISSOUser) GetDisplayLabel() string`
@@ -263,7 +363,22 @@ and a boolean to check if the value has been set.
 
 SetDisplayLabel sets DisplayLabel field to given value.
 
+### HasDisplayLabel
 
+`func (o *APISSOUser) HasDisplayLabel() bool`
+
+HasDisplayLabel returns a boolean if a field has been set.
+
+### SetDisplayLabelNil
+
+`func (o *APISSOUser) SetDisplayLabelNil(b bool)`
+
+ SetDisplayLabelNil sets the value for DisplayLabel to be an explicit nil
+
+### UnsetDisplayLabel
+`func (o *APISSOUser) UnsetDisplayLabel()`
+
+UnsetDisplayLabel ensures that no value is present for DisplayLabel, not even an explicit nil
 ### GetDisplayName
 
 `func (o *APISSOUser) GetDisplayName() string`
@@ -283,7 +398,22 @@ and a boolean to check if the value has been set.
 
 SetDisplayName sets DisplayName field to given value.
 
+### HasDisplayName
 
+`func (o *APISSOUser) HasDisplayName() bool`
+
+HasDisplayName returns a boolean if a field has been set.
+
+### SetDisplayNameNil
+
+`func (o *APISSOUser) SetDisplayNameNil(b bool)`
+
+ SetDisplayNameNil sets the value for DisplayName to be an explicit nil
+
+### UnsetDisplayName
+`func (o *APISSOUser) UnsetDisplayName()`
+
+UnsetDisplayName ensures that no value is present for DisplayName, not even an explicit nil
 ### GetIsAccountOwner
 
 `func (o *APISSOUser) GetIsAccountOwner() bool`
@@ -309,6 +439,16 @@ SetIsAccountOwner sets IsAccountOwner field to given value.
 
 HasIsAccountOwner returns a boolean if a field has been set.
 
+### SetIsAccountOwnerNil
+
+`func (o *APISSOUser) SetIsAccountOwnerNil(b bool)`
+
+ SetIsAccountOwnerNil sets the value for IsAccountOwner to be an explicit nil
+
+### UnsetIsAccountOwner
+`func (o *APISSOUser) UnsetIsAccountOwner()`
+
+UnsetIsAccountOwner ensures that no value is present for IsAccountOwner, not even an explicit nil
 ### GetIsAdminAdmin
 
 `func (o *APISSOUser) GetIsAdminAdmin() bool`
@@ -334,6 +474,16 @@ SetIsAdminAdmin sets IsAdminAdmin field to given value.
 
 HasIsAdminAdmin returns a boolean if a field has been set.
 
+### SetIsAdminAdminNil
+
+`func (o *APISSOUser) SetIsAdminAdminNil(b bool)`
+
+ SetIsAdminAdminNil sets the value for IsAdminAdmin to be an explicit nil
+
+### UnsetIsAdminAdmin
+`func (o *APISSOUser) UnsetIsAdminAdmin()`
+
+UnsetIsAdminAdmin ensures that no value is present for IsAdminAdmin, not even an explicit nil
 ### GetIsCommentModeratorAdmin
 
 `func (o *APISSOUser) GetIsCommentModeratorAdmin() bool`
@@ -359,6 +509,16 @@ SetIsCommentModeratorAdmin sets IsCommentModeratorAdmin field to given value.
 
 HasIsCommentModeratorAdmin returns a boolean if a field has been set.
 
+### SetIsCommentModeratorAdminNil
+
+`func (o *APISSOUser) SetIsCommentModeratorAdminNil(b bool)`
+
+ SetIsCommentModeratorAdminNil sets the value for IsCommentModeratorAdmin to be an explicit nil
+
+### UnsetIsCommentModeratorAdmin
+`func (o *APISSOUser) UnsetIsCommentModeratorAdmin()`
+
+UnsetIsCommentModeratorAdmin ensures that no value is present for IsCommentModeratorAdmin, not even an explicit nil
 ### GetIsProfileActivityPrivate
 
 `func (o *APISSOUser) GetIsProfileActivityPrivate() bool`
@@ -384,6 +544,16 @@ SetIsProfileActivityPrivate sets IsProfileActivityPrivate field to given value.
 
 HasIsProfileActivityPrivate returns a boolean if a field has been set.
 
+### SetIsProfileActivityPrivateNil
+
+`func (o *APISSOUser) SetIsProfileActivityPrivateNil(b bool)`
+
+ SetIsProfileActivityPrivateNil sets the value for IsProfileActivityPrivate to be an explicit nil
+
+### UnsetIsProfileActivityPrivate
+`func (o *APISSOUser) UnsetIsProfileActivityPrivate()`
+
+UnsetIsProfileActivityPrivate ensures that no value is present for IsProfileActivityPrivate, not even an explicit nil
 ### GetIsProfileCommentsPrivate
 
 `func (o *APISSOUser) GetIsProfileCommentsPrivate() bool`
@@ -409,6 +579,16 @@ SetIsProfileCommentsPrivate sets IsProfileCommentsPrivate field to given value.
 
 HasIsProfileCommentsPrivate returns a boolean if a field has been set.
 
+### SetIsProfileCommentsPrivateNil
+
+`func (o *APISSOUser) SetIsProfileCommentsPrivateNil(b bool)`
+
+ SetIsProfileCommentsPrivateNil sets the value for IsProfileCommentsPrivate to be an explicit nil
+
+### UnsetIsProfileCommentsPrivate
+`func (o *APISSOUser) UnsetIsProfileCommentsPrivate()`
+
+UnsetIsProfileCommentsPrivate ensures that no value is present for IsProfileCommentsPrivate, not even an explicit nil
 ### GetIsProfileDMDisabled
 
 `func (o *APISSOUser) GetIsProfileDMDisabled() bool`
@@ -434,6 +614,16 @@ SetIsProfileDMDisabled sets IsProfileDMDisabled field to given value.
 
 HasIsProfileDMDisabled returns a boolean if a field has been set.
 
+### SetIsProfileDMDisabledNil
+
+`func (o *APISSOUser) SetIsProfileDMDisabledNil(b bool)`
+
+ SetIsProfileDMDisabledNil sets the value for IsProfileDMDisabled to be an explicit nil
+
+### UnsetIsProfileDMDisabled
+`func (o *APISSOUser) UnsetIsProfileDMDisabled()`
+
+UnsetIsProfileDMDisabled ensures that no value is present for IsProfileDMDisabled, not even an explicit nil
 ### GetHasBlockedUsers
 
 `func (o *APISSOUser) GetHasBlockedUsers() bool`
@@ -459,6 +649,16 @@ SetHasBlockedUsers sets HasBlockedUsers field to given value.
 
 HasHasBlockedUsers returns a boolean if a field has been set.
 
+### SetHasBlockedUsersNil
+
+`func (o *APISSOUser) SetHasBlockedUsersNil(b bool)`
+
+ SetHasBlockedUsersNil sets the value for HasBlockedUsers to be an explicit nil
+
+### UnsetHasBlockedUsers
+`func (o *APISSOUser) UnsetHasBlockedUsers()`
+
+UnsetHasBlockedUsers ensures that no value is present for HasBlockedUsers, not even an explicit nil
 ### GetGroupIds
 
 `func (o *APISSOUser) GetGroupIds() []string`
@@ -484,6 +684,16 @@ SetGroupIds sets GroupIds field to given value.
 
 HasGroupIds returns a boolean if a field has been set.
 
+### SetGroupIdsNil
+
+`func (o *APISSOUser) SetGroupIdsNil(b bool)`
+
+ SetGroupIdsNil sets the value for GroupIds to be an explicit nil
+
+### UnsetGroupIds
+`func (o *APISSOUser) UnsetGroupIds()`
+
+UnsetGroupIds ensures that no value is present for GroupIds, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Status** | [**APIStatus**](APIStatus.md) |  | 
-**User** | [**User**](User.md) |  | 
+**User** | [**APIUser**](APIUser.md) |  | 
 
 ## Methods
 
 ### NewGetUserResponse
 
-`func NewGetUserResponse(status APIStatus, user User, ) *GetUserResponse`
+`func NewGetUserResponse(status APIStatus, user APIUser, ) *GetUserResponse`
 
 NewGetUserResponse instantiates a new GetUserResponse object
 This constructor will assign default values to properties that have it defined,
@@ -48,20 +48,20 @@ SetStatus sets Status field to given value.
 
 ### GetUser
 
-`func (o *GetUserResponse) GetUser() User`
+`func (o *GetUserResponse) GetUser() APIUser`
 
 GetUser returns the User field if non-nil, zero value otherwise.
 
 ### GetUserOk
 
-`func (o *GetUserResponse) GetUserOk() (*User, bool)`
+`func (o *GetUserResponse) GetUserOk() (*APIUser, bool)`
 
 GetUserOk returns a tuple with the User field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUser
 
-`func (o *GetUserResponse) SetUser(v User)`
+`func (o *GetUserResponse) SetUser(v APIUser)`
 
 SetUser sets User field to given value.
 

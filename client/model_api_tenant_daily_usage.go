@@ -22,24 +22,24 @@ var _ MappedNullable = &APITenantDailyUsage{}
 // APITenantDailyUsage struct for APITenantDailyUsage
 type APITenantDailyUsage struct {
 	Id string `json:"id"`
-	TenantId string `json:"tenantId"`
+	TenantId *string `json:"tenantId,omitempty"`
 	YearNumber float64 `json:"yearNumber"`
 	MonthNumber float64 `json:"monthNumber"`
 	DayNumber float64 `json:"dayNumber"`
-	CommentFetchCount float64 `json:"commentFetchCount"`
-	CommentCreateCount float64 `json:"commentCreateCount"`
-	ConversationCreateCount float64 `json:"conversationCreateCount"`
-	VoteCount float64 `json:"voteCount"`
-	AccountCreatedCount float64 `json:"accountCreatedCount"`
-	UserMentionSearch float64 `json:"userMentionSearch"`
-	HashTagSearch float64 `json:"hashTagSearch"`
-	GifSearchTrending float64 `json:"gifSearchTrending"`
-	GifSearch float64 `json:"gifSearch"`
-	ApiCreditsUsed float64 `json:"apiCreditsUsed"`
+	CommentFetchCount *float64 `json:"commentFetchCount,omitempty"`
+	CommentCreateCount *float64 `json:"commentCreateCount,omitempty"`
+	ConversationCreateCount *float64 `json:"conversationCreateCount,omitempty"`
+	VoteCount *float64 `json:"voteCount,omitempty"`
+	AccountCreatedCount *float64 `json:"accountCreatedCount,omitempty"`
+	UserMentionSearch *float64 `json:"userMentionSearch,omitempty"`
+	HashTagSearch *float64 `json:"hashTagSearch,omitempty"`
+	GifSearchTrending *float64 `json:"gifSearchTrending,omitempty"`
+	GifSearch *float64 `json:"gifSearch,omitempty"`
+	ApiCreditsUsed *float64 `json:"apiCreditsUsed,omitempty"`
 	CreatedAt time.Time `json:"createdAt"`
-	Billed bool `json:"billed"`
-	Ignored bool `json:"ignored"`
-	ApiErrorCount float64 `json:"apiErrorCount"`
+	Billed *bool `json:"billed,omitempty"`
+	Ignored *bool `json:"ignored,omitempty"`
+	ApiErrorCount *float64 `json:"apiErrorCount,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -49,27 +49,13 @@ type _APITenantDailyUsage APITenantDailyUsage
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAPITenantDailyUsage(id string, tenantId string, yearNumber float64, monthNumber float64, dayNumber float64, commentFetchCount float64, commentCreateCount float64, conversationCreateCount float64, voteCount float64, accountCreatedCount float64, userMentionSearch float64, hashTagSearch float64, gifSearchTrending float64, gifSearch float64, apiCreditsUsed float64, createdAt time.Time, billed bool, ignored bool, apiErrorCount float64) *APITenantDailyUsage {
+func NewAPITenantDailyUsage(id string, yearNumber float64, monthNumber float64, dayNumber float64, createdAt time.Time) *APITenantDailyUsage {
 	this := APITenantDailyUsage{}
 	this.Id = id
-	this.TenantId = tenantId
 	this.YearNumber = yearNumber
 	this.MonthNumber = monthNumber
 	this.DayNumber = dayNumber
-	this.CommentFetchCount = commentFetchCount
-	this.CommentCreateCount = commentCreateCount
-	this.ConversationCreateCount = conversationCreateCount
-	this.VoteCount = voteCount
-	this.AccountCreatedCount = accountCreatedCount
-	this.UserMentionSearch = userMentionSearch
-	this.HashTagSearch = hashTagSearch
-	this.GifSearchTrending = gifSearchTrending
-	this.GifSearch = gifSearch
-	this.ApiCreditsUsed = apiCreditsUsed
 	this.CreatedAt = createdAt
-	this.Billed = billed
-	this.Ignored = ignored
-	this.ApiErrorCount = apiErrorCount
 	return &this
 }
 
@@ -105,28 +91,36 @@ func (o *APITenantDailyUsage) SetId(v string) {
 	o.Id = v
 }
 
-// GetTenantId returns the TenantId field value
+// GetTenantId returns the TenantId field value if set, zero value otherwise.
 func (o *APITenantDailyUsage) GetTenantId() string {
-	if o == nil {
+	if o == nil || IsNil(o.TenantId) {
 		var ret string
 		return ret
 	}
-
-	return o.TenantId
+	return *o.TenantId
 }
 
-// GetTenantIdOk returns a tuple with the TenantId field value
+// GetTenantIdOk returns a tuple with the TenantId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *APITenantDailyUsage) GetTenantIdOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.TenantId) {
 		return nil, false
 	}
-	return &o.TenantId, true
+	return o.TenantId, true
 }
 
-// SetTenantId sets field value
+// HasTenantId returns a boolean if a field has been set.
+func (o *APITenantDailyUsage) HasTenantId() bool {
+	if o != nil && !IsNil(o.TenantId) {
+		return true
+	}
+
+	return false
+}
+
+// SetTenantId gets a reference to the given string and assigns it to the TenantId field.
 func (o *APITenantDailyUsage) SetTenantId(v string) {
-	o.TenantId = v
+	o.TenantId = &v
 }
 
 // GetYearNumber returns the YearNumber field value
@@ -201,244 +195,324 @@ func (o *APITenantDailyUsage) SetDayNumber(v float64) {
 	o.DayNumber = v
 }
 
-// GetCommentFetchCount returns the CommentFetchCount field value
+// GetCommentFetchCount returns the CommentFetchCount field value if set, zero value otherwise.
 func (o *APITenantDailyUsage) GetCommentFetchCount() float64 {
-	if o == nil {
+	if o == nil || IsNil(o.CommentFetchCount) {
 		var ret float64
 		return ret
 	}
-
-	return o.CommentFetchCount
+	return *o.CommentFetchCount
 }
 
-// GetCommentFetchCountOk returns a tuple with the CommentFetchCount field value
+// GetCommentFetchCountOk returns a tuple with the CommentFetchCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *APITenantDailyUsage) GetCommentFetchCountOk() (*float64, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.CommentFetchCount) {
 		return nil, false
 	}
-	return &o.CommentFetchCount, true
+	return o.CommentFetchCount, true
 }
 
-// SetCommentFetchCount sets field value
+// HasCommentFetchCount returns a boolean if a field has been set.
+func (o *APITenantDailyUsage) HasCommentFetchCount() bool {
+	if o != nil && !IsNil(o.CommentFetchCount) {
+		return true
+	}
+
+	return false
+}
+
+// SetCommentFetchCount gets a reference to the given float64 and assigns it to the CommentFetchCount field.
 func (o *APITenantDailyUsage) SetCommentFetchCount(v float64) {
-	o.CommentFetchCount = v
+	o.CommentFetchCount = &v
 }
 
-// GetCommentCreateCount returns the CommentCreateCount field value
+// GetCommentCreateCount returns the CommentCreateCount field value if set, zero value otherwise.
 func (o *APITenantDailyUsage) GetCommentCreateCount() float64 {
-	if o == nil {
+	if o == nil || IsNil(o.CommentCreateCount) {
 		var ret float64
 		return ret
 	}
-
-	return o.CommentCreateCount
+	return *o.CommentCreateCount
 }
 
-// GetCommentCreateCountOk returns a tuple with the CommentCreateCount field value
+// GetCommentCreateCountOk returns a tuple with the CommentCreateCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *APITenantDailyUsage) GetCommentCreateCountOk() (*float64, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.CommentCreateCount) {
 		return nil, false
 	}
-	return &o.CommentCreateCount, true
+	return o.CommentCreateCount, true
 }
 
-// SetCommentCreateCount sets field value
+// HasCommentCreateCount returns a boolean if a field has been set.
+func (o *APITenantDailyUsage) HasCommentCreateCount() bool {
+	if o != nil && !IsNil(o.CommentCreateCount) {
+		return true
+	}
+
+	return false
+}
+
+// SetCommentCreateCount gets a reference to the given float64 and assigns it to the CommentCreateCount field.
 func (o *APITenantDailyUsage) SetCommentCreateCount(v float64) {
-	o.CommentCreateCount = v
+	o.CommentCreateCount = &v
 }
 
-// GetConversationCreateCount returns the ConversationCreateCount field value
+// GetConversationCreateCount returns the ConversationCreateCount field value if set, zero value otherwise.
 func (o *APITenantDailyUsage) GetConversationCreateCount() float64 {
-	if o == nil {
+	if o == nil || IsNil(o.ConversationCreateCount) {
 		var ret float64
 		return ret
 	}
-
-	return o.ConversationCreateCount
+	return *o.ConversationCreateCount
 }
 
-// GetConversationCreateCountOk returns a tuple with the ConversationCreateCount field value
+// GetConversationCreateCountOk returns a tuple with the ConversationCreateCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *APITenantDailyUsage) GetConversationCreateCountOk() (*float64, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.ConversationCreateCount) {
 		return nil, false
 	}
-	return &o.ConversationCreateCount, true
+	return o.ConversationCreateCount, true
 }
 
-// SetConversationCreateCount sets field value
+// HasConversationCreateCount returns a boolean if a field has been set.
+func (o *APITenantDailyUsage) HasConversationCreateCount() bool {
+	if o != nil && !IsNil(o.ConversationCreateCount) {
+		return true
+	}
+
+	return false
+}
+
+// SetConversationCreateCount gets a reference to the given float64 and assigns it to the ConversationCreateCount field.
 func (o *APITenantDailyUsage) SetConversationCreateCount(v float64) {
-	o.ConversationCreateCount = v
+	o.ConversationCreateCount = &v
 }
 
-// GetVoteCount returns the VoteCount field value
+// GetVoteCount returns the VoteCount field value if set, zero value otherwise.
 func (o *APITenantDailyUsage) GetVoteCount() float64 {
-	if o == nil {
+	if o == nil || IsNil(o.VoteCount) {
 		var ret float64
 		return ret
 	}
-
-	return o.VoteCount
+	return *o.VoteCount
 }
 
-// GetVoteCountOk returns a tuple with the VoteCount field value
+// GetVoteCountOk returns a tuple with the VoteCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *APITenantDailyUsage) GetVoteCountOk() (*float64, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.VoteCount) {
 		return nil, false
 	}
-	return &o.VoteCount, true
+	return o.VoteCount, true
 }
 
-// SetVoteCount sets field value
+// HasVoteCount returns a boolean if a field has been set.
+func (o *APITenantDailyUsage) HasVoteCount() bool {
+	if o != nil && !IsNil(o.VoteCount) {
+		return true
+	}
+
+	return false
+}
+
+// SetVoteCount gets a reference to the given float64 and assigns it to the VoteCount field.
 func (o *APITenantDailyUsage) SetVoteCount(v float64) {
-	o.VoteCount = v
+	o.VoteCount = &v
 }
 
-// GetAccountCreatedCount returns the AccountCreatedCount field value
+// GetAccountCreatedCount returns the AccountCreatedCount field value if set, zero value otherwise.
 func (o *APITenantDailyUsage) GetAccountCreatedCount() float64 {
-	if o == nil {
+	if o == nil || IsNil(o.AccountCreatedCount) {
 		var ret float64
 		return ret
 	}
-
-	return o.AccountCreatedCount
+	return *o.AccountCreatedCount
 }
 
-// GetAccountCreatedCountOk returns a tuple with the AccountCreatedCount field value
+// GetAccountCreatedCountOk returns a tuple with the AccountCreatedCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *APITenantDailyUsage) GetAccountCreatedCountOk() (*float64, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.AccountCreatedCount) {
 		return nil, false
 	}
-	return &o.AccountCreatedCount, true
+	return o.AccountCreatedCount, true
 }
 
-// SetAccountCreatedCount sets field value
+// HasAccountCreatedCount returns a boolean if a field has been set.
+func (o *APITenantDailyUsage) HasAccountCreatedCount() bool {
+	if o != nil && !IsNil(o.AccountCreatedCount) {
+		return true
+	}
+
+	return false
+}
+
+// SetAccountCreatedCount gets a reference to the given float64 and assigns it to the AccountCreatedCount field.
 func (o *APITenantDailyUsage) SetAccountCreatedCount(v float64) {
-	o.AccountCreatedCount = v
+	o.AccountCreatedCount = &v
 }
 
-// GetUserMentionSearch returns the UserMentionSearch field value
+// GetUserMentionSearch returns the UserMentionSearch field value if set, zero value otherwise.
 func (o *APITenantDailyUsage) GetUserMentionSearch() float64 {
-	if o == nil {
+	if o == nil || IsNil(o.UserMentionSearch) {
 		var ret float64
 		return ret
 	}
-
-	return o.UserMentionSearch
+	return *o.UserMentionSearch
 }
 
-// GetUserMentionSearchOk returns a tuple with the UserMentionSearch field value
+// GetUserMentionSearchOk returns a tuple with the UserMentionSearch field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *APITenantDailyUsage) GetUserMentionSearchOk() (*float64, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.UserMentionSearch) {
 		return nil, false
 	}
-	return &o.UserMentionSearch, true
+	return o.UserMentionSearch, true
 }
 
-// SetUserMentionSearch sets field value
+// HasUserMentionSearch returns a boolean if a field has been set.
+func (o *APITenantDailyUsage) HasUserMentionSearch() bool {
+	if o != nil && !IsNil(o.UserMentionSearch) {
+		return true
+	}
+
+	return false
+}
+
+// SetUserMentionSearch gets a reference to the given float64 and assigns it to the UserMentionSearch field.
 func (o *APITenantDailyUsage) SetUserMentionSearch(v float64) {
-	o.UserMentionSearch = v
+	o.UserMentionSearch = &v
 }
 
-// GetHashTagSearch returns the HashTagSearch field value
+// GetHashTagSearch returns the HashTagSearch field value if set, zero value otherwise.
 func (o *APITenantDailyUsage) GetHashTagSearch() float64 {
-	if o == nil {
+	if o == nil || IsNil(o.HashTagSearch) {
 		var ret float64
 		return ret
 	}
-
-	return o.HashTagSearch
+	return *o.HashTagSearch
 }
 
-// GetHashTagSearchOk returns a tuple with the HashTagSearch field value
+// GetHashTagSearchOk returns a tuple with the HashTagSearch field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *APITenantDailyUsage) GetHashTagSearchOk() (*float64, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.HashTagSearch) {
 		return nil, false
 	}
-	return &o.HashTagSearch, true
+	return o.HashTagSearch, true
 }
 
-// SetHashTagSearch sets field value
+// HasHashTagSearch returns a boolean if a field has been set.
+func (o *APITenantDailyUsage) HasHashTagSearch() bool {
+	if o != nil && !IsNil(o.HashTagSearch) {
+		return true
+	}
+
+	return false
+}
+
+// SetHashTagSearch gets a reference to the given float64 and assigns it to the HashTagSearch field.
 func (o *APITenantDailyUsage) SetHashTagSearch(v float64) {
-	o.HashTagSearch = v
+	o.HashTagSearch = &v
 }
 
-// GetGifSearchTrending returns the GifSearchTrending field value
+// GetGifSearchTrending returns the GifSearchTrending field value if set, zero value otherwise.
 func (o *APITenantDailyUsage) GetGifSearchTrending() float64 {
-	if o == nil {
+	if o == nil || IsNil(o.GifSearchTrending) {
 		var ret float64
 		return ret
 	}
-
-	return o.GifSearchTrending
+	return *o.GifSearchTrending
 }
 
-// GetGifSearchTrendingOk returns a tuple with the GifSearchTrending field value
+// GetGifSearchTrendingOk returns a tuple with the GifSearchTrending field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *APITenantDailyUsage) GetGifSearchTrendingOk() (*float64, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.GifSearchTrending) {
 		return nil, false
 	}
-	return &o.GifSearchTrending, true
+	return o.GifSearchTrending, true
 }
 
-// SetGifSearchTrending sets field value
+// HasGifSearchTrending returns a boolean if a field has been set.
+func (o *APITenantDailyUsage) HasGifSearchTrending() bool {
+	if o != nil && !IsNil(o.GifSearchTrending) {
+		return true
+	}
+
+	return false
+}
+
+// SetGifSearchTrending gets a reference to the given float64 and assigns it to the GifSearchTrending field.
 func (o *APITenantDailyUsage) SetGifSearchTrending(v float64) {
-	o.GifSearchTrending = v
+	o.GifSearchTrending = &v
 }
 
-// GetGifSearch returns the GifSearch field value
+// GetGifSearch returns the GifSearch field value if set, zero value otherwise.
 func (o *APITenantDailyUsage) GetGifSearch() float64 {
-	if o == nil {
+	if o == nil || IsNil(o.GifSearch) {
 		var ret float64
 		return ret
 	}
-
-	return o.GifSearch
+	return *o.GifSearch
 }
 
-// GetGifSearchOk returns a tuple with the GifSearch field value
+// GetGifSearchOk returns a tuple with the GifSearch field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *APITenantDailyUsage) GetGifSearchOk() (*float64, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.GifSearch) {
 		return nil, false
 	}
-	return &o.GifSearch, true
+	return o.GifSearch, true
 }
 
-// SetGifSearch sets field value
+// HasGifSearch returns a boolean if a field has been set.
+func (o *APITenantDailyUsage) HasGifSearch() bool {
+	if o != nil && !IsNil(o.GifSearch) {
+		return true
+	}
+
+	return false
+}
+
+// SetGifSearch gets a reference to the given float64 and assigns it to the GifSearch field.
 func (o *APITenantDailyUsage) SetGifSearch(v float64) {
-	o.GifSearch = v
+	o.GifSearch = &v
 }
 
-// GetApiCreditsUsed returns the ApiCreditsUsed field value
+// GetApiCreditsUsed returns the ApiCreditsUsed field value if set, zero value otherwise.
 func (o *APITenantDailyUsage) GetApiCreditsUsed() float64 {
-	if o == nil {
+	if o == nil || IsNil(o.ApiCreditsUsed) {
 		var ret float64
 		return ret
 	}
-
-	return o.ApiCreditsUsed
+	return *o.ApiCreditsUsed
 }
 
-// GetApiCreditsUsedOk returns a tuple with the ApiCreditsUsed field value
+// GetApiCreditsUsedOk returns a tuple with the ApiCreditsUsed field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *APITenantDailyUsage) GetApiCreditsUsedOk() (*float64, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.ApiCreditsUsed) {
 		return nil, false
 	}
-	return &o.ApiCreditsUsed, true
+	return o.ApiCreditsUsed, true
 }
 
-// SetApiCreditsUsed sets field value
+// HasApiCreditsUsed returns a boolean if a field has been set.
+func (o *APITenantDailyUsage) HasApiCreditsUsed() bool {
+	if o != nil && !IsNil(o.ApiCreditsUsed) {
+		return true
+	}
+
+	return false
+}
+
+// SetApiCreditsUsed gets a reference to the given float64 and assigns it to the ApiCreditsUsed field.
 func (o *APITenantDailyUsage) SetApiCreditsUsed(v float64) {
-	o.ApiCreditsUsed = v
+	o.ApiCreditsUsed = &v
 }
 
 // GetCreatedAt returns the CreatedAt field value
@@ -465,76 +539,100 @@ func (o *APITenantDailyUsage) SetCreatedAt(v time.Time) {
 	o.CreatedAt = v
 }
 
-// GetBilled returns the Billed field value
+// GetBilled returns the Billed field value if set, zero value otherwise.
 func (o *APITenantDailyUsage) GetBilled() bool {
-	if o == nil {
+	if o == nil || IsNil(o.Billed) {
 		var ret bool
 		return ret
 	}
-
-	return o.Billed
+	return *o.Billed
 }
 
-// GetBilledOk returns a tuple with the Billed field value
+// GetBilledOk returns a tuple with the Billed field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *APITenantDailyUsage) GetBilledOk() (*bool, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Billed) {
 		return nil, false
 	}
-	return &o.Billed, true
+	return o.Billed, true
 }
 
-// SetBilled sets field value
+// HasBilled returns a boolean if a field has been set.
+func (o *APITenantDailyUsage) HasBilled() bool {
+	if o != nil && !IsNil(o.Billed) {
+		return true
+	}
+
+	return false
+}
+
+// SetBilled gets a reference to the given bool and assigns it to the Billed field.
 func (o *APITenantDailyUsage) SetBilled(v bool) {
-	o.Billed = v
+	o.Billed = &v
 }
 
-// GetIgnored returns the Ignored field value
+// GetIgnored returns the Ignored field value if set, zero value otherwise.
 func (o *APITenantDailyUsage) GetIgnored() bool {
-	if o == nil {
+	if o == nil || IsNil(o.Ignored) {
 		var ret bool
 		return ret
 	}
-
-	return o.Ignored
+	return *o.Ignored
 }
 
-// GetIgnoredOk returns a tuple with the Ignored field value
+// GetIgnoredOk returns a tuple with the Ignored field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *APITenantDailyUsage) GetIgnoredOk() (*bool, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Ignored) {
 		return nil, false
 	}
-	return &o.Ignored, true
+	return o.Ignored, true
 }
 
-// SetIgnored sets field value
+// HasIgnored returns a boolean if a field has been set.
+func (o *APITenantDailyUsage) HasIgnored() bool {
+	if o != nil && !IsNil(o.Ignored) {
+		return true
+	}
+
+	return false
+}
+
+// SetIgnored gets a reference to the given bool and assigns it to the Ignored field.
 func (o *APITenantDailyUsage) SetIgnored(v bool) {
-	o.Ignored = v
+	o.Ignored = &v
 }
 
-// GetApiErrorCount returns the ApiErrorCount field value
+// GetApiErrorCount returns the ApiErrorCount field value if set, zero value otherwise.
 func (o *APITenantDailyUsage) GetApiErrorCount() float64 {
-	if o == nil {
+	if o == nil || IsNil(o.ApiErrorCount) {
 		var ret float64
 		return ret
 	}
-
-	return o.ApiErrorCount
+	return *o.ApiErrorCount
 }
 
-// GetApiErrorCountOk returns a tuple with the ApiErrorCount field value
+// GetApiErrorCountOk returns a tuple with the ApiErrorCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *APITenantDailyUsage) GetApiErrorCountOk() (*float64, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.ApiErrorCount) {
 		return nil, false
 	}
-	return &o.ApiErrorCount, true
+	return o.ApiErrorCount, true
 }
 
-// SetApiErrorCount sets field value
+// HasApiErrorCount returns a boolean if a field has been set.
+func (o *APITenantDailyUsage) HasApiErrorCount() bool {
+	if o != nil && !IsNil(o.ApiErrorCount) {
+		return true
+	}
+
+	return false
+}
+
+// SetApiErrorCount gets a reference to the given float64 and assigns it to the ApiErrorCount field.
 func (o *APITenantDailyUsage) SetApiErrorCount(v float64) {
-	o.ApiErrorCount = v
+	o.ApiErrorCount = &v
 }
 
 func (o APITenantDailyUsage) MarshalJSON() ([]byte, error) {
@@ -548,24 +646,52 @@ func (o APITenantDailyUsage) MarshalJSON() ([]byte, error) {
 func (o APITenantDailyUsage) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
-	toSerialize["tenantId"] = o.TenantId
+	if !IsNil(o.TenantId) {
+		toSerialize["tenantId"] = o.TenantId
+	}
 	toSerialize["yearNumber"] = o.YearNumber
 	toSerialize["monthNumber"] = o.MonthNumber
 	toSerialize["dayNumber"] = o.DayNumber
-	toSerialize["commentFetchCount"] = o.CommentFetchCount
-	toSerialize["commentCreateCount"] = o.CommentCreateCount
-	toSerialize["conversationCreateCount"] = o.ConversationCreateCount
-	toSerialize["voteCount"] = o.VoteCount
-	toSerialize["accountCreatedCount"] = o.AccountCreatedCount
-	toSerialize["userMentionSearch"] = o.UserMentionSearch
-	toSerialize["hashTagSearch"] = o.HashTagSearch
-	toSerialize["gifSearchTrending"] = o.GifSearchTrending
-	toSerialize["gifSearch"] = o.GifSearch
-	toSerialize["apiCreditsUsed"] = o.ApiCreditsUsed
+	if !IsNil(o.CommentFetchCount) {
+		toSerialize["commentFetchCount"] = o.CommentFetchCount
+	}
+	if !IsNil(o.CommentCreateCount) {
+		toSerialize["commentCreateCount"] = o.CommentCreateCount
+	}
+	if !IsNil(o.ConversationCreateCount) {
+		toSerialize["conversationCreateCount"] = o.ConversationCreateCount
+	}
+	if !IsNil(o.VoteCount) {
+		toSerialize["voteCount"] = o.VoteCount
+	}
+	if !IsNil(o.AccountCreatedCount) {
+		toSerialize["accountCreatedCount"] = o.AccountCreatedCount
+	}
+	if !IsNil(o.UserMentionSearch) {
+		toSerialize["userMentionSearch"] = o.UserMentionSearch
+	}
+	if !IsNil(o.HashTagSearch) {
+		toSerialize["hashTagSearch"] = o.HashTagSearch
+	}
+	if !IsNil(o.GifSearchTrending) {
+		toSerialize["gifSearchTrending"] = o.GifSearchTrending
+	}
+	if !IsNil(o.GifSearch) {
+		toSerialize["gifSearch"] = o.GifSearch
+	}
+	if !IsNil(o.ApiCreditsUsed) {
+		toSerialize["apiCreditsUsed"] = o.ApiCreditsUsed
+	}
 	toSerialize["createdAt"] = o.CreatedAt
-	toSerialize["billed"] = o.Billed
-	toSerialize["ignored"] = o.Ignored
-	toSerialize["apiErrorCount"] = o.ApiErrorCount
+	if !IsNil(o.Billed) {
+		toSerialize["billed"] = o.Billed
+	}
+	if !IsNil(o.Ignored) {
+		toSerialize["ignored"] = o.Ignored
+	}
+	if !IsNil(o.ApiErrorCount) {
+		toSerialize["apiErrorCount"] = o.ApiErrorCount
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -580,24 +706,10 @@ func (o *APITenantDailyUsage) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"id",
-		"tenantId",
 		"yearNumber",
 		"monthNumber",
 		"dayNumber",
-		"commentFetchCount",
-		"commentCreateCount",
-		"conversationCreateCount",
-		"voteCount",
-		"accountCreatedCount",
-		"userMentionSearch",
-		"hashTagSearch",
-		"gifSearchTrending",
-		"gifSearch",
-		"apiCreditsUsed",
 		"createdAt",
-		"billed",
-		"ignored",
-		"apiErrorCount",
 	}
 
 	allProperties := make(map[string]interface{})

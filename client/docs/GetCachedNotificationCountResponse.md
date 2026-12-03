@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Status** | [**APIStatus**](APIStatus.md) |  | 
-**Data** | [**UserNotificationCount**](UserNotificationCount.md) |  | 
+**Data** | [**APIUserNotificationCount**](APIUserNotificationCount.md) |  | 
 
 ## Methods
 
 ### NewGetCachedNotificationCountResponse
 
-`func NewGetCachedNotificationCountResponse(status APIStatus, data UserNotificationCount, ) *GetCachedNotificationCountResponse`
+`func NewGetCachedNotificationCountResponse(status APIStatus, data APIUserNotificationCount, ) *GetCachedNotificationCountResponse`
 
 NewGetCachedNotificationCountResponse instantiates a new GetCachedNotificationCountResponse object
 This constructor will assign default values to properties that have it defined,
@@ -48,20 +48,20 @@ SetStatus sets Status field to given value.
 
 ### GetData
 
-`func (o *GetCachedNotificationCountResponse) GetData() UserNotificationCount`
+`func (o *GetCachedNotificationCountResponse) GetData() APIUserNotificationCount`
 
 GetData returns the Data field if non-nil, zero value otherwise.
 
 ### GetDataOk
 
-`func (o *GetCachedNotificationCountResponse) GetDataOk() (*UserNotificationCount, bool)`
+`func (o *GetCachedNotificationCountResponse) GetDataOk() (*APIUserNotificationCount, bool)`
 
 GetDataOk returns a tuple with the Data field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetData
 
-`func (o *GetCachedNotificationCountResponse) SetData(v UserNotificationCount)`
+`func (o *GetCachedNotificationCountResponse) SetData(v APIUserNotificationCount)`
 
 SetData sets Data field to given value.
 

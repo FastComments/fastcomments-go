@@ -21,7 +21,7 @@ var _ MappedNullable = &CombineQuestionResultsWithCommentsResponse{}
 // CombineQuestionResultsWithCommentsResponse struct for CombineQuestionResultsWithCommentsResponse
 type CombineQuestionResultsWithCommentsResponse struct {
 	Status APIStatus `json:"status"`
-	Data FindCommentsByRangeResponse `json:"data"`
+	Data APIQuestionResultsWithComments `json:"data"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _CombineQuestionResultsWithCommentsResponse CombineQuestionResultsWithComme
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCombineQuestionResultsWithCommentsResponse(status APIStatus, data FindCommentsByRangeResponse) *CombineQuestionResultsWithCommentsResponse {
+func NewCombineQuestionResultsWithCommentsResponse(status APIStatus, data APIQuestionResultsWithComments) *CombineQuestionResultsWithCommentsResponse {
 	this := CombineQuestionResultsWithCommentsResponse{}
 	this.Status = status
 	this.Data = data
@@ -71,9 +71,9 @@ func (o *CombineQuestionResultsWithCommentsResponse) SetStatus(v APIStatus) {
 }
 
 // GetData returns the Data field value
-func (o *CombineQuestionResultsWithCommentsResponse) GetData() FindCommentsByRangeResponse {
+func (o *CombineQuestionResultsWithCommentsResponse) GetData() APIQuestionResultsWithComments {
 	if o == nil {
-		var ret FindCommentsByRangeResponse
+		var ret APIQuestionResultsWithComments
 		return ret
 	}
 
@@ -82,7 +82,7 @@ func (o *CombineQuestionResultsWithCommentsResponse) GetData() FindCommentsByRan
 
 // GetDataOk returns a tuple with the Data field value
 // and a boolean to check if the value has been set.
-func (o *CombineQuestionResultsWithCommentsResponse) GetDataOk() (*FindCommentsByRangeResponse, bool) {
+func (o *CombineQuestionResultsWithCommentsResponse) GetDataOk() (*APIQuestionResultsWithComments, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -90,7 +90,7 @@ func (o *CombineQuestionResultsWithCommentsResponse) GetDataOk() (*FindCommentsB
 }
 
 // SetData sets field value
-func (o *CombineQuestionResultsWithCommentsResponse) SetData(v FindCommentsByRangeResponse) {
+func (o *CombineQuestionResultsWithCommentsResponse) SetData(v APIQuestionResultsWithComments) {
 	o.Data = v
 }
 

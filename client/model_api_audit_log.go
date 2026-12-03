@@ -21,7 +21,7 @@ var _ MappedNullable = &APIAuditLog{}
 
 // APIAuditLog struct for APIAuditLog
 type APIAuditLog struct {
-	Id string `json:"_id"`
+	Id string `json:"id"`
 	UserId *string `json:"userId,omitempty"`
 	Username *string `json:"username,omitempty"`
 	ResourceName string `json:"resourceName"`
@@ -592,7 +592,7 @@ func (o APIAuditLog) MarshalJSON() ([]byte, error) {
 
 func (o APIAuditLog) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["_id"] = o.Id
+	toSerialize["id"] = o.Id
 	if !IsNil(o.UserId) {
 		toSerialize["userId"] = o.UserId
 	}
@@ -647,7 +647,7 @@ func (o *APIAuditLog) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"_id",
+		"id",
 		"resourceName",
 		"crudType",
 	}
@@ -679,7 +679,7 @@ func (o *APIAuditLog) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "_id")
+		delete(additionalProperties, "id")
 		delete(additionalProperties, "userId")
 		delete(additionalProperties, "username")
 		delete(additionalProperties, "resourceName")

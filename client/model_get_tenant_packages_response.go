@@ -21,7 +21,7 @@ var _ MappedNullable = &GetTenantPackagesResponse{}
 // GetTenantPackagesResponse struct for GetTenantPackagesResponse
 type GetTenantPackagesResponse struct {
 	Status APIStatus `json:"status"`
-	TenantPackages []TenantPackage `json:"tenantPackages"`
+	TenantPackages []APITenantPackage `json:"tenantPackages"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _GetTenantPackagesResponse GetTenantPackagesResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetTenantPackagesResponse(status APIStatus, tenantPackages []TenantPackage) *GetTenantPackagesResponse {
+func NewGetTenantPackagesResponse(status APIStatus, tenantPackages []APITenantPackage) *GetTenantPackagesResponse {
 	this := GetTenantPackagesResponse{}
 	this.Status = status
 	this.TenantPackages = tenantPackages
@@ -71,9 +71,9 @@ func (o *GetTenantPackagesResponse) SetStatus(v APIStatus) {
 }
 
 // GetTenantPackages returns the TenantPackages field value
-func (o *GetTenantPackagesResponse) GetTenantPackages() []TenantPackage {
+func (o *GetTenantPackagesResponse) GetTenantPackages() []APITenantPackage {
 	if o == nil {
-		var ret []TenantPackage
+		var ret []APITenantPackage
 		return ret
 	}
 
@@ -82,7 +82,7 @@ func (o *GetTenantPackagesResponse) GetTenantPackages() []TenantPackage {
 
 // GetTenantPackagesOk returns a tuple with the TenantPackages field value
 // and a boolean to check if the value has been set.
-func (o *GetTenantPackagesResponse) GetTenantPackagesOk() ([]TenantPackage, bool) {
+func (o *GetTenantPackagesResponse) GetTenantPackagesOk() ([]APITenantPackage, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -90,7 +90,7 @@ func (o *GetTenantPackagesResponse) GetTenantPackagesOk() ([]TenantPackage, bool
 }
 
 // SetTenantPackages sets field value
-func (o *GetTenantPackagesResponse) SetTenantPackages(v []TenantPackage) {
+func (o *GetTenantPackagesResponse) SetTenantPackages(v []APITenantPackage) {
 	o.TenantPackages = v
 }
 

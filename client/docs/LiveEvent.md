@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **Comment** | Pointer to [**PubSubComment**](PubSubComment.md) |  | [optional] 
 **FeedPost** | Pointer to [**FeedPost**](FeedPost.md) |  | [optional] 
 **CommentId** | Pointer to **string** |  | [optional] 
-**Poll** | Pointer to [**PickCommentPollOptionsOrTotalVotesOrClosesAt**](PickCommentPollOptionsOrTotalVotesOrClosesAt.md) |  | [optional] 
+**Poll** | Pointer to [**CommentPollUpdate**](CommentPollUpdate.md) |  | [optional] 
 **ExtraInfo** | Pointer to [**LiveEventExtraInfo**](LiveEventExtraInfo.md) |  | [optional] 
 **Config** | Pointer to **map[string]interface{}** |  | [optional] 
 **IsClosed** | Pointer to **bool** |  | [optional] 
@@ -315,20 +315,20 @@ HasCommentId returns a boolean if a field has been set.
 
 ### GetPoll
 
-`func (o *LiveEvent) GetPoll() PickCommentPollOptionsOrTotalVotesOrClosesAt`
+`func (o *LiveEvent) GetPoll() CommentPollUpdate`
 
 GetPoll returns the Poll field if non-nil, zero value otherwise.
 
 ### GetPollOk
 
-`func (o *LiveEvent) GetPollOk() (*PickCommentPollOptionsOrTotalVotesOrClosesAt, bool)`
+`func (o *LiveEvent) GetPollOk() (*CommentPollUpdate, bool)`
 
 GetPollOk returns a tuple with the Poll field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPoll
 
-`func (o *LiveEvent) SetPoll(v PickCommentPollOptionsOrTotalVotesOrClosesAt)`
+`func (o *LiveEvent) SetPoll(v CommentPollUpdate)`
 
 SetPoll sets Poll field to given value.
 

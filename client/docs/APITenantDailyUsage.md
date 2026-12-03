@@ -5,30 +5,30 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** |  | 
-**TenantId** | **string** |  | 
+**TenantId** | Pointer to **string** |  | [optional] 
 **YearNumber** | **float64** |  | 
 **MonthNumber** | **float64** |  | 
 **DayNumber** | **float64** |  | 
-**CommentFetchCount** | **float64** |  | 
-**CommentCreateCount** | **float64** |  | 
-**ConversationCreateCount** | **float64** |  | 
-**VoteCount** | **float64** |  | 
-**AccountCreatedCount** | **float64** |  | 
-**UserMentionSearch** | **float64** |  | 
-**HashTagSearch** | **float64** |  | 
-**GifSearchTrending** | **float64** |  | 
-**GifSearch** | **float64** |  | 
-**ApiCreditsUsed** | **float64** |  | 
+**CommentFetchCount** | Pointer to **float64** |  | [optional] 
+**CommentCreateCount** | Pointer to **float64** |  | [optional] 
+**ConversationCreateCount** | Pointer to **float64** |  | [optional] 
+**VoteCount** | Pointer to **float64** |  | [optional] 
+**AccountCreatedCount** | Pointer to **float64** |  | [optional] 
+**UserMentionSearch** | Pointer to **float64** |  | [optional] 
+**HashTagSearch** | Pointer to **float64** |  | [optional] 
+**GifSearchTrending** | Pointer to **float64** |  | [optional] 
+**GifSearch** | Pointer to **float64** |  | [optional] 
+**ApiCreditsUsed** | Pointer to **float64** |  | [optional] 
 **CreatedAt** | **time.Time** |  | 
-**Billed** | **bool** |  | 
-**Ignored** | **bool** |  | 
-**ApiErrorCount** | **float64** |  | 
+**Billed** | Pointer to **bool** |  | [optional] 
+**Ignored** | Pointer to **bool** |  | [optional] 
+**ApiErrorCount** | Pointer to **float64** |  | [optional] 
 
 ## Methods
 
 ### NewAPITenantDailyUsage
 
-`func NewAPITenantDailyUsage(id string, tenantId string, yearNumber float64, monthNumber float64, dayNumber float64, commentFetchCount float64, commentCreateCount float64, conversationCreateCount float64, voteCount float64, accountCreatedCount float64, userMentionSearch float64, hashTagSearch float64, gifSearchTrending float64, gifSearch float64, apiCreditsUsed float64, createdAt time.Time, billed bool, ignored bool, apiErrorCount float64, ) *APITenantDailyUsage`
+`func NewAPITenantDailyUsage(id string, yearNumber float64, monthNumber float64, dayNumber float64, createdAt time.Time, ) *APITenantDailyUsage`
 
 NewAPITenantDailyUsage instantiates a new APITenantDailyUsage object
 This constructor will assign default values to properties that have it defined,
@@ -82,6 +82,11 @@ and a boolean to check if the value has been set.
 
 SetTenantId sets TenantId field to given value.
 
+### HasTenantId
+
+`func (o *APITenantDailyUsage) HasTenantId() bool`
+
+HasTenantId returns a boolean if a field has been set.
 
 ### GetYearNumber
 
@@ -162,6 +167,11 @@ and a boolean to check if the value has been set.
 
 SetCommentFetchCount sets CommentFetchCount field to given value.
 
+### HasCommentFetchCount
+
+`func (o *APITenantDailyUsage) HasCommentFetchCount() bool`
+
+HasCommentFetchCount returns a boolean if a field has been set.
 
 ### GetCommentCreateCount
 
@@ -182,6 +192,11 @@ and a boolean to check if the value has been set.
 
 SetCommentCreateCount sets CommentCreateCount field to given value.
 
+### HasCommentCreateCount
+
+`func (o *APITenantDailyUsage) HasCommentCreateCount() bool`
+
+HasCommentCreateCount returns a boolean if a field has been set.
 
 ### GetConversationCreateCount
 
@@ -202,6 +217,11 @@ and a boolean to check if the value has been set.
 
 SetConversationCreateCount sets ConversationCreateCount field to given value.
 
+### HasConversationCreateCount
+
+`func (o *APITenantDailyUsage) HasConversationCreateCount() bool`
+
+HasConversationCreateCount returns a boolean if a field has been set.
 
 ### GetVoteCount
 
@@ -222,6 +242,11 @@ and a boolean to check if the value has been set.
 
 SetVoteCount sets VoteCount field to given value.
 
+### HasVoteCount
+
+`func (o *APITenantDailyUsage) HasVoteCount() bool`
+
+HasVoteCount returns a boolean if a field has been set.
 
 ### GetAccountCreatedCount
 
@@ -242,6 +267,11 @@ and a boolean to check if the value has been set.
 
 SetAccountCreatedCount sets AccountCreatedCount field to given value.
 
+### HasAccountCreatedCount
+
+`func (o *APITenantDailyUsage) HasAccountCreatedCount() bool`
+
+HasAccountCreatedCount returns a boolean if a field has been set.
 
 ### GetUserMentionSearch
 
@@ -262,6 +292,11 @@ and a boolean to check if the value has been set.
 
 SetUserMentionSearch sets UserMentionSearch field to given value.
 
+### HasUserMentionSearch
+
+`func (o *APITenantDailyUsage) HasUserMentionSearch() bool`
+
+HasUserMentionSearch returns a boolean if a field has been set.
 
 ### GetHashTagSearch
 
@@ -282,6 +317,11 @@ and a boolean to check if the value has been set.
 
 SetHashTagSearch sets HashTagSearch field to given value.
 
+### HasHashTagSearch
+
+`func (o *APITenantDailyUsage) HasHashTagSearch() bool`
+
+HasHashTagSearch returns a boolean if a field has been set.
 
 ### GetGifSearchTrending
 
@@ -302,6 +342,11 @@ and a boolean to check if the value has been set.
 
 SetGifSearchTrending sets GifSearchTrending field to given value.
 
+### HasGifSearchTrending
+
+`func (o *APITenantDailyUsage) HasGifSearchTrending() bool`
+
+HasGifSearchTrending returns a boolean if a field has been set.
 
 ### GetGifSearch
 
@@ -322,6 +367,11 @@ and a boolean to check if the value has been set.
 
 SetGifSearch sets GifSearch field to given value.
 
+### HasGifSearch
+
+`func (o *APITenantDailyUsage) HasGifSearch() bool`
+
+HasGifSearch returns a boolean if a field has been set.
 
 ### GetApiCreditsUsed
 
@@ -342,6 +392,11 @@ and a boolean to check if the value has been set.
 
 SetApiCreditsUsed sets ApiCreditsUsed field to given value.
 
+### HasApiCreditsUsed
+
+`func (o *APITenantDailyUsage) HasApiCreditsUsed() bool`
+
+HasApiCreditsUsed returns a boolean if a field has been set.
 
 ### GetCreatedAt
 
@@ -382,6 +437,11 @@ and a boolean to check if the value has been set.
 
 SetBilled sets Billed field to given value.
 
+### HasBilled
+
+`func (o *APITenantDailyUsage) HasBilled() bool`
+
+HasBilled returns a boolean if a field has been set.
 
 ### GetIgnored
 
@@ -402,6 +462,11 @@ and a boolean to check if the value has been set.
 
 SetIgnored sets Ignored field to given value.
 
+### HasIgnored
+
+`func (o *APITenantDailyUsage) HasIgnored() bool`
+
+HasIgnored returns a boolean if a field has been set.
 
 ### GetApiErrorCount
 
@@ -422,6 +487,11 @@ and a boolean to check if the value has been set.
 
 SetApiErrorCount sets ApiErrorCount field to given value.
 
+### HasApiErrorCount
+
+`func (o *APITenantDailyUsage) HasApiErrorCount() bool`
+
+HasApiErrorCount returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

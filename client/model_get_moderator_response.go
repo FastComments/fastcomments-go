@@ -21,7 +21,7 @@ var _ MappedNullable = &GetModeratorResponse{}
 // GetModeratorResponse struct for GetModeratorResponse
 type GetModeratorResponse struct {
 	Status APIStatus `json:"status"`
-	Moderator Moderator `json:"moderator"`
+	Moderator APIModerator `json:"moderator"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _GetModeratorResponse GetModeratorResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetModeratorResponse(status APIStatus, moderator Moderator) *GetModeratorResponse {
+func NewGetModeratorResponse(status APIStatus, moderator APIModerator) *GetModeratorResponse {
 	this := GetModeratorResponse{}
 	this.Status = status
 	this.Moderator = moderator
@@ -71,9 +71,9 @@ func (o *GetModeratorResponse) SetStatus(v APIStatus) {
 }
 
 // GetModerator returns the Moderator field value
-func (o *GetModeratorResponse) GetModerator() Moderator {
+func (o *GetModeratorResponse) GetModerator() APIModerator {
 	if o == nil {
-		var ret Moderator
+		var ret APIModerator
 		return ret
 	}
 
@@ -82,7 +82,7 @@ func (o *GetModeratorResponse) GetModerator() Moderator {
 
 // GetModeratorOk returns a tuple with the Moderator field value
 // and a boolean to check if the value has been set.
-func (o *GetModeratorResponse) GetModeratorOk() (*Moderator, bool) {
+func (o *GetModeratorResponse) GetModeratorOk() (*APIModerator, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -90,7 +90,7 @@ func (o *GetModeratorResponse) GetModeratorOk() (*Moderator, bool) {
 }
 
 // SetModerator sets field value
-func (o *GetModeratorResponse) SetModerator(v Moderator) {
+func (o *GetModeratorResponse) SetModerator(v APIModerator) {
 	o.Moderator = v
 }
 

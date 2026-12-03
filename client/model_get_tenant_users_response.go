@@ -21,7 +21,7 @@ var _ MappedNullable = &GetTenantUsersResponse{}
 // GetTenantUsersResponse struct for GetTenantUsersResponse
 type GetTenantUsersResponse struct {
 	Status APIStatus `json:"status"`
-	TenantUsers []User `json:"tenantUsers"`
+	TenantUsers []APITenantUser `json:"tenantUsers"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _GetTenantUsersResponse GetTenantUsersResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetTenantUsersResponse(status APIStatus, tenantUsers []User) *GetTenantUsersResponse {
+func NewGetTenantUsersResponse(status APIStatus, tenantUsers []APITenantUser) *GetTenantUsersResponse {
 	this := GetTenantUsersResponse{}
 	this.Status = status
 	this.TenantUsers = tenantUsers
@@ -71,9 +71,9 @@ func (o *GetTenantUsersResponse) SetStatus(v APIStatus) {
 }
 
 // GetTenantUsers returns the TenantUsers field value
-func (o *GetTenantUsersResponse) GetTenantUsers() []User {
+func (o *GetTenantUsersResponse) GetTenantUsers() []APITenantUser {
 	if o == nil {
-		var ret []User
+		var ret []APITenantUser
 		return ret
 	}
 
@@ -82,7 +82,7 @@ func (o *GetTenantUsersResponse) GetTenantUsers() []User {
 
 // GetTenantUsersOk returns a tuple with the TenantUsers field value
 // and a boolean to check if the value has been set.
-func (o *GetTenantUsersResponse) GetTenantUsersOk() ([]User, bool) {
+func (o *GetTenantUsersResponse) GetTenantUsersOk() ([]APITenantUser, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -90,7 +90,7 @@ func (o *GetTenantUsersResponse) GetTenantUsersOk() ([]User, bool) {
 }
 
 // SetTenantUsers sets field value
-func (o *GetTenantUsersResponse) SetTenantUsers(v []User) {
+func (o *GetTenantUsersResponse) SetTenantUsers(v []APITenantUser) {
 	o.TenantUsers = v
 }
 

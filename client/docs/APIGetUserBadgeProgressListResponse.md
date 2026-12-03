@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Status** | [**APIStatus**](APIStatus.md) |  | 
-**UserBadgeProgresses** | [**[]UserBadgeProgress**](UserBadgeProgress.md) |  | 
+**UserBadgeProgresses** | [**[]APIUserBadgeProgress**](APIUserBadgeProgress.md) |  | 
 
 ## Methods
 
 ### NewAPIGetUserBadgeProgressListResponse
 
-`func NewAPIGetUserBadgeProgressListResponse(status APIStatus, userBadgeProgresses []UserBadgeProgress, ) *APIGetUserBadgeProgressListResponse`
+`func NewAPIGetUserBadgeProgressListResponse(status APIStatus, userBadgeProgresses []APIUserBadgeProgress, ) *APIGetUserBadgeProgressListResponse`
 
 NewAPIGetUserBadgeProgressListResponse instantiates a new APIGetUserBadgeProgressListResponse object
 This constructor will assign default values to properties that have it defined,
@@ -48,20 +48,20 @@ SetStatus sets Status field to given value.
 
 ### GetUserBadgeProgresses
 
-`func (o *APIGetUserBadgeProgressListResponse) GetUserBadgeProgresses() []UserBadgeProgress`
+`func (o *APIGetUserBadgeProgressListResponse) GetUserBadgeProgresses() []APIUserBadgeProgress`
 
 GetUserBadgeProgresses returns the UserBadgeProgresses field if non-nil, zero value otherwise.
 
 ### GetUserBadgeProgressesOk
 
-`func (o *APIGetUserBadgeProgressListResponse) GetUserBadgeProgressesOk() (*[]UserBadgeProgress, bool)`
+`func (o *APIGetUserBadgeProgressListResponse) GetUserBadgeProgressesOk() (*[]APIUserBadgeProgress, bool)`
 
 GetUserBadgeProgressesOk returns a tuple with the UserBadgeProgresses field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUserBadgeProgresses
 
-`func (o *APIGetUserBadgeProgressListResponse) SetUserBadgeProgresses(v []UserBadgeProgress)`
+`func (o *APIGetUserBadgeProgressListResponse) SetUserBadgeProgresses(v []APIUserBadgeProgress)`
 
 SetUserBadgeProgresses sets UserBadgeProgresses field to given value.
 

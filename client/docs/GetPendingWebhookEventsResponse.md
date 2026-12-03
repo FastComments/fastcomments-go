@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Status** | [**APIStatus**](APIStatus.md) |  | 
-**PendingWebhookEvents** | [**[]PendingCommentToSyncOutbound**](PendingCommentToSyncOutbound.md) |  | 
+**PendingWebhookEvents** | [**[]APIPendingWebhookEvent**](APIPendingWebhookEvent.md) |  | 
 
 ## Methods
 
 ### NewGetPendingWebhookEventsResponse
 
-`func NewGetPendingWebhookEventsResponse(status APIStatus, pendingWebhookEvents []PendingCommentToSyncOutbound, ) *GetPendingWebhookEventsResponse`
+`func NewGetPendingWebhookEventsResponse(status APIStatus, pendingWebhookEvents []APIPendingWebhookEvent, ) *GetPendingWebhookEventsResponse`
 
 NewGetPendingWebhookEventsResponse instantiates a new GetPendingWebhookEventsResponse object
 This constructor will assign default values to properties that have it defined,
@@ -48,20 +48,20 @@ SetStatus sets Status field to given value.
 
 ### GetPendingWebhookEvents
 
-`func (o *GetPendingWebhookEventsResponse) GetPendingWebhookEvents() []PendingCommentToSyncOutbound`
+`func (o *GetPendingWebhookEventsResponse) GetPendingWebhookEvents() []APIPendingWebhookEvent`
 
 GetPendingWebhookEvents returns the PendingWebhookEvents field if non-nil, zero value otherwise.
 
 ### GetPendingWebhookEventsOk
 
-`func (o *GetPendingWebhookEventsResponse) GetPendingWebhookEventsOk() (*[]PendingCommentToSyncOutbound, bool)`
+`func (o *GetPendingWebhookEventsResponse) GetPendingWebhookEventsOk() (*[]APIPendingWebhookEvent, bool)`
 
 GetPendingWebhookEventsOk returns a tuple with the PendingWebhookEvents field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPendingWebhookEvents
 
-`func (o *GetPendingWebhookEventsResponse) SetPendingWebhookEvents(v []PendingCommentToSyncOutbound)`
+`func (o *GetPendingWebhookEventsResponse) SetPendingWebhookEvents(v []APIPendingWebhookEvent)`
 
 SetPendingWebhookEvents sets PendingWebhookEvents field to given value.
 

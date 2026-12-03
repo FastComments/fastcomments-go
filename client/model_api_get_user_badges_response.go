@@ -21,7 +21,7 @@ var _ MappedNullable = &APIGetUserBadgesResponse{}
 // APIGetUserBadgesResponse struct for APIGetUserBadgesResponse
 type APIGetUserBadgesResponse struct {
 	Status APIStatus `json:"status"`
-	UserBadges []UserBadge `json:"userBadges"`
+	UserBadges []APIUserBadge `json:"userBadges"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _APIGetUserBadgesResponse APIGetUserBadgesResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAPIGetUserBadgesResponse(status APIStatus, userBadges []UserBadge) *APIGetUserBadgesResponse {
+func NewAPIGetUserBadgesResponse(status APIStatus, userBadges []APIUserBadge) *APIGetUserBadgesResponse {
 	this := APIGetUserBadgesResponse{}
 	this.Status = status
 	this.UserBadges = userBadges
@@ -71,9 +71,9 @@ func (o *APIGetUserBadgesResponse) SetStatus(v APIStatus) {
 }
 
 // GetUserBadges returns the UserBadges field value
-func (o *APIGetUserBadgesResponse) GetUserBadges() []UserBadge {
+func (o *APIGetUserBadgesResponse) GetUserBadges() []APIUserBadge {
 	if o == nil {
-		var ret []UserBadge
+		var ret []APIUserBadge
 		return ret
 	}
 
@@ -82,7 +82,7 @@ func (o *APIGetUserBadgesResponse) GetUserBadges() []UserBadge {
 
 // GetUserBadgesOk returns a tuple with the UserBadges field value
 // and a boolean to check if the value has been set.
-func (o *APIGetUserBadgesResponse) GetUserBadgesOk() ([]UserBadge, bool) {
+func (o *APIGetUserBadgesResponse) GetUserBadgesOk() ([]APIUserBadge, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -90,7 +90,7 @@ func (o *APIGetUserBadgesResponse) GetUserBadgesOk() ([]UserBadge, bool) {
 }
 
 // SetUserBadges sets field value
-func (o *APIGetUserBadgesResponse) SetUserBadges(v []UserBadge) {
+func (o *APIGetUserBadgesResponse) SetUserBadges(v []APIUserBadge) {
 	o.UserBadges = v
 }
 

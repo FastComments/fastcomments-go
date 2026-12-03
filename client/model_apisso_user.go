@@ -22,23 +22,23 @@ var _ MappedNullable = &APISSOUser{}
 type APISSOUser struct {
 	Id string `json:"id"`
 	Username string `json:"username"`
-	WebsiteUrl string `json:"websiteUrl"`
-	Email string `json:"email"`
-	SignUpDate int64 `json:"signUpDate"`
-	CreatedFromUrlId string `json:"createdFromUrlId"`
-	LoginCount int32 `json:"loginCount"`
-	AvatarSrc string `json:"avatarSrc"`
-	OptedInNotifications bool `json:"optedInNotifications"`
-	OptedInSubscriptionNotifications bool `json:"optedInSubscriptionNotifications"`
-	DisplayLabel string `json:"displayLabel"`
-	DisplayName string `json:"displayName"`
-	IsAccountOwner *bool `json:"isAccountOwner,omitempty"`
-	IsAdminAdmin *bool `json:"isAdminAdmin,omitempty"`
-	IsCommentModeratorAdmin *bool `json:"isCommentModeratorAdmin,omitempty"`
-	IsProfileActivityPrivate *bool `json:"isProfileActivityPrivate,omitempty"`
-	IsProfileCommentsPrivate *bool `json:"isProfileCommentsPrivate,omitempty"`
-	IsProfileDMDisabled *bool `json:"isProfileDMDisabled,omitempty"`
-	HasBlockedUsers *bool `json:"hasBlockedUsers,omitempty"`
+	WebsiteUrl NullableString `json:"websiteUrl,omitempty"`
+	Email NullableString `json:"email,omitempty"`
+	SignUpDate *int64 `json:"signUpDate,omitempty"`
+	CreatedFromUrlId NullableString `json:"createdFromUrlId,omitempty"`
+	LoginCount *int32 `json:"loginCount,omitempty"`
+	AvatarSrc NullableString `json:"avatarSrc,omitempty"`
+	OptedInNotifications NullableBool `json:"optedInNotifications,omitempty"`
+	OptedInSubscriptionNotifications NullableBool `json:"optedInSubscriptionNotifications,omitempty"`
+	DisplayLabel NullableString `json:"displayLabel,omitempty"`
+	DisplayName NullableString `json:"displayName,omitempty"`
+	IsAccountOwner NullableBool `json:"isAccountOwner,omitempty"`
+	IsAdminAdmin NullableBool `json:"isAdminAdmin,omitempty"`
+	IsCommentModeratorAdmin NullableBool `json:"isCommentModeratorAdmin,omitempty"`
+	IsProfileActivityPrivate NullableBool `json:"isProfileActivityPrivate,omitempty"`
+	IsProfileCommentsPrivate NullableBool `json:"isProfileCommentsPrivate,omitempty"`
+	IsProfileDMDisabled NullableBool `json:"isProfileDMDisabled,omitempty"`
+	HasBlockedUsers NullableBool `json:"hasBlockedUsers,omitempty"`
 	GroupIds []string `json:"groupIds,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -49,20 +49,10 @@ type _APISSOUser APISSOUser
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAPISSOUser(id string, username string, websiteUrl string, email string, signUpDate int64, createdFromUrlId string, loginCount int32, avatarSrc string, optedInNotifications bool, optedInSubscriptionNotifications bool, displayLabel string, displayName string) *APISSOUser {
+func NewAPISSOUser(id string, username string) *APISSOUser {
 	this := APISSOUser{}
 	this.Id = id
 	this.Username = username
-	this.WebsiteUrl = websiteUrl
-	this.Email = email
-	this.SignUpDate = signUpDate
-	this.CreatedFromUrlId = createdFromUrlId
-	this.LoginCount = loginCount
-	this.AvatarSrc = avatarSrc
-	this.OptedInNotifications = optedInNotifications
-	this.OptedInSubscriptionNotifications = optedInSubscriptionNotifications
-	this.DisplayLabel = displayLabel
-	this.DisplayName = displayName
 	return &this
 }
 
@@ -122,473 +112,703 @@ func (o *APISSOUser) SetUsername(v string) {
 	o.Username = v
 }
 
-// GetWebsiteUrl returns the WebsiteUrl field value
+// GetWebsiteUrl returns the WebsiteUrl field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *APISSOUser) GetWebsiteUrl() string {
-	if o == nil {
+	if o == nil || IsNil(o.WebsiteUrl.Get()) {
 		var ret string
 		return ret
 	}
-
-	return o.WebsiteUrl
+	return *o.WebsiteUrl.Get()
 }
 
-// GetWebsiteUrlOk returns a tuple with the WebsiteUrl field value
+// GetWebsiteUrlOk returns a tuple with the WebsiteUrl field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *APISSOUser) GetWebsiteUrlOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.WebsiteUrl, true
+	return o.WebsiteUrl.Get(), o.WebsiteUrl.IsSet()
 }
 
-// SetWebsiteUrl sets field value
+// HasWebsiteUrl returns a boolean if a field has been set.
+func (o *APISSOUser) HasWebsiteUrl() bool {
+	if o != nil && o.WebsiteUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetWebsiteUrl gets a reference to the given NullableString and assigns it to the WebsiteUrl field.
 func (o *APISSOUser) SetWebsiteUrl(v string) {
-	o.WebsiteUrl = v
+	o.WebsiteUrl.Set(&v)
+}
+// SetWebsiteUrlNil sets the value for WebsiteUrl to be an explicit nil
+func (o *APISSOUser) SetWebsiteUrlNil() {
+	o.WebsiteUrl.Set(nil)
 }
 
-// GetEmail returns the Email field value
+// UnsetWebsiteUrl ensures that no value is present for WebsiteUrl, not even an explicit nil
+func (o *APISSOUser) UnsetWebsiteUrl() {
+	o.WebsiteUrl.Unset()
+}
+
+// GetEmail returns the Email field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *APISSOUser) GetEmail() string {
-	if o == nil {
+	if o == nil || IsNil(o.Email.Get()) {
 		var ret string
 		return ret
 	}
-
-	return o.Email
+	return *o.Email.Get()
 }
 
-// GetEmailOk returns a tuple with the Email field value
+// GetEmailOk returns a tuple with the Email field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *APISSOUser) GetEmailOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Email, true
+	return o.Email.Get(), o.Email.IsSet()
 }
 
-// SetEmail sets field value
+// HasEmail returns a boolean if a field has been set.
+func (o *APISSOUser) HasEmail() bool {
+	if o != nil && o.Email.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEmail gets a reference to the given NullableString and assigns it to the Email field.
 func (o *APISSOUser) SetEmail(v string) {
-	o.Email = v
+	o.Email.Set(&v)
+}
+// SetEmailNil sets the value for Email to be an explicit nil
+func (o *APISSOUser) SetEmailNil() {
+	o.Email.Set(nil)
 }
 
-// GetSignUpDate returns the SignUpDate field value
+// UnsetEmail ensures that no value is present for Email, not even an explicit nil
+func (o *APISSOUser) UnsetEmail() {
+	o.Email.Unset()
+}
+
+// GetSignUpDate returns the SignUpDate field value if set, zero value otherwise.
 func (o *APISSOUser) GetSignUpDate() int64 {
-	if o == nil {
+	if o == nil || IsNil(o.SignUpDate) {
 		var ret int64
 		return ret
 	}
-
-	return o.SignUpDate
+	return *o.SignUpDate
 }
 
-// GetSignUpDateOk returns a tuple with the SignUpDate field value
+// GetSignUpDateOk returns a tuple with the SignUpDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *APISSOUser) GetSignUpDateOk() (*int64, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.SignUpDate) {
 		return nil, false
 	}
-	return &o.SignUpDate, true
+	return o.SignUpDate, true
 }
 
-// SetSignUpDate sets field value
+// HasSignUpDate returns a boolean if a field has been set.
+func (o *APISSOUser) HasSignUpDate() bool {
+	if o != nil && !IsNil(o.SignUpDate) {
+		return true
+	}
+
+	return false
+}
+
+// SetSignUpDate gets a reference to the given int64 and assigns it to the SignUpDate field.
 func (o *APISSOUser) SetSignUpDate(v int64) {
-	o.SignUpDate = v
+	o.SignUpDate = &v
 }
 
-// GetCreatedFromUrlId returns the CreatedFromUrlId field value
+// GetCreatedFromUrlId returns the CreatedFromUrlId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *APISSOUser) GetCreatedFromUrlId() string {
-	if o == nil {
+	if o == nil || IsNil(o.CreatedFromUrlId.Get()) {
 		var ret string
 		return ret
 	}
-
-	return o.CreatedFromUrlId
+	return *o.CreatedFromUrlId.Get()
 }
 
-// GetCreatedFromUrlIdOk returns a tuple with the CreatedFromUrlId field value
+// GetCreatedFromUrlIdOk returns a tuple with the CreatedFromUrlId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *APISSOUser) GetCreatedFromUrlIdOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.CreatedFromUrlId, true
+	return o.CreatedFromUrlId.Get(), o.CreatedFromUrlId.IsSet()
 }
 
-// SetCreatedFromUrlId sets field value
+// HasCreatedFromUrlId returns a boolean if a field has been set.
+func (o *APISSOUser) HasCreatedFromUrlId() bool {
+	if o != nil && o.CreatedFromUrlId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCreatedFromUrlId gets a reference to the given NullableString and assigns it to the CreatedFromUrlId field.
 func (o *APISSOUser) SetCreatedFromUrlId(v string) {
-	o.CreatedFromUrlId = v
+	o.CreatedFromUrlId.Set(&v)
+}
+// SetCreatedFromUrlIdNil sets the value for CreatedFromUrlId to be an explicit nil
+func (o *APISSOUser) SetCreatedFromUrlIdNil() {
+	o.CreatedFromUrlId.Set(nil)
 }
 
-// GetLoginCount returns the LoginCount field value
+// UnsetCreatedFromUrlId ensures that no value is present for CreatedFromUrlId, not even an explicit nil
+func (o *APISSOUser) UnsetCreatedFromUrlId() {
+	o.CreatedFromUrlId.Unset()
+}
+
+// GetLoginCount returns the LoginCount field value if set, zero value otherwise.
 func (o *APISSOUser) GetLoginCount() int32 {
-	if o == nil {
+	if o == nil || IsNil(o.LoginCount) {
 		var ret int32
 		return ret
 	}
-
-	return o.LoginCount
+	return *o.LoginCount
 }
 
-// GetLoginCountOk returns a tuple with the LoginCount field value
+// GetLoginCountOk returns a tuple with the LoginCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *APISSOUser) GetLoginCountOk() (*int32, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.LoginCount) {
 		return nil, false
 	}
-	return &o.LoginCount, true
+	return o.LoginCount, true
 }
 
-// SetLoginCount sets field value
+// HasLoginCount returns a boolean if a field has been set.
+func (o *APISSOUser) HasLoginCount() bool {
+	if o != nil && !IsNil(o.LoginCount) {
+		return true
+	}
+
+	return false
+}
+
+// SetLoginCount gets a reference to the given int32 and assigns it to the LoginCount field.
 func (o *APISSOUser) SetLoginCount(v int32) {
-	o.LoginCount = v
+	o.LoginCount = &v
 }
 
-// GetAvatarSrc returns the AvatarSrc field value
+// GetAvatarSrc returns the AvatarSrc field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *APISSOUser) GetAvatarSrc() string {
-	if o == nil {
+	if o == nil || IsNil(o.AvatarSrc.Get()) {
 		var ret string
 		return ret
 	}
-
-	return o.AvatarSrc
+	return *o.AvatarSrc.Get()
 }
 
-// GetAvatarSrcOk returns a tuple with the AvatarSrc field value
+// GetAvatarSrcOk returns a tuple with the AvatarSrc field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *APISSOUser) GetAvatarSrcOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.AvatarSrc, true
+	return o.AvatarSrc.Get(), o.AvatarSrc.IsSet()
 }
 
-// SetAvatarSrc sets field value
+// HasAvatarSrc returns a boolean if a field has been set.
+func (o *APISSOUser) HasAvatarSrc() bool {
+	if o != nil && o.AvatarSrc.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAvatarSrc gets a reference to the given NullableString and assigns it to the AvatarSrc field.
 func (o *APISSOUser) SetAvatarSrc(v string) {
-	o.AvatarSrc = v
+	o.AvatarSrc.Set(&v)
+}
+// SetAvatarSrcNil sets the value for AvatarSrc to be an explicit nil
+func (o *APISSOUser) SetAvatarSrcNil() {
+	o.AvatarSrc.Set(nil)
 }
 
-// GetOptedInNotifications returns the OptedInNotifications field value
+// UnsetAvatarSrc ensures that no value is present for AvatarSrc, not even an explicit nil
+func (o *APISSOUser) UnsetAvatarSrc() {
+	o.AvatarSrc.Unset()
+}
+
+// GetOptedInNotifications returns the OptedInNotifications field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *APISSOUser) GetOptedInNotifications() bool {
-	if o == nil {
+	if o == nil || IsNil(o.OptedInNotifications.Get()) {
 		var ret bool
 		return ret
 	}
-
-	return o.OptedInNotifications
+	return *o.OptedInNotifications.Get()
 }
 
-// GetOptedInNotificationsOk returns a tuple with the OptedInNotifications field value
+// GetOptedInNotificationsOk returns a tuple with the OptedInNotifications field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *APISSOUser) GetOptedInNotificationsOk() (*bool, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.OptedInNotifications, true
+	return o.OptedInNotifications.Get(), o.OptedInNotifications.IsSet()
 }
 
-// SetOptedInNotifications sets field value
+// HasOptedInNotifications returns a boolean if a field has been set.
+func (o *APISSOUser) HasOptedInNotifications() bool {
+	if o != nil && o.OptedInNotifications.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOptedInNotifications gets a reference to the given NullableBool and assigns it to the OptedInNotifications field.
 func (o *APISSOUser) SetOptedInNotifications(v bool) {
-	o.OptedInNotifications = v
+	o.OptedInNotifications.Set(&v)
+}
+// SetOptedInNotificationsNil sets the value for OptedInNotifications to be an explicit nil
+func (o *APISSOUser) SetOptedInNotificationsNil() {
+	o.OptedInNotifications.Set(nil)
 }
 
-// GetOptedInSubscriptionNotifications returns the OptedInSubscriptionNotifications field value
+// UnsetOptedInNotifications ensures that no value is present for OptedInNotifications, not even an explicit nil
+func (o *APISSOUser) UnsetOptedInNotifications() {
+	o.OptedInNotifications.Unset()
+}
+
+// GetOptedInSubscriptionNotifications returns the OptedInSubscriptionNotifications field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *APISSOUser) GetOptedInSubscriptionNotifications() bool {
-	if o == nil {
+	if o == nil || IsNil(o.OptedInSubscriptionNotifications.Get()) {
 		var ret bool
 		return ret
 	}
-
-	return o.OptedInSubscriptionNotifications
+	return *o.OptedInSubscriptionNotifications.Get()
 }
 
-// GetOptedInSubscriptionNotificationsOk returns a tuple with the OptedInSubscriptionNotifications field value
+// GetOptedInSubscriptionNotificationsOk returns a tuple with the OptedInSubscriptionNotifications field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *APISSOUser) GetOptedInSubscriptionNotificationsOk() (*bool, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.OptedInSubscriptionNotifications, true
+	return o.OptedInSubscriptionNotifications.Get(), o.OptedInSubscriptionNotifications.IsSet()
 }
 
-// SetOptedInSubscriptionNotifications sets field value
+// HasOptedInSubscriptionNotifications returns a boolean if a field has been set.
+func (o *APISSOUser) HasOptedInSubscriptionNotifications() bool {
+	if o != nil && o.OptedInSubscriptionNotifications.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOptedInSubscriptionNotifications gets a reference to the given NullableBool and assigns it to the OptedInSubscriptionNotifications field.
 func (o *APISSOUser) SetOptedInSubscriptionNotifications(v bool) {
-	o.OptedInSubscriptionNotifications = v
+	o.OptedInSubscriptionNotifications.Set(&v)
+}
+// SetOptedInSubscriptionNotificationsNil sets the value for OptedInSubscriptionNotifications to be an explicit nil
+func (o *APISSOUser) SetOptedInSubscriptionNotificationsNil() {
+	o.OptedInSubscriptionNotifications.Set(nil)
 }
 
-// GetDisplayLabel returns the DisplayLabel field value
+// UnsetOptedInSubscriptionNotifications ensures that no value is present for OptedInSubscriptionNotifications, not even an explicit nil
+func (o *APISSOUser) UnsetOptedInSubscriptionNotifications() {
+	o.OptedInSubscriptionNotifications.Unset()
+}
+
+// GetDisplayLabel returns the DisplayLabel field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *APISSOUser) GetDisplayLabel() string {
-	if o == nil {
+	if o == nil || IsNil(o.DisplayLabel.Get()) {
 		var ret string
 		return ret
 	}
-
-	return o.DisplayLabel
+	return *o.DisplayLabel.Get()
 }
 
-// GetDisplayLabelOk returns a tuple with the DisplayLabel field value
+// GetDisplayLabelOk returns a tuple with the DisplayLabel field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *APISSOUser) GetDisplayLabelOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.DisplayLabel, true
+	return o.DisplayLabel.Get(), o.DisplayLabel.IsSet()
 }
 
-// SetDisplayLabel sets field value
+// HasDisplayLabel returns a boolean if a field has been set.
+func (o *APISSOUser) HasDisplayLabel() bool {
+	if o != nil && o.DisplayLabel.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDisplayLabel gets a reference to the given NullableString and assigns it to the DisplayLabel field.
 func (o *APISSOUser) SetDisplayLabel(v string) {
-	o.DisplayLabel = v
+	o.DisplayLabel.Set(&v)
+}
+// SetDisplayLabelNil sets the value for DisplayLabel to be an explicit nil
+func (o *APISSOUser) SetDisplayLabelNil() {
+	o.DisplayLabel.Set(nil)
 }
 
-// GetDisplayName returns the DisplayName field value
+// UnsetDisplayLabel ensures that no value is present for DisplayLabel, not even an explicit nil
+func (o *APISSOUser) UnsetDisplayLabel() {
+	o.DisplayLabel.Unset()
+}
+
+// GetDisplayName returns the DisplayName field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *APISSOUser) GetDisplayName() string {
-	if o == nil {
+	if o == nil || IsNil(o.DisplayName.Get()) {
 		var ret string
 		return ret
 	}
-
-	return o.DisplayName
+	return *o.DisplayName.Get()
 }
 
-// GetDisplayNameOk returns a tuple with the DisplayName field value
+// GetDisplayNameOk returns a tuple with the DisplayName field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *APISSOUser) GetDisplayNameOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.DisplayName, true
+	return o.DisplayName.Get(), o.DisplayName.IsSet()
 }
 
-// SetDisplayName sets field value
+// HasDisplayName returns a boolean if a field has been set.
+func (o *APISSOUser) HasDisplayName() bool {
+	if o != nil && o.DisplayName.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDisplayName gets a reference to the given NullableString and assigns it to the DisplayName field.
 func (o *APISSOUser) SetDisplayName(v string) {
-	o.DisplayName = v
+	o.DisplayName.Set(&v)
+}
+// SetDisplayNameNil sets the value for DisplayName to be an explicit nil
+func (o *APISSOUser) SetDisplayNameNil() {
+	o.DisplayName.Set(nil)
 }
 
-// GetIsAccountOwner returns the IsAccountOwner field value if set, zero value otherwise.
+// UnsetDisplayName ensures that no value is present for DisplayName, not even an explicit nil
+func (o *APISSOUser) UnsetDisplayName() {
+	o.DisplayName.Unset()
+}
+
+// GetIsAccountOwner returns the IsAccountOwner field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *APISSOUser) GetIsAccountOwner() bool {
-	if o == nil || IsNil(o.IsAccountOwner) {
+	if o == nil || IsNil(o.IsAccountOwner.Get()) {
 		var ret bool
 		return ret
 	}
-	return *o.IsAccountOwner
+	return *o.IsAccountOwner.Get()
 }
 
 // GetIsAccountOwnerOk returns a tuple with the IsAccountOwner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *APISSOUser) GetIsAccountOwnerOk() (*bool, bool) {
-	if o == nil || IsNil(o.IsAccountOwner) {
+	if o == nil {
 		return nil, false
 	}
-	return o.IsAccountOwner, true
+	return o.IsAccountOwner.Get(), o.IsAccountOwner.IsSet()
 }
 
 // HasIsAccountOwner returns a boolean if a field has been set.
 func (o *APISSOUser) HasIsAccountOwner() bool {
-	if o != nil && !IsNil(o.IsAccountOwner) {
+	if o != nil && o.IsAccountOwner.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetIsAccountOwner gets a reference to the given bool and assigns it to the IsAccountOwner field.
+// SetIsAccountOwner gets a reference to the given NullableBool and assigns it to the IsAccountOwner field.
 func (o *APISSOUser) SetIsAccountOwner(v bool) {
-	o.IsAccountOwner = &v
+	o.IsAccountOwner.Set(&v)
+}
+// SetIsAccountOwnerNil sets the value for IsAccountOwner to be an explicit nil
+func (o *APISSOUser) SetIsAccountOwnerNil() {
+	o.IsAccountOwner.Set(nil)
 }
 
-// GetIsAdminAdmin returns the IsAdminAdmin field value if set, zero value otherwise.
+// UnsetIsAccountOwner ensures that no value is present for IsAccountOwner, not even an explicit nil
+func (o *APISSOUser) UnsetIsAccountOwner() {
+	o.IsAccountOwner.Unset()
+}
+
+// GetIsAdminAdmin returns the IsAdminAdmin field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *APISSOUser) GetIsAdminAdmin() bool {
-	if o == nil || IsNil(o.IsAdminAdmin) {
+	if o == nil || IsNil(o.IsAdminAdmin.Get()) {
 		var ret bool
 		return ret
 	}
-	return *o.IsAdminAdmin
+	return *o.IsAdminAdmin.Get()
 }
 
 // GetIsAdminAdminOk returns a tuple with the IsAdminAdmin field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *APISSOUser) GetIsAdminAdminOk() (*bool, bool) {
-	if o == nil || IsNil(o.IsAdminAdmin) {
+	if o == nil {
 		return nil, false
 	}
-	return o.IsAdminAdmin, true
+	return o.IsAdminAdmin.Get(), o.IsAdminAdmin.IsSet()
 }
 
 // HasIsAdminAdmin returns a boolean if a field has been set.
 func (o *APISSOUser) HasIsAdminAdmin() bool {
-	if o != nil && !IsNil(o.IsAdminAdmin) {
+	if o != nil && o.IsAdminAdmin.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetIsAdminAdmin gets a reference to the given bool and assigns it to the IsAdminAdmin field.
+// SetIsAdminAdmin gets a reference to the given NullableBool and assigns it to the IsAdminAdmin field.
 func (o *APISSOUser) SetIsAdminAdmin(v bool) {
-	o.IsAdminAdmin = &v
+	o.IsAdminAdmin.Set(&v)
+}
+// SetIsAdminAdminNil sets the value for IsAdminAdmin to be an explicit nil
+func (o *APISSOUser) SetIsAdminAdminNil() {
+	o.IsAdminAdmin.Set(nil)
 }
 
-// GetIsCommentModeratorAdmin returns the IsCommentModeratorAdmin field value if set, zero value otherwise.
+// UnsetIsAdminAdmin ensures that no value is present for IsAdminAdmin, not even an explicit nil
+func (o *APISSOUser) UnsetIsAdminAdmin() {
+	o.IsAdminAdmin.Unset()
+}
+
+// GetIsCommentModeratorAdmin returns the IsCommentModeratorAdmin field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *APISSOUser) GetIsCommentModeratorAdmin() bool {
-	if o == nil || IsNil(o.IsCommentModeratorAdmin) {
+	if o == nil || IsNil(o.IsCommentModeratorAdmin.Get()) {
 		var ret bool
 		return ret
 	}
-	return *o.IsCommentModeratorAdmin
+	return *o.IsCommentModeratorAdmin.Get()
 }
 
 // GetIsCommentModeratorAdminOk returns a tuple with the IsCommentModeratorAdmin field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *APISSOUser) GetIsCommentModeratorAdminOk() (*bool, bool) {
-	if o == nil || IsNil(o.IsCommentModeratorAdmin) {
+	if o == nil {
 		return nil, false
 	}
-	return o.IsCommentModeratorAdmin, true
+	return o.IsCommentModeratorAdmin.Get(), o.IsCommentModeratorAdmin.IsSet()
 }
 
 // HasIsCommentModeratorAdmin returns a boolean if a field has been set.
 func (o *APISSOUser) HasIsCommentModeratorAdmin() bool {
-	if o != nil && !IsNil(o.IsCommentModeratorAdmin) {
+	if o != nil && o.IsCommentModeratorAdmin.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetIsCommentModeratorAdmin gets a reference to the given bool and assigns it to the IsCommentModeratorAdmin field.
+// SetIsCommentModeratorAdmin gets a reference to the given NullableBool and assigns it to the IsCommentModeratorAdmin field.
 func (o *APISSOUser) SetIsCommentModeratorAdmin(v bool) {
-	o.IsCommentModeratorAdmin = &v
+	o.IsCommentModeratorAdmin.Set(&v)
+}
+// SetIsCommentModeratorAdminNil sets the value for IsCommentModeratorAdmin to be an explicit nil
+func (o *APISSOUser) SetIsCommentModeratorAdminNil() {
+	o.IsCommentModeratorAdmin.Set(nil)
 }
 
-// GetIsProfileActivityPrivate returns the IsProfileActivityPrivate field value if set, zero value otherwise.
+// UnsetIsCommentModeratorAdmin ensures that no value is present for IsCommentModeratorAdmin, not even an explicit nil
+func (o *APISSOUser) UnsetIsCommentModeratorAdmin() {
+	o.IsCommentModeratorAdmin.Unset()
+}
+
+// GetIsProfileActivityPrivate returns the IsProfileActivityPrivate field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *APISSOUser) GetIsProfileActivityPrivate() bool {
-	if o == nil || IsNil(o.IsProfileActivityPrivate) {
+	if o == nil || IsNil(o.IsProfileActivityPrivate.Get()) {
 		var ret bool
 		return ret
 	}
-	return *o.IsProfileActivityPrivate
+	return *o.IsProfileActivityPrivate.Get()
 }
 
 // GetIsProfileActivityPrivateOk returns a tuple with the IsProfileActivityPrivate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *APISSOUser) GetIsProfileActivityPrivateOk() (*bool, bool) {
-	if o == nil || IsNil(o.IsProfileActivityPrivate) {
+	if o == nil {
 		return nil, false
 	}
-	return o.IsProfileActivityPrivate, true
+	return o.IsProfileActivityPrivate.Get(), o.IsProfileActivityPrivate.IsSet()
 }
 
 // HasIsProfileActivityPrivate returns a boolean if a field has been set.
 func (o *APISSOUser) HasIsProfileActivityPrivate() bool {
-	if o != nil && !IsNil(o.IsProfileActivityPrivate) {
+	if o != nil && o.IsProfileActivityPrivate.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetIsProfileActivityPrivate gets a reference to the given bool and assigns it to the IsProfileActivityPrivate field.
+// SetIsProfileActivityPrivate gets a reference to the given NullableBool and assigns it to the IsProfileActivityPrivate field.
 func (o *APISSOUser) SetIsProfileActivityPrivate(v bool) {
-	o.IsProfileActivityPrivate = &v
+	o.IsProfileActivityPrivate.Set(&v)
+}
+// SetIsProfileActivityPrivateNil sets the value for IsProfileActivityPrivate to be an explicit nil
+func (o *APISSOUser) SetIsProfileActivityPrivateNil() {
+	o.IsProfileActivityPrivate.Set(nil)
 }
 
-// GetIsProfileCommentsPrivate returns the IsProfileCommentsPrivate field value if set, zero value otherwise.
+// UnsetIsProfileActivityPrivate ensures that no value is present for IsProfileActivityPrivate, not even an explicit nil
+func (o *APISSOUser) UnsetIsProfileActivityPrivate() {
+	o.IsProfileActivityPrivate.Unset()
+}
+
+// GetIsProfileCommentsPrivate returns the IsProfileCommentsPrivate field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *APISSOUser) GetIsProfileCommentsPrivate() bool {
-	if o == nil || IsNil(o.IsProfileCommentsPrivate) {
+	if o == nil || IsNil(o.IsProfileCommentsPrivate.Get()) {
 		var ret bool
 		return ret
 	}
-	return *o.IsProfileCommentsPrivate
+	return *o.IsProfileCommentsPrivate.Get()
 }
 
 // GetIsProfileCommentsPrivateOk returns a tuple with the IsProfileCommentsPrivate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *APISSOUser) GetIsProfileCommentsPrivateOk() (*bool, bool) {
-	if o == nil || IsNil(o.IsProfileCommentsPrivate) {
+	if o == nil {
 		return nil, false
 	}
-	return o.IsProfileCommentsPrivate, true
+	return o.IsProfileCommentsPrivate.Get(), o.IsProfileCommentsPrivate.IsSet()
 }
 
 // HasIsProfileCommentsPrivate returns a boolean if a field has been set.
 func (o *APISSOUser) HasIsProfileCommentsPrivate() bool {
-	if o != nil && !IsNil(o.IsProfileCommentsPrivate) {
+	if o != nil && o.IsProfileCommentsPrivate.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetIsProfileCommentsPrivate gets a reference to the given bool and assigns it to the IsProfileCommentsPrivate field.
+// SetIsProfileCommentsPrivate gets a reference to the given NullableBool and assigns it to the IsProfileCommentsPrivate field.
 func (o *APISSOUser) SetIsProfileCommentsPrivate(v bool) {
-	o.IsProfileCommentsPrivate = &v
+	o.IsProfileCommentsPrivate.Set(&v)
+}
+// SetIsProfileCommentsPrivateNil sets the value for IsProfileCommentsPrivate to be an explicit nil
+func (o *APISSOUser) SetIsProfileCommentsPrivateNil() {
+	o.IsProfileCommentsPrivate.Set(nil)
 }
 
-// GetIsProfileDMDisabled returns the IsProfileDMDisabled field value if set, zero value otherwise.
+// UnsetIsProfileCommentsPrivate ensures that no value is present for IsProfileCommentsPrivate, not even an explicit nil
+func (o *APISSOUser) UnsetIsProfileCommentsPrivate() {
+	o.IsProfileCommentsPrivate.Unset()
+}
+
+// GetIsProfileDMDisabled returns the IsProfileDMDisabled field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *APISSOUser) GetIsProfileDMDisabled() bool {
-	if o == nil || IsNil(o.IsProfileDMDisabled) {
+	if o == nil || IsNil(o.IsProfileDMDisabled.Get()) {
 		var ret bool
 		return ret
 	}
-	return *o.IsProfileDMDisabled
+	return *o.IsProfileDMDisabled.Get()
 }
 
 // GetIsProfileDMDisabledOk returns a tuple with the IsProfileDMDisabled field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *APISSOUser) GetIsProfileDMDisabledOk() (*bool, bool) {
-	if o == nil || IsNil(o.IsProfileDMDisabled) {
+	if o == nil {
 		return nil, false
 	}
-	return o.IsProfileDMDisabled, true
+	return o.IsProfileDMDisabled.Get(), o.IsProfileDMDisabled.IsSet()
 }
 
 // HasIsProfileDMDisabled returns a boolean if a field has been set.
 func (o *APISSOUser) HasIsProfileDMDisabled() bool {
-	if o != nil && !IsNil(o.IsProfileDMDisabled) {
+	if o != nil && o.IsProfileDMDisabled.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetIsProfileDMDisabled gets a reference to the given bool and assigns it to the IsProfileDMDisabled field.
+// SetIsProfileDMDisabled gets a reference to the given NullableBool and assigns it to the IsProfileDMDisabled field.
 func (o *APISSOUser) SetIsProfileDMDisabled(v bool) {
-	o.IsProfileDMDisabled = &v
+	o.IsProfileDMDisabled.Set(&v)
+}
+// SetIsProfileDMDisabledNil sets the value for IsProfileDMDisabled to be an explicit nil
+func (o *APISSOUser) SetIsProfileDMDisabledNil() {
+	o.IsProfileDMDisabled.Set(nil)
 }
 
-// GetHasBlockedUsers returns the HasBlockedUsers field value if set, zero value otherwise.
+// UnsetIsProfileDMDisabled ensures that no value is present for IsProfileDMDisabled, not even an explicit nil
+func (o *APISSOUser) UnsetIsProfileDMDisabled() {
+	o.IsProfileDMDisabled.Unset()
+}
+
+// GetHasBlockedUsers returns the HasBlockedUsers field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *APISSOUser) GetHasBlockedUsers() bool {
-	if o == nil || IsNil(o.HasBlockedUsers) {
+	if o == nil || IsNil(o.HasBlockedUsers.Get()) {
 		var ret bool
 		return ret
 	}
-	return *o.HasBlockedUsers
+	return *o.HasBlockedUsers.Get()
 }
 
 // GetHasBlockedUsersOk returns a tuple with the HasBlockedUsers field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *APISSOUser) GetHasBlockedUsersOk() (*bool, bool) {
-	if o == nil || IsNil(o.HasBlockedUsers) {
+	if o == nil {
 		return nil, false
 	}
-	return o.HasBlockedUsers, true
+	return o.HasBlockedUsers.Get(), o.HasBlockedUsers.IsSet()
 }
 
 // HasHasBlockedUsers returns a boolean if a field has been set.
 func (o *APISSOUser) HasHasBlockedUsers() bool {
-	if o != nil && !IsNil(o.HasBlockedUsers) {
+	if o != nil && o.HasBlockedUsers.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetHasBlockedUsers gets a reference to the given bool and assigns it to the HasBlockedUsers field.
+// SetHasBlockedUsers gets a reference to the given NullableBool and assigns it to the HasBlockedUsers field.
 func (o *APISSOUser) SetHasBlockedUsers(v bool) {
-	o.HasBlockedUsers = &v
+	o.HasBlockedUsers.Set(&v)
+}
+// SetHasBlockedUsersNil sets the value for HasBlockedUsers to be an explicit nil
+func (o *APISSOUser) SetHasBlockedUsersNil() {
+	o.HasBlockedUsers.Set(nil)
 }
 
-// GetGroupIds returns the GroupIds field value if set, zero value otherwise.
+// UnsetHasBlockedUsers ensures that no value is present for HasBlockedUsers, not even an explicit nil
+func (o *APISSOUser) UnsetHasBlockedUsers() {
+	o.HasBlockedUsers.Unset()
+}
+
+// GetGroupIds returns the GroupIds field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *APISSOUser) GetGroupIds() []string {
-	if o == nil || IsNil(o.GroupIds) {
+	if o == nil {
 		var ret []string
 		return ret
 	}
@@ -597,6 +817,7 @@ func (o *APISSOUser) GetGroupIds() []string {
 
 // GetGroupIdsOk returns a tuple with the GroupIds field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *APISSOUser) GetGroupIdsOk() ([]string, bool) {
 	if o == nil || IsNil(o.GroupIds) {
 		return nil, false
@@ -630,38 +851,58 @@ func (o APISSOUser) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
 	toSerialize["username"] = o.Username
-	toSerialize["websiteUrl"] = o.WebsiteUrl
-	toSerialize["email"] = o.Email
-	toSerialize["signUpDate"] = o.SignUpDate
-	toSerialize["createdFromUrlId"] = o.CreatedFromUrlId
-	toSerialize["loginCount"] = o.LoginCount
-	toSerialize["avatarSrc"] = o.AvatarSrc
-	toSerialize["optedInNotifications"] = o.OptedInNotifications
-	toSerialize["optedInSubscriptionNotifications"] = o.OptedInSubscriptionNotifications
-	toSerialize["displayLabel"] = o.DisplayLabel
-	toSerialize["displayName"] = o.DisplayName
-	if !IsNil(o.IsAccountOwner) {
-		toSerialize["isAccountOwner"] = o.IsAccountOwner
+	if o.WebsiteUrl.IsSet() {
+		toSerialize["websiteUrl"] = o.WebsiteUrl.Get()
 	}
-	if !IsNil(o.IsAdminAdmin) {
-		toSerialize["isAdminAdmin"] = o.IsAdminAdmin
+	if o.Email.IsSet() {
+		toSerialize["email"] = o.Email.Get()
 	}
-	if !IsNil(o.IsCommentModeratorAdmin) {
-		toSerialize["isCommentModeratorAdmin"] = o.IsCommentModeratorAdmin
+	if !IsNil(o.SignUpDate) {
+		toSerialize["signUpDate"] = o.SignUpDate
 	}
-	if !IsNil(o.IsProfileActivityPrivate) {
-		toSerialize["isProfileActivityPrivate"] = o.IsProfileActivityPrivate
+	if o.CreatedFromUrlId.IsSet() {
+		toSerialize["createdFromUrlId"] = o.CreatedFromUrlId.Get()
 	}
-	if !IsNil(o.IsProfileCommentsPrivate) {
-		toSerialize["isProfileCommentsPrivate"] = o.IsProfileCommentsPrivate
+	if !IsNil(o.LoginCount) {
+		toSerialize["loginCount"] = o.LoginCount
 	}
-	if !IsNil(o.IsProfileDMDisabled) {
-		toSerialize["isProfileDMDisabled"] = o.IsProfileDMDisabled
+	if o.AvatarSrc.IsSet() {
+		toSerialize["avatarSrc"] = o.AvatarSrc.Get()
 	}
-	if !IsNil(o.HasBlockedUsers) {
-		toSerialize["hasBlockedUsers"] = o.HasBlockedUsers
+	if o.OptedInNotifications.IsSet() {
+		toSerialize["optedInNotifications"] = o.OptedInNotifications.Get()
 	}
-	if !IsNil(o.GroupIds) {
+	if o.OptedInSubscriptionNotifications.IsSet() {
+		toSerialize["optedInSubscriptionNotifications"] = o.OptedInSubscriptionNotifications.Get()
+	}
+	if o.DisplayLabel.IsSet() {
+		toSerialize["displayLabel"] = o.DisplayLabel.Get()
+	}
+	if o.DisplayName.IsSet() {
+		toSerialize["displayName"] = o.DisplayName.Get()
+	}
+	if o.IsAccountOwner.IsSet() {
+		toSerialize["isAccountOwner"] = o.IsAccountOwner.Get()
+	}
+	if o.IsAdminAdmin.IsSet() {
+		toSerialize["isAdminAdmin"] = o.IsAdminAdmin.Get()
+	}
+	if o.IsCommentModeratorAdmin.IsSet() {
+		toSerialize["isCommentModeratorAdmin"] = o.IsCommentModeratorAdmin.Get()
+	}
+	if o.IsProfileActivityPrivate.IsSet() {
+		toSerialize["isProfileActivityPrivate"] = o.IsProfileActivityPrivate.Get()
+	}
+	if o.IsProfileCommentsPrivate.IsSet() {
+		toSerialize["isProfileCommentsPrivate"] = o.IsProfileCommentsPrivate.Get()
+	}
+	if o.IsProfileDMDisabled.IsSet() {
+		toSerialize["isProfileDMDisabled"] = o.IsProfileDMDisabled.Get()
+	}
+	if o.HasBlockedUsers.IsSet() {
+		toSerialize["hasBlockedUsers"] = o.HasBlockedUsers.Get()
+	}
+	if o.GroupIds != nil {
 		toSerialize["groupIds"] = o.GroupIds
 	}
 
@@ -679,16 +920,6 @@ func (o *APISSOUser) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"id",
 		"username",
-		"websiteUrl",
-		"email",
-		"signUpDate",
-		"createdFromUrlId",
-		"loginCount",
-		"avatarSrc",
-		"optedInNotifications",
-		"optedInSubscriptionNotifications",
-		"displayLabel",
-		"displayName",
 	}
 
 	allProperties := make(map[string]interface{})

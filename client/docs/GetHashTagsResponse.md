@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Status** | [**APIStatus**](APIStatus.md) |  | 
-**HashTags** | [**[]TenantHashTag**](TenantHashTag.md) |  | 
+**HashTags** | [**[]APIHashTag**](APIHashTag.md) |  | 
 
 ## Methods
 
 ### NewGetHashTagsResponse
 
-`func NewGetHashTagsResponse(status APIStatus, hashTags []TenantHashTag, ) *GetHashTagsResponse`
+`func NewGetHashTagsResponse(status APIStatus, hashTags []APIHashTag, ) *GetHashTagsResponse`
 
 NewGetHashTagsResponse instantiates a new GetHashTagsResponse object
 This constructor will assign default values to properties that have it defined,
@@ -48,20 +48,20 @@ SetStatus sets Status field to given value.
 
 ### GetHashTags
 
-`func (o *GetHashTagsResponse) GetHashTags() []TenantHashTag`
+`func (o *GetHashTagsResponse) GetHashTags() []APIHashTag`
 
 GetHashTags returns the HashTags field if non-nil, zero value otherwise.
 
 ### GetHashTagsOk
 
-`func (o *GetHashTagsResponse) GetHashTagsOk() (*[]TenantHashTag, bool)`
+`func (o *GetHashTagsResponse) GetHashTagsOk() (*[]APIHashTag, bool)`
 
 GetHashTagsOk returns a tuple with the HashTags field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetHashTags
 
-`func (o *GetHashTagsResponse) SetHashTags(v []TenantHashTag)`
+`func (o *GetHashTagsResponse) SetHashTags(v []APIHashTag)`
 
 SetHashTags sets HashTags field to given value.
 

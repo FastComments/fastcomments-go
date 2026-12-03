@@ -26,7 +26,7 @@ type APIPage struct {
 	RootCommentCount int64 `json:"rootCommentCount"`
 	CommentCount int64 `json:"commentCount"`
 	CreatedAt time.Time `json:"createdAt"`
-	Title string `json:"title"`
+	Title NullableString `json:"title,omitempty"`
 	Url *string `json:"url,omitempty"`
 	UrlId string `json:"urlId"`
 	Id string `json:"id"`
@@ -39,12 +39,11 @@ type _APIPage APIPage
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAPIPage(rootCommentCount int64, commentCount int64, createdAt time.Time, title string, urlId string, id string) *APIPage {
+func NewAPIPage(rootCommentCount int64, commentCount int64, createdAt time.Time, urlId string, id string) *APIPage {
 	this := APIPage{}
 	this.RootCommentCount = rootCommentCount
 	this.CommentCount = commentCount
 	this.CreatedAt = createdAt
-	this.Title = title
 	this.UrlId = urlId
 	this.Id = id
 	return &this
@@ -194,28 +193,46 @@ func (o *APIPage) SetCreatedAt(v time.Time) {
 	o.CreatedAt = v
 }
 
-// GetTitle returns the Title field value
+// GetTitle returns the Title field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *APIPage) GetTitle() string {
-	if o == nil {
+	if o == nil || IsNil(o.Title.Get()) {
 		var ret string
 		return ret
 	}
-
-	return o.Title
+	return *o.Title.Get()
 }
 
-// GetTitleOk returns a tuple with the Title field value
+// GetTitleOk returns a tuple with the Title field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *APIPage) GetTitleOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Title, true
+	return o.Title.Get(), o.Title.IsSet()
 }
 
-// SetTitle sets field value
+// HasTitle returns a boolean if a field has been set.
+func (o *APIPage) HasTitle() bool {
+	if o != nil && o.Title.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTitle gets a reference to the given NullableString and assigns it to the Title field.
 func (o *APIPage) SetTitle(v string) {
-	o.Title = v
+	o.Title.Set(&v)
+}
+// SetTitleNil sets the value for Title to be an explicit nil
+func (o *APIPage) SetTitleNil() {
+	o.Title.Set(nil)
+}
+
+// UnsetTitle ensures that no value is present for Title, not even an explicit nil
+func (o *APIPage) UnsetTitle() {
+	o.Title.Unset()
 }
 
 // GetUrl returns the Url field value if set, zero value otherwise.
@@ -317,7 +334,9 @@ func (o APIPage) ToMap() (map[string]interface{}, error) {
 	toSerialize["rootCommentCount"] = o.RootCommentCount
 	toSerialize["commentCount"] = o.CommentCount
 	toSerialize["createdAt"] = o.CreatedAt
-	toSerialize["title"] = o.Title
+	if o.Title.IsSet() {
+		toSerialize["title"] = o.Title.Get()
+	}
 	if !IsNil(o.Url) {
 		toSerialize["url"] = o.Url
 	}
@@ -339,7 +358,6 @@ func (o *APIPage) UnmarshalJSON(data []byte) (err error) {
 		"rootCommentCount",
 		"commentCount",
 		"createdAt",
-		"title",
 		"urlId",
 		"id",
 	}
