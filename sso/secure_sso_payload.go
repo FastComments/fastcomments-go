@@ -6,8 +6,8 @@ import (
 
 // SecureSSOPayload represents the secure SSO payload
 type SecureSSOPayload struct {
-	UserDataJSONBase64 string `json:"user_data_json_base64"`
-	VerificationHash   string `json:"verification_hash"`
+	UserDataJSONBase64 string `json:"userDataJSONBase64"`
+	VerificationHash   string `json:"verificationHash"`
 	Timestamp          int64  `json:"timestamp"`
 }
 

@@ -7,7 +7,7 @@ import (
 
 // SecureSSOUserData represents user data for secure SSO
 type SecureSSOUserData struct {
-	UserID   string `json:"user_id"`
+	UserID   string `json:"id"`
 	Email    string `json:"email"`
 	Username string `json:"username"`
 	Avatar   string `json:"avatar"`

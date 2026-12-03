@@ -1,6 +1,7 @@
 package sso
 
 import (
+	"encoding/json"
 	"errors"
 	"time"
 )
@@ -63,7 +64,11 @@ func (f *FastCommentsSSO) CreateToken() (string, error) {
 	if f.SecureSSOPayload != nil {
 		return f.SecureSSOPayload.ToJSON()
 	} else if f.SimpleSSOUserData != nil {
-		return f.SimpleSSOUserData.ToJSON()
+		jsonBytes, err := json.MarshalIndent(map[string]*SimpleSSOUserData{"simpleSSOUser": f.SimpleSSOUserData}, "", "    ")
+		if err != nil {
+			return "", err
+		}
+		return string(jsonBytes), nil
 	}
 	return "", errors.New("no user data provided")
 }

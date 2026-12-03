@@ -75,7 +75,7 @@ func TestSecureSSOUserDataToJSON(t *testing.T) {
 	err = json.Unmarshal([]byte(jsonStr), &parsed)
 	require.NoError(t, err)
 
-	assert.Equal(t, testUserData["user_id"], parsed["user_id"])
+	assert.Equal(t, testUserData["user_id"], parsed["id"])
 	assert.Equal(t, testUserData["email"], parsed["email"])
 	assert.Equal(t, testUserData["username"], parsed["username"])
 	assert.Equal(t, testUserData["avatar"], parsed["avatar"])
@@ -101,7 +101,7 @@ func TestSecureSSOUserDataAsJSONBase64(t *testing.T) {
 	err = json.Unmarshal(decodedBytes, &parsed)
 	require.NoError(t, err)
 
-	assert.Equal(t, testUserData["user_id"], parsed["user_id"])
+	assert.Equal(t, testUserData["user_id"], parsed["id"])
 	assert.Equal(t, testUserData["email"], parsed["email"])
 }
 
@@ -133,7 +133,7 @@ func TestSimpleSSOUserDataToJSON(t *testing.T) {
 	err = json.Unmarshal([]byte(jsonStr), &parsed)
 	require.NoError(t, err)
 
-	assert.Equal(t, testUserData["user_id"], parsed["user_id"])
+	assert.Equal(t, testUserData["user_id"], parsed["id"])
 	assert.Equal(t, testUserData["email"], parsed["email"])
 	assert.Equal(t, testUserData["avatar"], parsed["avatar"])
 }
@@ -171,8 +171,8 @@ func TestSecureSSOPayloadToJSON(t *testing.T) {
 	err = json.Unmarshal([]byte(jsonStr), &parsed)
 	require.NoError(t, err)
 
-	assert.Equal(t, "user_data", parsed["user_data_json_base64"])
-	assert.Equal(t, "hash_value", parsed["verification_hash"])
+	assert.Equal(t, "user_data", parsed["userDataJSONBase64"])
+	assert.Equal(t, "hash_value", parsed["verificationHash"])
 	assert.Equal(t, float64(timestamp), parsed["timestamp"])
 }
 
@@ -234,18 +234,18 @@ func TestSecureSSOTokenCreation(t *testing.T) {
 	err = json.Unmarshal([]byte(token), &parsed)
 	require.NoError(t, err)
 
-	assert.Contains(t, parsed, "user_data_json_base64")
-	assert.Contains(t, parsed, "verification_hash")
+	assert.Contains(t, parsed, "userDataJSONBase64")
+	assert.Contains(t, parsed, "verificationHash")
 	assert.Contains(t, parsed, "timestamp")
 
 	// Verify the base64 data decodes to the original user data
-	decodedBytes, err := base64.StdEncoding.DecodeString(parsed["user_data_json_base64"].(string))
+	decodedBytes, err := base64.StdEncoding.DecodeString(parsed["userDataJSONBase64"].(string))
 	require.NoError(t, err)
 
 	var userData map[string]interface{}
 	err = json.Unmarshal(decodedBytes, &userData)
 	require.NoError(t, err)
-	assert.Equal(t, testUserData["user_id"], userData["user_id"])
+	assert.Equal(t, testUserData["user_id"], userData["id"])
 }
 
 // TestCreateSimpleSSO tests creating simple SSO
@@ -274,13 +274,36 @@ func TestSimpleSSOTokenCreation(t *testing.T) {
 	token, err := ssoInstance.CreateToken()
 	require.NoError(t, err)
 
-	var parsed map[string]interface{}
-	err = json.Unmarshal([]byte(token), &parsed)
+	var wrapper map[string]map[string]interface{}
+	err = json.Unmarshal([]byte(token), &wrapper)
 	require.NoError(t, err)
 
-	assert.Equal(t, testUserData["user_id"], parsed["user_id"])
-	assert.Equal(t, testUserData["email"], parsed["email"])
-	assert.Equal(t, testUserData["avatar"], parsed["avatar"])
+	assert.Equal(t, map[string]map[string]interface{}{
+		"simpleSSOUser": {
+			"id":     testUserData["user_id"],
+			"email":  testUserData["email"],
+			"avatar": testUserData["avatar"],
+		},
+	}, wrapper)
+}
+
+// TestSimpleSSOTokenCreationWithUsername tests that the username is sent when set
+func TestSimpleSSOTokenCreationWithUsername(t *testing.T) {
+	user := &sso.SimpleSSOUserData{
+		UserID:   testUserData["user_id"],
+		Email:    testUserData["email"],
+		Avatar:   testUserData["avatar"],
+		Username: testUserData["username"],
+	}
+
+	token, err := sso.NewSimple(user).CreateToken()
+	require.NoError(t, err)
+
+	var wrapper map[string]map[string]interface{}
+	err = json.Unmarshal([]byte(token), &wrapper)
+	require.NoError(t, err)
+
+	assert.Equal(t, testUserData["username"], wrapper["simpleSSOUser"]["username"])
 }
 
 // TestSecureSSOWithURLs tests creating secure SSO with URLs

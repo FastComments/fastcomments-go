@@ -141,9 +141,10 @@ func TestGetCommentsWithSimpleSSO(t *testing.T) {
 
 	timestamp := time.Now().UnixMilli()
 	user := &sso.SimpleSSOUserData{
-		UserID: fmt.Sprintf("simple-user-%d", timestamp),
-		Email:  fmt.Sprintf("simple-%d@example.com", timestamp),
-		Avatar: "https://example.com/simple-avatar.jpg",
+		UserID:   fmt.Sprintf("simple-user-%d", timestamp),
+		Email:    fmt.Sprintf("simple-%d@example.com", timestamp),
+		Avatar:   "https://example.com/simple-avatar.jpg",
+		Username: fmt.Sprintf("simpleuser%d", timestamp),
 	}
 
 	ssoInstance := sso.NewSimple(user)
@@ -171,9 +172,10 @@ func TestCreateCommentWithSimpleSSO(t *testing.T) {
 
 	timestamp := time.Now().UnixMilli()
 	user := &sso.SimpleSSOUserData{
-		UserID: fmt.Sprintf("simple-user-%d", timestamp),
-		Email:  fmt.Sprintf("simple-%d@example.com", timestamp),
-		Avatar: "https://example.com/simple-avatar.jpg",
+		UserID:   fmt.Sprintf("simple-user-%d", timestamp),
+		Email:    fmt.Sprintf("simple-%d@example.com", timestamp),
+		Avatar:   "https://example.com/simple-avatar.jpg",
+		Username: fmt.Sprintf("simpleuser%d", timestamp),
 	}
 
 	ssoInstance := sso.NewSimple(user)
