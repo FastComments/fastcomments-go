@@ -30,6 +30,13 @@ func getTenantID() string {
 	return tenantID
 }
 
+// assertAuthenticatedAs checks who the server saw. A token it does not recognize yields an anonymous user with no
+// username.
+func assertAuthenticatedAs(t *testing.T, username string, user client.UserSessionInfo) {
+	t.Helper()
+	assert.Equal(t, username, user.GetUsername())
+}
+
 // TestGetCommentsWithSecureSSO tests getting comments using secure SSO
 func TestGetCommentsWithSecureSSO(t *testing.T) {
 	apiKey := getAPIKey()
@@ -62,6 +69,33 @@ func TestGetCommentsWithSecureSSO(t *testing.T) {
 	require.NoError(t, err)
 	assert.NotNil(t, response)
 	assert.Equal(t, 200, httpResp.StatusCode)
+	assertAuthenticatedAs(t, user.Username, response.GetUser())
+}
+
+// TestWrongKeySecureSSOIsRejected tests that a token the server cannot verify is an error, not an anonymous request
+func TestWrongKeySecureSSOIsRejected(t *testing.T) {
+	tenantID := getTenantID()
+
+	ssoInstance, err := sso.NewSecure("not-the-api-key", &sso.SecureSSOUserData{
+		UserID:   "test-user-wrong-key",
+		Email:    "test-wrong-key@example.com",
+		Username: "testuserwrongkey",
+		Avatar:   "https://example.com/avatar.jpg",
+	})
+	require.NoError(t, err)
+
+	token, err := ssoInstance.CreateToken()
+	require.NoError(t, err)
+
+	apiClient := client.NewAPIClient(client.NewConfiguration())
+	_, httpResp, err := apiClient.PublicAPI.GetCommentsPublic(context.Background(), tenantID).
+		UrlId("sdk-test-page-secure").
+		Sso(token).
+		Execute()
+
+	require.Error(t, err)
+	require.NotNil(t, httpResp)
+	assert.Equal(t, 401, httpResp.StatusCode)
 }
 
 // TestCreateCommentWithSecureSSO tests creating a comment using secure SSO
@@ -105,6 +139,7 @@ func TestCreateCommentWithSecureSSO(t *testing.T) {
 	require.NoError(t, err)
 	assert.NotNil(t, response)
 	assert.Equal(t, 200, httpResp.StatusCode)
+	assertAuthenticatedAs(t, user.Username, response.GetUser())
 }
 
 // TestGetCommentsWithDefaultAPI tests getting comments using authenticated DefaultApi
@@ -164,6 +199,7 @@ func TestGetCommentsWithSimpleSSO(t *testing.T) {
 	require.NoError(t, err)
 	assert.NotNil(t, response)
 	assert.Equal(t, 200, httpResp.StatusCode)
+	assertAuthenticatedAs(t, user.Username, response.GetUser())
 }
 
 // TestCreateCommentWithSimpleSSO tests creating a comment using simple SSO
@@ -204,6 +240,7 @@ func TestCreateCommentWithSimpleSSO(t *testing.T) {
 	require.NoError(t, err)
 	assert.NotNil(t, response)
 	assert.Equal(t, 200, httpResp.StatusCode)
+	assertAuthenticatedAs(t, user.Username, response.GetUser())
 }
 
 // TestErrorHandlingInvalidTenant tests error handling with invalid tenant ID
